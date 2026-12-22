@@ -114,7 +114,8 @@
     // use the pill's live size, so the ring follows it frame by frame while it morphs
     var w = isl.offsetWidth, h = isl.offsetHeight;
     if (!w || !h) return;
-    var rw = w + RP * 2 - 2.5, rh = h + RP * 2 - 2.5, r = 0, o = 1.25;
+    var rw = w + RP * 2 - 2.5, rh = h + RP * 2 - 2.5, o = 1.25;
+    var r = isl.hasAttribute("data-isl-round") ? rh / 2 : 0;
     var d = "M" + (o + rw / 2) + " " + o + "H" + (o + rw - r) + "A" + r + " " + r + " 0 0 1 " + (o + rw - r) + " " + (o + rh) + "H" + (o + r) + "A" + r + " " + r + " 0 0 1 " + (o + r) + " " + o + "Z";
     ring.setAttribute("width", w + RP * 2); ring.setAttribute("height", h + RP * 2);
     ring.style.left = ring.style.top = -RP + "px";
