@@ -605,7 +605,7 @@ function updateNav(path) {
   const d = document.getElementById("navAccount");
   const m = document.getElementById("navAccountMobile");
   if (d) d.textContent = label;
-  if (m) m.innerHTML = `<span class="idx">08</span>${esc(label)}`;
+  if (m) m.textContent = label;
 }
 
 window.addEventListener("hashchange", route);

@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/images/icons/favicon.png"/>
 <meta name="keywords" content="Yasas Sri Wickramasinghe, web products, HouseScout, PathFinder, Faro, full-stack developer, machine learning, property dashboard, study in New Zealand, postgraduate planning, NZQA qualifications, flight fare prediction, Christchurch, Master of Business Informatics, MBI programme, postgraduate students"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
-<meta name="theme-color" content="#2f6bff"/>
+<meta name="theme-color" content="#121110"/>
 <link rel="canonical" href="https://www.yasassri.me/products.html"/>
 <link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
 <!-- Open Graph -->
@@ -28,9 +28,8 @@
 <meta name="twitter:title" content="Web Products — HouseScout, PathFinder &amp; Faro"/>
 <meta name="twitter:description" content="Research-grade thinking turned into real web products people use — property intelligence, postgraduate study planning for New Zealand, and ML-driven flight-fare timing."/>
 <meta name="twitter:image" content="https://www.yasassri.me/assets/images/og-products.png"/>
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
-<link href="assets/css/fonts.css" rel="stylesheet"/>
-<link href="assets/css/fonts-newsreader.css" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="assets/css/shell.css" rel="stylesheet"/>
 <link href="assets/css/redesign.css" rel="stylesheet"/>
 
 <!-- Page-scoped styles for the product showcase -->
@@ -46,8 +45,7 @@
   .prod:nth-child(even) .prod-media { order: -1; }
   .prod-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
   .badge {
-    display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700;
-    letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
   }
   .badge .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
   .badge-live { background: #e7f7ef; color: #15875a; }
@@ -56,14 +54,14 @@
   .badge-dev .dot { background: var(--accent); }
   .badge-kind { background: var(--bg-panel); color: var(--ink-soft); border: 1px solid var(--line); }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(24,165,99,.55); } 70% { box-shadow: 0 0 0 7px rgba(24,165,99,0); } 100% { box-shadow: 0 0 0 0 rgba(24,165,99,0); } }
-  .prod-title { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 14px; }
-  .prod-summary { color: var(--ink-soft); font-size: 15.5px; margin-bottom: 24px; max-width: 56ch; }
-  .prod-sub { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+  .prod-title { font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 14px; }
+  .prod-summary { color: var(--ink-soft); font-size: 17px; margin-bottom: 24px; max-width: 56ch; }
+  .prod-sub { font-size: 14px; font-weight: 700; color: var(--muted); margin: 0 0 14px; }
   .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; margin: 0 0 26px; }
-  .feat li { position: relative; padding-left: 28px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .feat li { position: relative; padding-left: 28px; font-size: 16px; color: var(--ink-soft); line-height: 1.5; }
   .feat li::before {
     content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%;
-    background: var(--accent-soft); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232f6bff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background: var(--accent-soft); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d23f0b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: center;
   }
   .value {
@@ -71,19 +69,19 @@
     border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: 16px 18px; margin-bottom: 24px;
   }
   .value .vic { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
-  .value p { font-size: 14px; color: var(--ink); margin: 0; }
+  .value p { font-size: 16px; color: var(--ink); margin: 0; }
   .value strong { color: var(--accent); }
   .prod-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .prod-note { font-size: 12.5px; color: var(--muted); margin-top: 16px; }
+  .prod-note { font-size: 14px; color: var(--muted); margin-top: 16px; }
 
   /* Browser-style mockup frame */
   .prod-media { padding: clamp(20px, 3vw, 40px); display: flex; align-items: center; justify-content: center; min-height: 320px;
-    background: radial-gradient(120% 120% at 30% 10%, #eaf0fb 0%, #f4f6f9 60%); }
-  .prod:nth-child(even) .prod-media { background: radial-gradient(120% 120% at 70% 10%, #eef2f7 0%, #f4f6f9 60%); }
+    background: radial-gradient(120% 120% at 30% 10%, #eaf0fb 0%, #f4f5f7 60%); }
+  .prod:nth-child(even) .prod-media { background: radial-gradient(120% 120% at 70% 10%, #eceef1 0%, #f4f5f7 60%); }
   .browser { width: 100%; max-width: 440px; border-radius: 14px; overflow: hidden; background: #fff;
-    border: 1px solid var(--line-strong); box-shadow: 0 26px 50px -24px rgba(19,26,38,.4); }
+    border: 1px solid var(--line-strong); box-shadow: 0 26px 50px -24px rgba(20, 17, 14,.4); }
   .browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #f1f4f8; border-bottom: 1px solid var(--line); }
-  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d3d9e3; }
+  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9cdd5; }
   .browser-bar i:nth-child(1) { background: #ff5f57; } .browser-bar i:nth-child(2) { background: #febc2e; } .browser-bar i:nth-child(3) { background: #28c840; }
   .browser-url { margin-left: 10px; font-size: 11px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .browser svg { width: 100%; height: auto; display: block; }
@@ -94,8 +92,8 @@
   .cap { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 24px; transition: .35s var(--ease); }
   .cap:hover { background: #fff; box-shadow: var(--shadow-sm); transform: translateY(-4px); }
   .cap .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
-  .cap h3 { font-size: 16px; margin-bottom: 8px; }
-  .cap p { font-size: 13.5px; color: var(--ink-soft); }
+  .cap h3 { font-size: 17px; margin-bottom: 8px; }
+  .cap p { font-size: 15px; color: var(--ink-soft); }
 
   @media (max-width: 940px) {
     .prod-grid { grid-template-columns: 1fr; }
@@ -106,6 +104,7 @@
   }
   @media (max-width: 560px) { .cap-grid { grid-template-columns: 1fr; } }
 </style>
+<link href="assets/css/site.css" rel="stylesheet"/>
 
 <!-- Structured data: breadcrumbs -->
 <script type="application/ld+json">
@@ -243,41 +242,66 @@
 </head>
 <body>
 
-<div class="progress-bar"></div>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Yasas Sri <em>Wickramasinghe</em></a>
-    <div class="nav-links">
-      <a href="research.html">Research</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="students.html">Students</a>
-      <a class="active" href="products.html">Products</a>
-      <a href="news.html">News</a>
-      <a href="blogs.html">Writing</a>
-      <a href="about.html">About</a>
-      <a href="app/#/">Platform <span class="nav-badge">New</span></a>
-      <a href="contact.html">Contact</a>
-      <a class="btn btn-solid" href="work-with-me.html">Work With Me <span class="arrow">→</span></a>
+<!-- shell:nav active=products -->
+<div class="isl-dock">
+  <div class="isl" data-isl data-isl-round data-state="nav">
+    <svg class="isl-ring" data-isl-ring aria-hidden="true" focusable="false" width="0" height="0">
+      <path data-isl-ring-track fill="none"/>
+      <path data-isl-ring-fill fill="none" stroke-linecap="round"/>
+    </svg>
+    <a class="isl-me" href="index.html" aria-label="Dr. Yasas Sri Wickramasinghe, home page">
+      <img src="assets/images/home/island-avatar.webp" alt="" width="128" height="128"/>
+      <i class="isl-live" aria-hidden="true"></i>
+    </a>
+    <div class="isl-stage">
+      <nav class="isl-panel isl-p-nav is-on" data-panel="nav" aria-label="Main">
+        <a class="isl-name" href="index.html">Yasas Sri</a>
+        <span class="isl-links">
+          <a href="research.html">Research</a>
+          <a href="teaching.html">Teaching</a>
+          <a href="lessons.html">Lessons</a>
+          <a href="speaking.html">Speaking</a>
+          <a href="about.html">About</a>
+        </span>
+        <button class="isl-more" type="button" data-isl-open aria-expanded="false" aria-controls="isl-menu">
+          <span class="isl-more-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="isl-more-t">Menu</span>
+        </button>
+        <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+      </nav>
+      <button class="isl-panel isl-p-read" data-panel="read" type="button" data-isl-expand aria-hidden="true" tabindex="-1">
+        <small>Now reading</small><b data-isl-section>Welcome</b><span class="isl-pct" data-isl-pct>0%</span>
+      </button>
+      <div class="isl-panel isl-p-menu" data-panel="menu" id="isl-menu" aria-hidden="true">
+        <div class="isl-menu-head">
+          <span><small>Menu</small><b>Dr. Yasas Sri Wickramasinghe</b></span>
+          <button class="isl-close" type="button" data-isl-close aria-label="Close menu">×</button>
+        </div>
+        <ul class="isl-menu-grid">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teaching.html">Teaching</a></li>
+          <li><a href="lessons.html">Free lessons</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="speaking.html">Speaking</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="products.html" aria-current="page">Products</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="blogs.html">Writing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="app/#/">Platform <em class="isl-new">New</em></a></li>
+          <li><a href="cv/">CV</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="isl-menu-foot">
+          <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+          <a class="isl-ghost" href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus ↗</a>
+        </div>
+      </div>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
-</nav>
-<div class="mobile-menu">
-  <a href="index.html"><span class="idx">01</span>Home</a>
-  <a href="work-with-me.html"><span class="idx">02</span>Work With Me</a>
-  <a href="speaking.html"><span class="idx">03</span>Speaking</a>
-  <a href="research.html"><span class="idx">04</span>Research</a>
-  <a href="teaching.html"><span class="idx">05</span>Teaching</a>
-  <a href="students.html"><span class="idx">06</span>Students</a>
-  <a class="active" href="products.html"><span class="idx">07</span>Products</a>
-  <a href="news.html"><span class="idx">08</span>News</a>
-  <a href="blogs.html"><span class="idx">09</span>Writing</a>
-  <a href="about.html"><span class="idx">10</span>About</a>
-  <a href="app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
-  <a href="contact.html"><span class="idx">12</span>Contact</a>
-  <a href="cv/"><span class="idx">13</span>Curriculum Vitae</a>
 </div>
+<!-- /shell:nav -->
 
 <header class="page-hero">
   <div class="container">
@@ -310,7 +334,7 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">01 — Portfolio</span>
+      <span class="idx">Portfolio</span>
       <h2>Products I've <em>designed &amp; built</em></h2>
     </div>
 
@@ -578,7 +602,7 @@
 <section class="section soft">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">02 — Approach</span>
+      <span class="idx">Approach</span>
       <h2>How I take an idea <em>to a shipped product</em></h2>
       <p>The same rigour I bring to research — clear problem framing, evidence, and evaluation — applied to building software people genuinely use.</p>
     </div>
@@ -664,25 +688,60 @@
   </div>
 </section>
 
-<footer>
-  <div class="container footer-inner">
+<!-- shell:foot -->
+<footer class="foot">
+  <nav class="foot-cols" aria-label="Footer">
     <div>
-      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
-      <div class="footer-copy">© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+      <h3>Work with me</h3>
+      <a href="work-with-me.html">Consulting</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="media.html">Media</a>
+      <a href="app/#/consult">Book a free consultation</a>
     </div>
-    <div class="footer-links">
-      <a href="https://github.com/ureshan2011" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter/X</a>
-      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+    <div>
+      <h3>Explore</h3>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="lessons.html">Free lessons</a>
+      <a href="students.html">Students</a>
+      <a href="products.html">Products</a>
+      <a href="news.html">News and events</a>
+      <a href="blogs.html">Writing</a>
       <a href="contact.html">Contact</a>
     </div>
-  </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
+      <a href="https://yasassri.medium.com" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://github.com/ureshan2011" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="app/#/newsletter">Newsletter</a>
+      <a href="app/#/forum">Community forum</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus, founder ↗</a>
+      <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
+      <a href="playbook.html">AR Design Playbook (free)</a>
+      <a href="ar.html">Try AR on your phone</a>
+      <a href="app/#/book">The Collaboration Reflex (book)</a>
+      <a href="cv/">Curriculum Vitae</a>
+      <a href="research.html#publications">Publications</a>
+      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
+    </div>
+  </nav>
+  <p class="foot-end"><span>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</span><span>Ōtautahi Christchurch, 43.53° S, 172.63° E</span></p>
 </footer>
+<!-- /shell:foot -->
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
 <script src="assets/js/premium.js"></script>
+<script src="assets/js/island.js"></script>
 <script src="assets/js/hunt.js" defer></script>
 </body>
 </html>

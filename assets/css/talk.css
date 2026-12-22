@@ -29,9 +29,9 @@
   position: relative; overflow: hidden; color: var(--on-navy);
   background:
     radial-gradient(900px 520px at 78% 38%, rgba(242, 107, 58, 0.20), transparent 62%),
-    radial-gradient(700px 480px at 8% 0%, rgba(47, 107, 255, 0.18), transparent 60%),
+    radial-gradient(700px 480px at 8% 0%, rgba(242, 107, 58, 0.18), transparent 60%),
     linear-gradient(180deg, var(--navy) 0%, #0e1526 100%);
-  padding: clamp(36px, 5vw, 64px) 0 clamp(56px, 7vw, 88px);
+  padding: clamp(108px, 9.5vw, 136px) 0 clamp(56px, 7vw, 88px);
 }
 .t-hero-bg {
   position: absolute; inset: 0; pointer-events: none; opacity: .5;
@@ -175,10 +175,12 @@
 
 /* ---------- Chapter bar (sticky) ---------- */
 .t-chapters {
-  position: sticky; top: 78px; z-index: 50; background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+  /* floats under the pill menu, in the same shape */
+  position: sticky; top: 78px; z-index: 50; margin: 14px var(--gut) -68px;
+  background: rgba(255, 255, 255, 0.94); border-radius: 999px; overflow: hidden;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px -22px rgba(18, 26, 44, .5), 0 0 0 1px rgba(18, 26, 44, .08);
 }
-.t-chapters .container { display: flex; align-items: center; gap: 4px; height: 54px; overflow-x: auto; scrollbar-width: none; }
+.t-chapters .container { display: flex; align-items: center; gap: 4px; height: 54px; padding: 0 10px; max-width: none; overflow-x: auto; scrollbar-width: none; }
 .t-chapters .container::-webkit-scrollbar { display: none; }
 .t-chapters a {
   flex: 0 0 auto; height: 34px; display: inline-flex; align-items: center; gap: 7px; padding: 0 13px; border-radius: 999px;
@@ -190,7 +192,7 @@
 .t-chapters a.on small { color: var(--yellow); }
 .t-chapters a.t-ch-cta { margin-left: auto; color: #fff; background: var(--orange); }
 .t-chapters a.t-ch-cta:hover { background: var(--orange-deep); }
-.t-ch-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--orange); transition: width .15s linear; }
+.t-ch-progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--orange); transition: width .15s linear; }
 
 /* ---------- Section scaffolding ---------- */
 .t-sec { padding: clamp(72px, 10vw, 128px) 0; scroll-margin-top: 132px; }
@@ -569,3 +571,8 @@
   .t-shutter, .t-bar .fill, .t-split > div, .t-mode-view .strip { transition: none !important; }
   .t-status[data-state="live"] i { animation: none; }
 }
+
+/* readable orange: dark words on orange fills, a deeper orange for small words on white */
+.t-badge, .t-btn-primary, .t-ch-cta, .t-chapters a.t-ch-cta, .t-toast { color: #121110; }
+.t-btn-primary:hover, .t-chapters a.t-ch-cta:hover { color: #fff; background: #c53a08; }
+.t-sec:not(.navy) :is(.t-chead .eyebrow, .t-q small, .t-role small), .t-chapters a small { color: #c53a08; }

@@ -1,7 +1,7 @@
-/* Island header for the Cover Story home page.
-   States: boot → intro → live → nav, then while scrolling: nav ⇄ read,
-   and menu on demand. The pill's width and height are measured from the
-   active panel so it morphs between sizes like a Dynamic Island.
+/* The pill menu, on every page (markup: siteNav in scripts/lib/site-shell.mjs).
+   States: nav ⇄ read while scrolling, and menu on demand. On the home page it
+   first says hello (boot → intro), once per visit. The pill's width and height
+   are measured from the active panel, so it morphs between sizes.
    Without JS the nav panel is visible as a plain pill. */
 (function () {
   "use strict";
@@ -57,6 +57,8 @@
     fitRing();
   }
 
+  var hero = document.querySelector("[data-cv]");
+
   // ---- intro sequence ----
   function finishIntro() {
     if (introDone) return;
@@ -64,7 +66,9 @@
     timers.forEach(clearTimeout);
     set(window.scrollY > heroBottom() ? "read" : "nav");
   }
-  if (reduced) { introDone = true; set("nav", true); }
+  var greet = isl.hasAttribute("data-isl-intro") && !reduced;
+  if (greet) try { greet = !sessionStorage.getItem("isl-hello"); sessionStorage.setItem("isl-hello", "1"); } catch (e) {}
+  if (!greet) { introDone = true; set(window.scrollY > heroBottom() ? "read" : "nav", true); }
   else {
     set("boot", true);
     timers.push(setTimeout(function () { set("intro"); }, 450));
@@ -94,17 +98,14 @@
   isl.addEventListener("focusin", function () { if (state === "read") { hoverHold = true; set("nav"); } });
 
   // ---- sections → label ----
-  var NAMES = { top: "The cover", "start-here": "In this issue", voices: "Student voices", about: "About", ventures: "For Sri Lanka",
-    "blended-teaching": "Free lessons", "study-nz": "Study in New Zealand", platform: "Get in touch", work: "Research",
-    book: "The book", "upcoming-events": "Talks and workshops", news: "In the news", travel: "Outside work", testimonials: "Kind words", faq: "Questions" };
-  var secs = Array.prototype.filter.call(document.querySelectorAll("body > header, body > section"), function (s) { return !s.hidden; }).map(function (s) {
-    var h = s.querySelector("h2");
-    var label = s.getAttribute("data-isl-label") || NAMES[s.id] || (h ? h.textContent.replace(/\s+/g, " ").trim() : "");
+  // a section's own data-isl-label, else its h2; articles use their headings
+  var secs = Array.prototype.filter.call(document.querySelectorAll("body > header, body > section, main > header, main > section, .lp-article h2"), function (s) { return !s.hidden; }).map(function (s) {
+    var h = s.matches("h2") ? s : s.querySelector("h2");
+    var label = s.getAttribute("data-isl-label") || (h ? h.textContent.replace(/\s+/g, " ").trim() : "");
     if (label.length > 30) label = label.slice(0, 28).replace(/\s+\S*$/, "") + "…";
     return { el: s, label: label };
   }).filter(function (s) { return s.label; });
   var secLabel = isl.querySelector("[data-isl-section]"), pctEl = isl.querySelector("[data-isl-pct]");
-  var hero = document.querySelector("[data-cv]");
   function heroBottom() { return hero ? hero.offsetHeight * 0.55 : 300; }
 
   // ---- progress ring ----
@@ -152,7 +153,12 @@
     else if (dy < -10) set("nav");         // scrolling up: offer the nav
   }
   window.addEventListener("scroll", function () { if (raf === null) raf = requestAnimationFrame(frame); }, { passive: true });
-  window.addEventListener("resize", function () { var s = state; state = null; set(s, true); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var s = state; state = null; set(s, true); });
+  function refit() { var s = state; state = null; set(s, true); }
+  window.addEventListener("resize", refit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+  // links can change after load: the hunt adds its compass, the app your name
+  if (window.MutationObserver) [panels.nav, panels.menu].forEach(function (p) {
+    if (p) new MutationObserver(refit).observe(p, { childList: true, characterData: true, subtree: true });
+  });
   frame();
 })();

@@ -2,8 +2,8 @@
    Cache hunt — loader (runs on every page; the hunt itself loads on demand)
 
    A game in the spirit of geocaching: eight caches are hidden around the
-   site, each beside something worth seeing. A compass button in the nav
-   turns the hunt on; hunt-engine.js, hunt-caches.js and hunt.css are only
+   site, each beside something worth seeing. A compass button in the pill
+   menu turns the hunt on; hunt-engine.js, hunt-caches.js and hunt.css are only
    fetched then. The choice is remembered, so the hunt stays on as you move
    between pages, until you turn it off.
 
@@ -17,7 +17,7 @@
 
   var doc = document;
   var root = doc.documentElement;
-  var VERSION = "1";
+  var VERSION = "2";
   var KEY = "hunt";            // "on" | "off"
   var KEY_HINT = "hunt-hint";  // first-visit hint shown once
 
@@ -39,9 +39,10 @@
   var q = location.search || "";
   var forcedOff = /[?&]hunt=off\b/.test(q) || window.CACHE_HUNT === false;
   var forcedOn = /[?&]hunt=on\b/.test(q);
-  var navInner = doc.querySelector(".nav .nav-inner");
+  var pill = doc.querySelector("[data-isl]");
+  var navPanel = pill && pill.querySelector(".isl-p-nav");
 
-  if (!supported || !navInner || forcedOff) {
+  if (!supported || !navPanel || forcedOff) {
     clearClasses();
     if (forcedOff) set(KEY, "off");
     return;
@@ -87,23 +88,15 @@
     return b;
   }
 
-  // None of the buttons may change the nav's existing layout:
-  //   desktop  — absolutely positioned in the nav's own right padding
-  //   phones   — absolutely positioned just left of the menu button
-  //   < 350px  — no room beside the logo, so it becomes the menu's last row
-  var toggles = [makeToggle("desk"), makeToggle("mob")];
-  var burger = navInner.querySelector(".nav-toggle");
-  var drawer = doc.querySelector(".mobile-menu");
-  navInner.classList.add("hunt-nav");
-  navInner.appendChild(toggles[0]);
-  navInner.insertBefore(toggles[1], burger && burger.parentNode === navInner ? burger : null);
-  if (drawer) { toggles.push(makeToggle("menu")); drawer.appendChild(toggles[2]); }
+  // One compass in the pill, beside Menu, and one inside the full menu
+  // (the only one on the narrowest phones).
+  var toggles = [makeToggle("pill"), makeToggle("menu")];
+  navPanel.insertBefore(toggles[0], navPanel.querySelector(".isl-more"));
+  var menuFoot = pill.querySelector(".isl-menu-foot");
+  if (menuFoot) menuFoot.appendChild(toggles[1]);
 
   function visibleToggle() {
-    for (var i = 0; i < toggles.length; i++) {
-      if (toggles[i].offsetWidth > 0 && !toggles[i].closest(".mobile-menu")) return toggles[i];
-    }
-    return null;
+    return pill.getAttribute("data-state") === "nav" && toggles[0].offsetWidth > 0 ? toggles[0] : null;
   }
   function setPressed(v) {
     toggles.forEach(function (b) { b.setAttribute("aria-pressed", v ? "true" : "false"); });
@@ -225,14 +218,15 @@
     var b = visibleToggle();
     if (!hintEl || !b) return hideHint();
     var r = b.getBoundingClientRect();
-    var right = Math.max(10, window.innerWidth - r.right - 8);
+    // Line up with the compass, but never run past the left edge of a phone.
+    hintEl.style.right = "10px";
+    var right = Math.max(10, Math.min(window.innerWidth - r.right - 8, window.innerWidth - hintEl.offsetWidth - 10));
     hintEl.style.top = Math.round(r.bottom + 12) + "px";
     hintEl.style.right = Math.round(right) + "px";
     hintEl.style.setProperty("--ax", Math.round(window.innerWidth - right - (r.left + r.width / 2)) + "px");
   }
   function showHint() {
     if (!canStore || get(KEY_HINT) || on || !visibleToggle()) return;
-    if (doc.querySelector(".mobile-menu.open")) return;
     set(KEY_HINT, "1");
     hintEl = doc.createElement("div");
     hintEl.className = "hunt-hint";
@@ -258,6 +252,6 @@
   } else if (get(KEY) === "on") {
     start(true);
   } else {
-    setTimeout(showHint, 2600);
+    setTimeout(showHint, pill.hasAttribute("data-isl-intro") ? 5200 : 2600);  // after the pill says hello
   }
 })();

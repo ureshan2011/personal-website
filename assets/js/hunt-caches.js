@@ -29,10 +29,10 @@ window.HUNT_CACHES = [
   {
     id: "start", page: "index.html", key: "index", pageName: "Home",
     name: "The starting point", level: 1,
-    clue: "Every hunt starts somewhere. Look where this site offers you four ways in.",
-    hint: "On the home page, just below the four doors, beside the line about sending a message.",
-    find: "Every page on this site sits behind one of those four doors, and so do the other seven caches.",
-    at: "#start-here .sh-fallback", within: "#start-here", u: 1, v: 0.5, dx: 44
+    clue: "Every hunt starts somewhere. Look just above the five things I do.",
+    hint: "On the home page, at the very top, above the five photos.",
+    find: "Researcher, lecturer, engineer, speaker, founder. Every page on this site sits behind one of those, and so do the other seven caches.",
+    at: "#top .hero-head", u: 0.94, v: 0.1
   },
   {
     id: "offer", page: "work-with-me.html", key: "work-with-me", pageName: "Work With Me",

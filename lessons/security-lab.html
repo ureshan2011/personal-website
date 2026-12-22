@@ -8,7 +8,7 @@
 <meta name="description" content="A deliberately insecure shop with twenty hidden vulnerabilities, from editable price tags and secrets in the page source to XSS, privilege escalation and…"/>
 <link rel="icon" href="../assets/images/icons/favicon.png"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
-<meta name="theme-color" content="#2f6bff"/>
+<meta name="theme-color" content="#121110"/>
 <link rel="canonical" href="https://www.yasassri.me/lessons/security-lab.html"/>
 <link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
 <meta property="og:type" content="article"/>
@@ -98,11 +98,11 @@
   ]
 }
 </script>
-<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
-<link href="../assets/css/fonts.css" rel="stylesheet"/>
-<link href="../assets/css/fonts-newsreader.css" rel="stylesheet"/>
+<link rel="preload" href="../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="../assets/css/shell.css" rel="stylesheet"/>
 <link href="../assets/css/redesign.css" rel="stylesheet"/>
 <link href="../assets/css/lesson-page.css" rel="stylesheet"/>
+<link href="../assets/css/site.css" rel="stylesheet"/>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
 <script>
@@ -114,49 +114,74 @@
 </head>
 <body class="lp-page">
 
-<div class="progress-bar"></div>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-logo" href="../index.html">Yasas Sri <em>Wickramasinghe</em></a>
-    <div class="nav-links">
-      <a href="../research.html">Research</a>
-      <a class="active" href="../teaching.html">Teaching</a>
-      <a href="../students.html">Students</a>
-      <a href="../products.html">Products</a>
-      <a href="../news.html">News</a>
-      <a href="../blogs.html">Writing</a>
-      <a href="../about.html">About</a>
-      <a href="../app/#/">Platform <span class="nav-badge">New</span></a>
-      <a href="../contact.html">Contact</a>
-      <a class="btn btn-solid" href="../work-with-me.html">Work With Me <span class="arrow">→</span></a>
+<!-- shell:nav active=lessons -->
+<div class="isl-dock">
+  <div class="isl" data-isl data-isl-round data-state="nav">
+    <svg class="isl-ring" data-isl-ring aria-hidden="true" focusable="false" width="0" height="0">
+      <path data-isl-ring-track fill="none"/>
+      <path data-isl-ring-fill fill="none" stroke-linecap="round"/>
+    </svg>
+    <a class="isl-me" href="../index.html" aria-label="Dr. Yasas Sri Wickramasinghe, home page">
+      <img src="../assets/images/home/island-avatar.webp" alt="" width="128" height="128"/>
+      <i class="isl-live" aria-hidden="true"></i>
+    </a>
+    <div class="isl-stage">
+      <nav class="isl-panel isl-p-nav is-on" data-panel="nav" aria-label="Main">
+        <a class="isl-name" href="../index.html">Yasas Sri</a>
+        <span class="isl-links">
+          <a href="../research.html">Research</a>
+          <a href="../teaching.html">Teaching</a>
+          <a href="../lessons.html" aria-current="page">Lessons</a>
+          <a href="../speaking.html">Speaking</a>
+          <a href="../about.html">About</a>
+        </span>
+        <button class="isl-more" type="button" data-isl-open aria-expanded="false" aria-controls="isl-menu">
+          <span class="isl-more-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="isl-more-t">Menu</span>
+        </button>
+        <a class="isl-cta" href="../work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+      </nav>
+      <button class="isl-panel isl-p-read" data-panel="read" type="button" data-isl-expand aria-hidden="true" tabindex="-1">
+        <small>Now reading</small><b data-isl-section>Welcome</b><span class="isl-pct" data-isl-pct>0%</span>
+      </button>
+      <div class="isl-panel isl-p-menu" data-panel="menu" id="isl-menu" aria-hidden="true">
+        <div class="isl-menu-head">
+          <span><small>Menu</small><b>Dr. Yasas Sri Wickramasinghe</b></span>
+          <button class="isl-close" type="button" data-isl-close aria-label="Close menu">×</button>
+        </div>
+        <ul class="isl-menu-grid">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../lessons.html" aria-current="page">Free lessons</a></li>
+          <li><a href="../students.html">Students</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../speaking.html">Speaking</a></li>
+          <li><a href="../workshops.html">Workshops</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../products.html">Products</a></li>
+          <li><a href="../news.html">News</a></li>
+          <li><a href="../blogs.html">Writing</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../app/#/">Platform <em class="isl-new">New</em></a></li>
+          <li><a href="../cv/">CV</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <div class="isl-menu-foot">
+          <a class="isl-cta" href="../work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+          <a class="isl-ghost" href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus ↗</a>
+        </div>
+      </div>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
-</nav>
-<div class="mobile-menu">
-  <a href="../index.html"><span class="idx">01</span>Home</a>
-  <a href="../work-with-me.html"><span class="idx">02</span>Work With Me</a>
-  <a href="../speaking.html"><span class="idx">03</span>Speaking</a>
-  <a href="../research.html"><span class="idx">04</span>Research</a>
-  <a class="active" href="../teaching.html"><span class="idx">05</span>Teaching</a>
-  <a href="../students.html"><span class="idx">06</span>Students</a>
-  <a href="../products.html"><span class="idx">07</span>Products</a>
-  <a href="../news.html"><span class="idx">08</span>News</a>
-  <a href="../blogs.html"><span class="idx">09</span>Writing</a>
-  <a href="../about.html"><span class="idx">10</span>About</a>
-  <a href="../app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
-  <a href="../contact.html"><span class="idx">12</span>Contact</a>
-  <a href="../cv/"><span class="idx">13</span>Curriculum Vitae</a>
 </div>
+<!-- /shell:nav -->
 
 <main>
 
-<header class="lp-hero" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+<header class="lp-hero" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
   <div class="container lp-hero-grid">
     <div>
       <nav class="lp-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../teaching.html">Teaching</a><span aria-hidden="true">/</span><a href="../lessons.html">Lessons</a><span aria-hidden="true">/</span><a href="../lessons.html#mbi802">MBI802</a><span aria-hidden="true">/</span><span aria-current="page">SwiftShop security lab</span></nav>
-      <div class="lp-tags"><a class="lp-tag lp-tag--course" href="../lessons.html#mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">MBI802</a><span class="lp-tag">Lab</span></div>
+      <div class="lp-tags"><a class="lp-tag lp-tag--course" href="../lessons.html#mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">MBI802</a><span class="lp-tag">Lab</span></div>
       <h1>SwiftShop security lab</h1>
       <p class="lp-lead">A deliberately insecure shop with twenty hidden vulnerabilities, from editable price tags and secrets in the page source to XSS, privilege escalation and business-logic flaws. Find them, exploit them, then explain the fix.</p>
       <div class="lp-facts"><span><b>Database Management Systems</b></span><span>3 min read</span><span>Free, no login</span></div>
@@ -172,7 +197,7 @@
   </div>
 </header>
 
-<div class="lp-body" id="lesson" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+<div class="lp-body" id="lesson" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
   <div class="container lp-layout is-solo">
     
     <article class="lp-article">
@@ -235,17 +260,17 @@
       <p>Everything above is on one page so you can read it anywhere. The lesson itself runs in your browser: no login, no install.</p>
     </div>
     <div class="lp-actions" style="margin-top:0">
-      <a class="btn btn-solid lp-go" href="https://ureshan2011.github.io/thisisnotalms/security-lab.html" target="_blank" rel="noopener" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">Open the interactive lesson <span class="arrow">↗</span></a>
+      <a class="btn btn-solid lp-go" href="https://ureshan2011.github.io/thisisnotalms/security-lab.html" target="_blank" rel="noopener" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">Open the interactive lesson <span class="arrow">↗</span></a>
       <a class="btn" href="../lessons.html">All lessons <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
 
-<section class="lp-section soft" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+<section class="lp-section soft" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
   <div class="container">
     <div class="lp-section-head"><h2>More from MBI802, Database Management Systems</h2></div>
     <div class="lp-cards">
-        <a class="lp-card" href="../lessons/intro-to-dbms.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+        <a class="lp-card" href="../lessons/intro-to-dbms.html" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
           <span class="lp-card-media"><img src="../assets/images/lessons/intro-to-dbms-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
           <span class="lp-card-body">
             <span class="lp-card-meta">MBI802 · Lesson</span>
@@ -254,7 +279,7 @@
             <span class="lp-card-cta">Read the lesson →</span>
           </span>
         </a>
-        <a class="lp-card" href="../lessons/mysql-setup.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+        <a class="lp-card" href="../lessons/mysql-setup.html" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
           <span class="lp-card-media"><img src="../assets/images/lessons/mysql-setup-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
           <span class="lp-card-body">
             <span class="lp-card-meta">MBI802 · Video</span>
@@ -263,7 +288,7 @@
             <span class="lp-card-cta">Read the lesson →</span>
           </span>
         </a>
-        <a class="lp-card" href="../app/lessons/sql-programming.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+        <a class="lp-card" href="../app/lessons/sql-programming.html" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
           <span class="lp-card-media"><img src="../assets/images/lessons/sql-programming-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
           <span class="lp-card-body">
             <span class="lp-card-meta">MBI802 · Lesson</span>
@@ -272,7 +297,7 @@
             <span class="lp-card-cta">Read the lesson →</span>
           </span>
         </a>
-        <a class="lp-card" href="https://ureshan2011.github.io/thisisnotalms/#/sql-sandbox" target="_blank" rel="noopener" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+        <a class="lp-card" href="https://ureshan2011.github.io/thisisnotalms/#/sql-sandbox" target="_blank" rel="noopener" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
           <span class="lp-card-media"><img src="../assets/images/lessons/sql-sandbox-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
           <span class="lp-card-body">
             <span class="lp-card-meta">MBI802 · Practice</span>
@@ -281,7 +306,7 @@
             <span class="lp-card-cta">Open on the lessons site ↗</span>
           </span>
         </a>
-        <a class="lp-card" href="../app/lessons/database-concepts.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+        <a class="lp-card" href="../app/lessons/database-concepts.html" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
           <span class="lp-card-media"><img src="../assets/images/lessons/database-concepts-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
           <span class="lp-card-body">
             <span class="lp-card-meta">MBI802 · Lesson</span>
@@ -290,7 +315,7 @@
             <span class="lp-card-cta">Read the lesson →</span>
           </span>
         </a>
-        <a class="lp-card" href="../lessons/web-architecture.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+        <a class="lp-card" href="../lessons/web-architecture.html" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
           <span class="lp-card-media"><img src="../assets/images/lessons/web-architecture-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
           <span class="lp-card-body">
             <span class="lp-card-meta">MBI802 · Lesson</span>
@@ -304,23 +329,59 @@
 </section>
 </main>
 
-<footer>
-  <div class="container footer-inner">
+<!-- shell:foot -->
+<footer class="foot">
+  <nav class="foot-cols" aria-label="Footer">
     <div>
-      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
-      <div class="footer-copy">&copy; <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+      <h3>Work with me</h3>
+      <a href="../work-with-me.html">Consulting</a>
+      <a href="../speaking.html">Speaking</a>
+      <a href="../workshops.html">Workshops</a>
+      <a href="../case-studies.html">Case studies</a>
+      <a href="../media.html">Media</a>
+      <a href="../app/#/consult">Book a free consultation</a>
     </div>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter/X</a>
-      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+    <div>
+      <h3>Explore</h3>
+      <a href="../about.html">About</a>
+      <a href="../research.html">Research</a>
+      <a href="../teaching.html">Teaching</a>
+      <a href="../lessons.html">Free lessons</a>
+      <a href="../students.html">Students</a>
+      <a href="../products.html">Products</a>
+      <a href="../news.html">News and events</a>
+      <a href="../blogs.html">Writing</a>
       <a href="../contact.html">Contact</a>
     </div>
-  </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
+      <a href="https://yasassri.medium.com" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://github.com/ureshan2011" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="../app/#/newsletter">Newsletter</a>
+      <a href="../app/#/forum">Community forum</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus, founder ↗</a>
+      <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
+      <a href="../playbook.html">AR Design Playbook (free)</a>
+      <a href="../ar.html">Try AR on your phone</a>
+      <a href="../app/#/book">The Collaboration Reflex (book)</a>
+      <a href="../cv/">Curriculum Vitae</a>
+      <a href="../research.html#publications">Publications</a>
+      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
+    </div>
+  </nav>
+  <p class="foot-end"><span>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</span><span>Ōtautahi Christchurch, 43.53° S, 172.63° E</span></p>
 </footer>
+<!-- /shell:foot -->
 
 <script src="../assets/js/premium.js"></script>
+<script src="../assets/js/island.js"></script>
 <script src="../assets/js/hunt.js" defer></script>
 <script src="../assets/js/lesson-page.js" defer></script>
 </body>

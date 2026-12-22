@@ -112,7 +112,7 @@
         var id = a.getAttribute("href");
         if (id && id.length > 1) {
           var target = document.querySelector(id);
-          if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -72 }); }
+          if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -92 }); }
         }
       });
     });

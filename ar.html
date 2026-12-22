@@ -9,7 +9,7 @@
 <meta name="author" content="Yasas Sri Wickramasinghe"/>
 <meta name="keywords" content="augmented reality for beginners, try AR in browser, no-app AR demo, AR Quick Look, Scene Viewer, ARCore, AR workshop, Code Champ 2026, AR game development, plane detection, occlusion, location-based AR, shared AR, Yasas Sri Wickramasinghe, HIT Lab NZ"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
-<meta name="theme-color" content="#2f6bff"/>
+<meta name="theme-color" content="#121110"/>
 <link rel="canonical" href="https://www.yasassri.me/ar.html"/>
 <link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
 <!-- Open Graph -->
@@ -88,9 +88,8 @@
 }
 </script>
 
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
-<link href="assets/css/fonts.css" rel="stylesheet"/>
-<link href="assets/css/fonts-newsreader.css" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="assets/css/shell.css" rel="stylesheet"/>
 <link href="assets/css/redesign.css" rel="stylesheet"/>
 <style>
   /* Images carry width/height attributes for layout stability; without this
@@ -106,7 +105,7 @@
   .yt-facade iframe { width: 100%; height: 100%; border: 0; display: block; }
 
   /* ---- explainer diagrams ----------------------------------------------- */
-  .ar-diagram { --d-bg:#f7f9fc; --d-room:#eef2f8; --d-mesh:#2f6bff; --d-cone:#4d7dff22; --d-cone-line:#4d7dff; }
+  .ar-diagram { --d-bg:#f4f5f7; --d-room:#eef2f8; --d-mesh:#c53a08; --d-cone:#4d7dff22; --d-cone-line:#4d7dff; }
   .ar-diagram svg { width: 100%; height: auto; display: block; background: var(--d-bg); }
   /* Scoped on the wrapper, never inside the SVG: an inline <svg><style> leaks
      to the whole document, and the two toggles would then cancel each other. */
@@ -115,7 +114,7 @@
   [data-occ="off"] .occ-on { display: none; }
   /* flex (not inline-flex) so the button drops onto its own line under the caption */
   .diagram-toggle { display: flex; width: fit-content; align-items: center; margin-top: 14px; padding: 8px 16px; border-radius: 999px;
-    border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); font: inherit; font-size: 13px;
+    border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); font: inherit; font-size: 15px;
     font-weight: 600; cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
   .diagram-toggle:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
   .diagram-toggle[aria-pressed="false"] { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
@@ -125,7 +124,7 @@
   .spotlight code { font-size: .92em; background: var(--bg-panel); padding: 2px 6px; border-radius: 5px; }
   .spotlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 26px; }
   .spotlight-grid .req { background: var(--bg-soft); }
-  .spotlight-grid .req i { font-size: 16px; line-height: 1; }
+  .spotlight-grid .req i { font-size: 17px; line-height: 1; }
 
   /* ---- AR stage --------------------------------------------------------- */
   .ar-shell { display: grid; grid-template-columns: 1fr; border: 1px solid var(--line); border-radius: var(--radius);
@@ -135,18 +134,17 @@
   /* The object itself, on a soft studio backdrop. A still image on purpose:
      the real thing is in the AR viewer, and the page stays light. */
   .ar-visual { position: relative; display: grid; place-items: center; min-height: 300px; padding: 34px 24px 26px;
-    background: radial-gradient(90% 70% at 50% 34%, #ffffff 0%, #e9f0ff 58%, #dfe7f6 100%); }
+    background: radial-gradient(90% 70% at 50% 34%, #ffffff 0%, #fdeee7 58%, #dfe7f6 100%); }
   .ar-visual::after { content: ""; position: absolute; left: 50%; bottom: 13%; width: 58%; height: 9%; transform: translateX(-50%);
-    border-radius: 50%; background: radial-gradient(closest-side, rgba(19,26,38,.16), rgba(19,26,38,0)); }
+    border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 17, 14,.16), rgba(20, 17, 14,0)); }
   .ar-visual img { position: relative; z-index: 1; width: auto; height: auto; max-height: 340px; max-width: 72%; }
-  .ar-size { position: absolute; z-index: 2; left: 16px; top: 16px; font-size: 12px; font-weight: 600; color: var(--ink-soft);
+  .ar-size { position: absolute; z-index: 2; left: 16px; top: 16px; font-size: 14px; font-weight: 600; color: var(--ink-soft);
     background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
 
   .ar-panel { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: clamp(24px, 4vw, 40px);
     border-top: 1px solid var(--line); }
   @media (min-width: 820px) { .ar-panel { border-top: 0; border-left: 1px solid var(--line); } }
-  .ar-chip { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-size: 12px; font-weight: 600;
-    letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 6px 12px 6px 10px;
+  .ar-chip { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-size: 14px; font-weight: 600; border-radius: 999px; padding: 6px 12px 6px 10px;
     background: var(--bg-panel); color: var(--ink-soft); }
   .ar-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
   .ar-chip[data-tone="good"] { background: #e6f5ec; color: #1b6e43; }
@@ -155,38 +153,38 @@
   @keyframes arPulse { 50% { opacity: .25; } }
   .ar-panel h3 { font-size: clamp(21px, 2.4vw, 26px); line-height: 1.25; }
   .ar-panel h3:focus { outline: none; }
-  .ar-panel p { font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+  .ar-panel p { font-size: 17px; color: var(--ink-soft); line-height: 1.6; }
   .ar-panel p b { color: var(--ink); font-weight: 600; }
   .ar-panel p a { color: var(--accent); font-weight: 600; white-space: nowrap; }
   .ar-panel p a:hover { text-decoration: underline; }
   .ar-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .ar-actions:empty { display: none; }
-  .ar-launch { height: 52px; padding: 0 26px; font-size: 15px; }
+  .ar-launch { height: 52px; padding: 0 26px; font-size: 17px; }
   .ar-launch svg { width: 20px; height: 20px; flex: none; }
   .ar-launch[hidden], .ar-tips[hidden], .ar-qr[hidden] { display: none; }
 
   .ar-tips { list-style: none; display: grid; gap: 10px; padding-top: 16px; border-top: 1px dashed var(--line-strong); }
-  .ar-tips li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .ar-tips li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 16px; color: var(--ink-soft); line-height: 1.5; }
   .ar-tips li span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft);
-    color: var(--accent); font-size: 12.5px; font-weight: 700; }
+    color: var(--accent); font-size: 14px; font-weight: 700; }
   .ar-tips b { color: var(--ink); font-weight: 600; }
 
   .ar-qr { display: flex; align-items: center; gap: 18px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
     background: var(--bg-soft); }
   .ar-qr img { width: 120px; height: 120px; border-radius: 8px; flex: none; }
-  .ar-qr p { font-size: 13.5px; margin: 0; }
-  .ar-qr code { font-size: 13px; color: var(--ink); }
+  .ar-qr p { font-size: 15px; margin: 0; }
+  .ar-qr code { font-size: 15px; color: var(--ink); }
 
-  .ar-privacy { font-size: 13px !important; color: var(--muted) !important; }
+  .ar-privacy { font-size: 15px !important; color: var(--muted) !important; }
 
   @media (prefers-reduced-motion: reduce) { .ar-chip[data-tone="info"]::before { animation: none; } }
 
   /* ---- requirements ----------------------------------------------------- */
   .req-list { display: grid; gap: 12px; margin-top: 18px; }
   .req { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); }
-  .req b { display: block; font-size: 14.5px; }
-  .req span { display: block; font-size: 13.5px; color: var(--ink-soft); margin-top: 3px; }
-  .req i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; }
+  .req b { display: block; font-size: 16px; }
+  .req span { display: block; font-size: 15px; color: var(--ink-soft); margin-top: 3px; }
+  .req i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 15px; }
 
   /* ---- video cards ------------------------------------------------------ */
   .clip-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
@@ -198,18 +196,18 @@
     background: rgba(13,18,32,.62); border: 1px solid rgba(255,255,255,.28); display: grid; place-items: center; transition: background .2s var(--ease), transform .2s var(--ease); }
   .clip-play::after { content: ""; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
   .clip-frame:hover .clip-play, .clip-frame:focus-visible .clip-play { background: var(--accent); transform: translate(-50%,-50%) scale(1.06); }
-  .clip-size { position: absolute; right: 10px; bottom: 10px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(13,18,32,.74); border-radius: 6px; padding: 4px 8px; }
+  .clip-size { position: absolute; right: 10px; bottom: 10px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(13,18,32,.74); border-radius: 6px; padding: 4px 8px; }
   .clip-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
   .clip-body h3 { margin-bottom: 6px; }
-  .clip-body p { font-size: 14.5px; color: var(--ink-soft); flex: 1; }
-  .clip-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: 13.5px; font-weight: 600; }
+  .clip-body p { font-size: 16px; color: var(--ink-soft); flex: 1; }
+  .clip-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: 15px; font-weight: 600; }
   .clip-links a { color: var(--accent); }
   .clip-links a:hover { text-decoration: underline; }
 
   /* ---- figures ---------------------------------------------------------- */
   .fig { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
   .fig img { width: 100%; height: auto; background: #fff; }
-  .fig figcaption { padding: 14px 18px 16px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; border-top: 1px solid var(--line); }
+  .fig figcaption { padding: 14px 18px 16px; font-size: 15px; color: var(--ink-soft); line-height: 1.5; border-top: 1px solid var(--line); }
   .fig figcaption b { color: var(--ink); font-weight: 600; }
   .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
 
@@ -217,13 +215,14 @@
   .step-list { counter-reset: step; display: grid; gap: 16px; margin-top: 22px; }
   .step { position: relative; padding-left: 46px; }
   .step::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; border-radius: 9px;
-    background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
-  .step b { display: block; font-size: 15px; }
-  .step span { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 3px; }
+    background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 700; display: grid; place-items: center; }
+  .step b { display: block; font-size: 17px; }
+  .step span { display: block; font-size: 16px; color: var(--ink-soft); margin-top: 3px; }
 
-  .note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 14px; color: var(--ink-soft); }
+  .note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 16px; color: var(--ink-soft); }
   .note b { color: var(--ink); }
 </style>
+<link href="assets/css/site.css" rel="stylesheet"/>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
 <script>
@@ -235,41 +234,66 @@
 </head>
 <body>
 
-<div class="progress-bar"></div>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Yasas Sri <em>Wickramasinghe</em></a>
-    <div class="nav-links">
-      <a href="research.html">Research</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="students.html">Students</a>
-      <a href="products.html">Products</a>
-      <a href="news.html">News</a>
-      <a href="blogs.html">Writing</a>
-      <a href="about.html">About</a>
-      <a href="app/#/">Platform <span class="nav-badge">New</span></a>
-      <a href="contact.html">Contact</a>
-      <a class="btn btn-solid" href="#try">Try AR <span class="arrow">↓</span></a>
+<!-- shell:nav cta="#try|Try AR|↓" -->
+<div class="isl-dock">
+  <div class="isl" data-isl data-isl-round data-state="nav">
+    <svg class="isl-ring" data-isl-ring aria-hidden="true" focusable="false" width="0" height="0">
+      <path data-isl-ring-track fill="none"/>
+      <path data-isl-ring-fill fill="none" stroke-linecap="round"/>
+    </svg>
+    <a class="isl-me" href="index.html" aria-label="Dr. Yasas Sri Wickramasinghe, home page">
+      <img src="assets/images/home/island-avatar.webp" alt="" width="128" height="128"/>
+      <i class="isl-live" aria-hidden="true"></i>
+    </a>
+    <div class="isl-stage">
+      <nav class="isl-panel isl-p-nav is-on" data-panel="nav" aria-label="Main">
+        <a class="isl-name" href="index.html">Yasas Sri</a>
+        <span class="isl-links">
+          <a href="research.html">Research</a>
+          <a href="teaching.html">Teaching</a>
+          <a href="lessons.html">Lessons</a>
+          <a href="speaking.html">Speaking</a>
+          <a href="about.html">About</a>
+        </span>
+        <button class="isl-more" type="button" data-isl-open aria-expanded="false" aria-controls="isl-menu">
+          <span class="isl-more-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="isl-more-t">Menu</span>
+        </button>
+        <a class="isl-cta" href="#try">Try AR <span aria-hidden="true">↓</span></a>
+      </nav>
+      <button class="isl-panel isl-p-read" data-panel="read" type="button" data-isl-expand aria-hidden="true" tabindex="-1">
+        <small>Now reading</small><b data-isl-section>Welcome</b><span class="isl-pct" data-isl-pct>0%</span>
+      </button>
+      <div class="isl-panel isl-p-menu" data-panel="menu" id="isl-menu" aria-hidden="true">
+        <div class="isl-menu-head">
+          <span><small>Menu</small><b>Dr. Yasas Sri Wickramasinghe</b></span>
+          <button class="isl-close" type="button" data-isl-close aria-label="Close menu">×</button>
+        </div>
+        <ul class="isl-menu-grid">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teaching.html">Teaching</a></li>
+          <li><a href="lessons.html">Free lessons</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="speaking.html">Speaking</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="blogs.html">Writing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="app/#/">Platform <em class="isl-new">New</em></a></li>
+          <li><a href="cv/">CV</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="isl-menu-foot">
+          <a class="isl-cta" href="#try">Try AR <span aria-hidden="true">↓</span></a>
+          <a class="isl-ghost" href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus ↗</a>
+        </div>
+      </div>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
-</nav>
-<div class="mobile-menu">
-  <a href="index.html"><span class="idx">01</span>Home</a>
-  <a href="work-with-me.html"><span class="idx">02</span>Work With Me</a>
-  <a href="speaking.html"><span class="idx">03</span>Speaking</a>
-  <a href="research.html"><span class="idx">04</span>Research</a>
-  <a href="teaching.html"><span class="idx">05</span>Teaching</a>
-  <a href="students.html"><span class="idx">06</span>Students</a>
-  <a href="products.html"><span class="idx">07</span>Products</a>
-  <a href="news.html"><span class="idx">08</span>News</a>
-  <a href="blogs.html"><span class="idx">09</span>Writing</a>
-  <a href="about.html"><span class="idx">10</span>About</a>
-  <a href="app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
-  <a href="contact.html"><span class="idx">12</span>Contact</a>
-  <a href="cv/"><span class="idx">13</span>Curriculum Vitae</a>
 </div>
+<!-- /shell:nav -->
 
 <header class="page-hero">
   <div class="container">
@@ -296,7 +320,6 @@
 <section class="section" id="try">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">01</span>
       <h2>Put a crystal <em>on your floor</em>.</h2>
       <p>
         One object, done properly. Your phone finds the floor, places a life-size crystal on it,
@@ -416,7 +439,6 @@
 <section class="section" id="how" style="background:var(--bg-soft);">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">02</span>
       <h2>How a phone turns a camera into <em>a window</em>.</h2>
       <p>
         Nothing is really standing on your floor. The phone is drawing a 3D object into
@@ -516,7 +538,6 @@
 <section class="section" id="concepts" style="background:var(--bg-soft);">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">03</span>
       <h2>Five ideas that make AR <em>feel real</em>.</h2>
       <p>
         The crystal above is one object on one floor. Five more layers sit between it and a real AR game —
@@ -563,7 +584,6 @@
 <section class="section" id="clips">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">04</span>
       <h2>The same ideas, <em>actually running</em>.</h2>
       <p>
         Four experiments from my PhD work at HIT Lab NZ, built with the Niantic Lightship SDK
@@ -660,7 +680,6 @@
 <section class="section" id="game" style="background:var(--bg-soft);">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">05</span>
       <h2>Now make it a game: <em>AR hide-and-seek</em>.</h2>
       <p>
         Everything above is plumbing. This is what it was for — a hide-and-seek game where one player
@@ -769,7 +788,6 @@
 <section class="section" id="design">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">06</span>
       <h2>Designing it before <em>building</em> it.</h2>
       <p>
         The most useful lesson from years of AR research is unglamorous: sketch the rules first.
@@ -833,7 +851,6 @@
 <section class="section" id="build" style="background:var(--bg-soft);">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">07</span>
       <h2>Where to start, <em>honestly</em>.</h2>
       <p>
         If today is your first day with AR, here is the order I'd recommend — easiest first,
@@ -967,23 +984,59 @@
   </div>
 </section>
 
-<footer>
-  <div class="container footer-inner">
+<!-- shell:foot -->
+<footer class="foot">
+  <nav class="foot-cols" aria-label="Footer">
     <div>
-      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
-      <div class="footer-copy">© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+      <h3>Work with me</h3>
+      <a href="work-with-me.html">Consulting</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="media.html">Media</a>
+      <a href="app/#/consult">Book a free consultation</a>
     </div>
-    <div class="footer-links">
-      <a href="news.html">Events</a>
+    <div>
+      <h3>Explore</h3>
+      <a href="about.html">About</a>
       <a href="research.html">Research</a>
-      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="lessons.html">Free lessons</a>
+      <a href="students.html">Students</a>
+      <a href="products.html">Products</a>
+      <a href="news.html">News and events</a>
+      <a href="blogs.html">Writing</a>
       <a href="contact.html">Contact</a>
     </div>
-  </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
+      <a href="https://yasassri.medium.com" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://github.com/ureshan2011" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="app/#/newsletter">Newsletter</a>
+      <a href="app/#/forum">Community forum</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus, founder ↗</a>
+      <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
+      <a href="playbook.html">AR Design Playbook (free)</a>
+      <a href="ar.html">Try AR on your phone</a>
+      <a href="app/#/book">The Collaboration Reflex (book)</a>
+      <a href="cv/">Curriculum Vitae</a>
+      <a href="research.html#publications">Publications</a>
+      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
+    </div>
+  </nav>
+  <p class="foot-end"><span>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</span><span>Ōtautahi Christchurch, 43.53° S, 172.63° E</span></p>
 </footer>
+<!-- /shell:foot -->
 
 <script src="assets/js/premium.js" defer></script>
+<script src="assets/js/island.js" defer></script>
 <script src="assets/js/hunt.js" defer></script>
 <script src="assets/js/ar-view.js" defer></script>
 <script>

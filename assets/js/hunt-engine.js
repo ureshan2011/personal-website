@@ -601,9 +601,8 @@
   function build() {
     var layer = make("section", "hunt-layer", { id: "hunt-layer", "aria-label": "Cache hunt" });
     S.layer = layer;
-    // Right after the nav (and its mobile drawer): Tab goes compass → hunt → page.
-    var nav = doc.querySelector(".nav"), after = nav;
-    if (nav && nav.nextElementSibling && nav.nextElementSibling.classList.contains("mobile-menu")) after = nav.nextElementSibling;
+    // Right after the pill menu: Tab goes compass → hunt → page.
+    var after = doc.querySelector(".isl-dock");
     if (after && after.parentNode) after.parentNode.insertBefore(layer, after.nextSibling);
     else doc.body.appendChild(layer);
 
@@ -692,8 +691,7 @@
     if (focusInside && s.opts.toggles) {
       for (var i = 0; i < s.opts.toggles.length; i++) {
         var t = s.opts.toggles[i];
-        var inClosedDrawer = t.closest(".mobile-menu") && !t.closest(".mobile-menu.open");
-        if (t.offsetWidth && !inClosedDrawer) { t.focus(); break; }
+        if (t.offsetWidth && t.closest(".isl-panel.is-on")) { t.focus(); break; }
       }
     }
   }
