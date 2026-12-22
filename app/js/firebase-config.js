@@ -19,7 +19,7 @@
      1. Firebase Console -> Hosting: add a site in this project and connect the
         custom domain auth.yasassri.me (DNS records at the registrar), then
         deploy once so the site is live. Firebase serves /__/auth/handler there
-        automatically. The main site stays on Azure Static Web Apps.
+        automatically. The main site stays on GitHub Pages.
      2. Firebase Console -> Authentication -> Settings -> Authorized domains:
         add auth.yasassri.me
      3. Google Cloud -> Credentials -> the Web OAuth client: add

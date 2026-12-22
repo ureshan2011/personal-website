@@ -7,7 +7,7 @@ the page never talks to Instagram at runtime.
 
 `scripts/sync-instagram-wall.mjs` maintains both. The workflow "Instagram wall sync"
 (`.github/workflows/instagram-wall.yml`) runs it daily and on demand; if anything changed it
-commits to `main` and deploys to Azure Static Web Apps.
+commits to `main` and deploys to GitHub Pages.
 
 ## Add or remove a post today (no token)
 
