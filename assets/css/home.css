@@ -53,7 +53,7 @@ h1 { font-size: clamp(38px, 4.9vw, 70px); line-height: 1.02; letter-spacing: -.0
 .role-links a:hover { color: var(--accent); }
 .role-links a:hover i { transform: translateX(4px); }
 
-@media (min-width: 1101px) {
+@media (min-width: 1181px) {
   .js .roles { display: flex; height: clamp(430px, calc(100vh - 400px), 520px); }
   .js .role { flex: 1 1 0; min-width: 0; transition: flex-grow .65s var(--ease); }
   .js .role:not(.is-open):hover { flex-grow: 1.22; }
@@ -70,14 +70,14 @@ h1 { font-size: clamp(38px, 4.9vw, 70px); line-height: 1.02; letter-spacing: -.0
   .js .role.is-open .role-tab button { inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
   .js .role-body { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; opacity: 0; visibility: hidden; transition: opacity .12s; }
   .js .role.is-open .role-body { opacity: 1; visibility: visible; transition: opacity .3s .28s; }
-  .js .role-in { display: flex; flex-direction: column; height: 100%; padding: 32px 34px 22px; min-width: 390px; }
+  .js .role-in { display: flex; flex-direction: column; height: 100%; padding: 32px clamp(24px, 2.35vw, 34px) 22px; min-width: 350px; }
   .js .role-links { margin-top: auto; }
 }
 /* the open role keeps keyboard focus, so show it on the panel */
 .js .role.is-open:has(button:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* tablets and phones: a stacked accordion */
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .js .roles { grid-template-columns: 1fr; gap: 8px; }
   .js .role-img { position: absolute; inset: 0 0 auto auto; width: 38%; height: 72px; }
   .js .role.is-open .role-img { position: static; width: 100%; height: 230px; }
@@ -88,7 +88,7 @@ h1 { font-size: clamp(38px, 4.9vw, 70px); line-height: 1.02; letter-spacing: -.0
   .js .role:not(.is-open) .role-body { display: none; }
   .js .role-in { padding: 22px 20px 10px; }
 }
-@media (min-width: 641px) and (max-width: 1100px) {
+@media (min-width: 641px) and (max-width: 1180px) {
   .js .role.is-open { display: grid; grid-template-columns: 40% 1fr; }
   .js .role.is-open .role-img { height: 100%; min-height: 380px; }
   .js .role-in { padding: 30px 30px 16px; }
@@ -472,5 +472,5 @@ h2 { font-size: clamp(32px, 3.6vw, 50px); font-weight: 600; letter-spacing: -.04
 @media (max-width: 420px) { .isl-p-nav .isl-cta { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
 }
