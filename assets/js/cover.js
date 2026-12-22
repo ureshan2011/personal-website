@@ -1,6 +1,6 @@
-/* Cover Story home page: load-in sequence, scroll parallax, partner marquee,
-   section reveals. Uses only `translate`/`rotate` for scroll motion so it
-   never fights the CSS `transform` used by the entrance animations.
+/* Homepage motion: masthead load-in, count-up, photo reveals, gentle scroll
+   parallax. Uses only `translate`/`scale` for scroll motion so it never
+   fights the CSS `transform` used by the entrance animations.
    Respects prefers-reduced-motion: everything is shown, nothing moves. */
 (function () {
   "use strict";
@@ -56,83 +56,50 @@
   var revs = document.querySelectorAll("[data-cv-reveal]");
   if ("IntersectionObserver" in window && !reduced) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("cv-seen"); io.unobserve(e.target); } });
+      es.forEach(function (e) { if (e.isIntersecting) { show(e.target); } });
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    var show = function (el) { el.classList.add("cv-seen"); io.unobserve(el); };
     revs.forEach(function (el) { io.observe(el); });
+    // Anything already scrolled past (a fling, an anchor link) is simply open.
+    var passT = null;
+    window.addEventListener("scroll", function () {
+      if (passT !== null) return;
+      passT = setTimeout(function () {
+        passT = null;
+        document.querySelectorAll("[data-cv-reveal]:not(.cv-seen)").forEach(function (el) {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.6) show(el);
+        });
+      }, 160);
+    }, { passive: true });
   } else {
     revs.forEach(function (el) { el.classList.add("cv-seen"); });
   }
 
   if (reduced) return;
 
-  // ---- scroll-driven motion ----
+  // ---- scroll-driven motion: the masthead sinks behind the portrait, and
+  // full-bleed photos drift inside their frames. Runs only on scroll. ----
   var mast = hero.querySelector("[data-cv-mast]");
   var face = hero.querySelector("[data-cv-face]");
-  var sticker = hero.querySelector("[data-cv-sticker]");
-  var depth = Array.prototype.slice.call(hero.querySelectorAll("[data-cv-depth]"));
-  var slide = document.querySelector("[data-cv-slide]");
   var inners = Array.prototype.slice.call(document.querySelectorAll("[data-cv-inner]"));
-  var marquee = document.querySelector("[data-cv-marquee]");
-  var track = marquee && marquee.querySelector(".cv-logos-track");
-  if (track) {
-    var clone = track.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    Array.prototype.slice.call(clone.querySelectorAll("img")).forEach(function (im) { im.alt = ""; });
-    marquee.appendChild(clone);
-    var clone2 = clone.cloneNode(true); marquee.appendChild(clone2);
-  }
-
-  var lastY = window.scrollY, vel = 0, mx = 0, hover = false;
-  if (marquee) {
-    marquee.addEventListener("pointerenter", function () { hover = true; });
-    marquee.addEventListener("pointerleave", function () { hover = false; });
-  }
-  var vh = window.innerHeight;
-  window.addEventListener("resize", function () { vh = window.innerHeight; });
-
-  var tick = function () {
-    var y = window.scrollY;
-    var dy = y - lastY; lastY = y;
-    vel += (dy - vel) * 0.12;
-
-    // hero parallax (only while the hero is on screen)
-    var hh = hero.offsetHeight;
+  var wide = window.matchMedia("(min-width: 901px)");
+  var raf = null;
+  function frame() {
+    raf = null;
+    var y = window.scrollY, vh = window.innerHeight, hh = hero.offsetHeight;
     if (y < hh + 50) {
-      var p = Math.min(1, Math.max(0, y / hh));
-      if (mast) { mast.style.translate = "0 " + (y * 0.38).toFixed(1) + "px"; mast.style.opacity = (1 - p * 0.9).toFixed(3); }
-      if (face) { face.style.translate = "0 " + (y * -0.06).toFixed(1) + "px"; face.style.scale = (1 + p * 0.07).toFixed(4); }
-      depth.forEach(function (el) {
-        var d = +el.getAttribute("data-cv-depth");
-        el.style.translate = "0 " + (-y * d).toFixed(1) + "px";
-      });
-      if (sticker) sticker.style.rotate = (p * 160).toFixed(2) + "deg";
+      if (mast) mast.style.translate = wide.matches ? "0 " + (y * 0.3).toFixed(1) + "px" : "";
+      if (face) face.style.scale = wide.matches ? (1 + Math.min(1, y / hh) * 0.06).toFixed(4) : "";
     }
-
-    // "In this issue" slides in from the right as it crosses the viewport
-    if (slide) {
-      var r = slide.getBoundingClientRect();
-      if (r.bottom > -100 && r.top < vh + 100) {
-        var k = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.9)));
-        slide.style.translate = ((1 - k) * 18).toFixed(2) + "vw 0";
-      }
-    }
-
-    // images drift inside their frames
     inners.forEach(function (im) {
-      var b = im.parentNode.getBoundingClientRect();
+      var b = im.closest("figure").getBoundingClientRect();
       if (b.bottom < -50 || b.top > vh + 50) return;
-      var off = (b.top + b.height / 2 - vh / 2) / vh;
-      im.style.translate = "0 " + (off * -9).toFixed(2) + "%";
+      var off = Math.max(-1, Math.min(1, (b.top + b.height / 2 - vh / 2) / vh));
+      im.style.translate = "0 " + (off * -5).toFixed(2) + "%";
     });
-
-    // partner marquee: drifts, speeds up and leans with scroll velocity
-    if (track) {
-      var w = track.offsetWidth;
-      mx -= (hover ? 0.15 : 0.6) + Math.min(14, Math.abs(vel) * 0.5);
-      if (mx <= -w) mx += w;
-      marquee.style.transform = "translate3d(" + mx.toFixed(2) + "px,0,0) skewX(" + Math.max(-8, Math.min(8, -vel * 0.35)).toFixed(2) + "deg)";
-    }
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  }
+  function queue() { if (raf === null) raf = requestAnimationFrame(frame); }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  frame();
 })();

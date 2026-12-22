@@ -1,0 +1,157 @@
+{
+ "slug": "diwali",
+ "url": "https://ureshan2011.github.io/thisisnotalms/#/diwali",
+ "title": "Happy Diwali: light three diyas",
+ "pageTitle": "Happy Diwali: light three diyas · MBI802",
+ "extractedAt": "2026-12-22",
+ "words": 279,
+ "videos": [],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "शुभ दीपावली"
+  },
+  {
+   "t": "p",
+   "html": "Tap the diya to light it"
+  },
+  {
+   "t": "p",
+   "html": "This page has music. Turn your sound on."
+  },
+  {
+   "t": "eyebrow",
+   "html": "MBI802 · Database Management Systems · Diwali 2026"
+  },
+  {
+   "t": "h",
+   "level": 1,
+   "html": "शुभ दीपावली Happy Diwali"
+  },
+  {
+   "t": "p",
+   "html": "To every one of my students: may the festival of lights fill your home with warmth, your plate with sweets, and your year with good news."
+  },
+  {
+   "t": "p",
+   "html": "Light the three diyas ↓ Psst: tap the sky anywhere for a firework."
+  },
+  {
+   "t": "p",
+   "html": "Before Diwali, every home gets a <strong>deep clean</strong>. Everything goes back in <strong>its own place</strong>, ready for the lights."
+  },
+  {
+   "t": "p",
+   "html": "Let’s do the same for a sweet shop’s messy order sheet. Three small steps. Three diyas to light."
+  },
+  {
+   "t": "eyebrow",
+   "html": "The activity · about 3 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "The sweet shop’s Diwali rush"
+  },
+  {
+   "t": "p",
+   "html": "Ladoo, barfi and jalebi orders are pouring in, all on one messy sheet. Tidy it up, one diya at a time."
+  },
+  {
+   "t": "p",
+   "html": "1NF One thing per box not lit yet"
+  },
+  {
+   "t": "p",
+   "html": "2NF Everything in its own box not lit yet"
+  },
+  {
+   "t": "p",
+   "html": "3NF No borrowed details not lit yet"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Diya 1 One thing per box"
+  },
+  {
+   "t": "p",
+   "html": "One box in this order sheet is holding <strong>two sweets</strong>. Tap it."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Order",
+     "Sweet",
+     "Boxes",
+     "Price",
+     "Customer",
+     "Phone"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "eyebrow",
+   "html": "One festival, many languages"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Say it the way your family says it"
+  },
+  {
+   "t": "p",
+   "html": "Tap each wish to light its diya."
+  },
+  {
+   "t": "p",
+   "html": "0 of 14 lit"
+  },
+  {
+   "t": "p",
+   "html": "Dear students,"
+  },
+  {
+   "t": "p",
+   "html": "Diwali celebrates light winning over darkness, and knowledge winning over confusion. Honestly, that’s not a bad motto for a database class either."
+  },
+  {
+   "t": "p",
+   "html": "Thank you for the curiosity and the energy you bring to every class. Take a proper break, eat too many sweets, call the people you love, and enjoy the fireworks (from a safe distance!)."
+  },
+  {
+   "t": "p",
+   "html": "Wishing you and your families a joyful, safe and bright Diwali."
+  },
+  {
+   "t": "p",
+   "html": "— Yasas Your MBI802 lecturer"
+  }
+ ]
+}

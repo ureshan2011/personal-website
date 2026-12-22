@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Normalisation, the simple way | MBI802 Lesson</title>
+<meta name="author" content="Yasas Sri Wickramasinghe"/>
+<meta name="description" content="Why a messy table causes trouble, then 1NF, 2NF and 3NF one step at a time, using a pizza shop’s order sheet. Every step is coloured and animated, and the…"/>
+<link rel="icon" href="../assets/images/icons/favicon.png"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="theme-color" content="#2f6bff"/>
+<link rel="canonical" href="https://www.yasassri.me/lessons/normalisation-basics.html"/>
+<link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Dr. Yasas Sri Wickramasinghe"/>
+<meta property="og:title" content="Normalisation, the simple way | MBI802 Lesson"/>
+<meta property="og:description" content="Why a messy table causes trouble, then 1NF, 2NF and 3NF one step at a time, using a pizza shop’s order sheet. Every step is coloured and animated, and the…"/>
+<meta property="og:url" content="https://www.yasassri.me/lessons/normalisation-basics.html"/>
+<meta property="og:image" content="https://www.yasassri.me/assets/images/lessons/normalisation-basics-1280.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@sri_yasas"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://www.yasassri.me/lessons/normalisation-basics.html#lesson",
+  "name": "Normalisation, the simple way",
+  "description": "Why a messy table causes trouble, then 1NF, 2NF and 3NF one step at a time, using a pizza shop’s order sheet. Every step is coloured and animated, and the page saves as a PDF.",
+  "url": "https://www.yasassri.me/lessons/normalisation-basics.html",
+  "image": "https://www.yasassri.me/assets/images/lessons/normalisation-basics-1280.webp",
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Postgraduate (NZQF Level 8)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "timeRequired": "PT5M",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.yasassri.me/#yasas",
+    "name": "Dr. Yasas Sri Wickramasinghe",
+    "url": "https://www.yasassri.me/"
+  },
+  "isPartOf": [
+    {
+      "@type": "Course",
+      "name": "Database Management Systems",
+      "courseCode": "MBI802",
+      "description": "From a spreadsheet that contradicts itself to a normalised database you can query.",
+      "url": "https://www.yasassri.me/lessons.html#mbi802",
+      "provider": {
+        "@type": "Person",
+        "@id": "https://www.yasassri.me/#yasas",
+        "name": "Dr. Yasas Sri Wickramasinghe"
+      }
+    }
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.yasassri.me/lessons/normalisation-basics.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.yasassri.me/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Teaching",
+      "item": "https://www.yasassri.me/teaching.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Lessons",
+      "item": "https://www.yasassri.me/lessons.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "MBI802",
+      "item": "https://www.yasassri.me/lessons.html#mbi802"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Normalisation, the simple way",
+      "item": "https://www.yasassri.me/lessons/normalisation-basics.html"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="../assets/css/fonts.css" rel="stylesheet"/>
+<link href="../assets/css/fonts-newsreader.css" rel="stylesheet"/>
+<link href="../assets/css/redesign.css" rel="stylesheet"/>
+<link href="../assets/css/lesson-page.css" rel="stylesheet"/>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N2BH0F6SNE');
+</script>
+</head>
+<body class="lp-page">
+
+<div class="progress-bar"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">Yasas Sri <em>Wickramasinghe</em></a>
+    <div class="nav-links">
+      <a href="../research.html">Research</a>
+      <a class="active" href="../teaching.html">Teaching</a>
+      <a href="../students.html">Students</a>
+      <a href="../products.html">Products</a>
+      <a href="../news.html">News</a>
+      <a href="../blogs.html">Writing</a>
+      <a href="../about.html">About</a>
+      <a href="../app/#/">Platform <span class="nav-badge">New</span></a>
+      <a href="../contact.html">Contact</a>
+      <a class="btn btn-solid" href="../work-with-me.html">Work With Me <span class="arrow">→</span></a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="../index.html"><span class="idx">01</span>Home</a>
+  <a href="../work-with-me.html"><span class="idx">02</span>Work With Me</a>
+  <a href="../speaking.html"><span class="idx">03</span>Speaking</a>
+  <a href="../research.html"><span class="idx">04</span>Research</a>
+  <a class="active" href="../teaching.html"><span class="idx">05</span>Teaching</a>
+  <a href="../students.html"><span class="idx">06</span>Students</a>
+  <a href="../products.html"><span class="idx">07</span>Products</a>
+  <a href="../news.html"><span class="idx">08</span>News</a>
+  <a href="../blogs.html"><span class="idx">09</span>Writing</a>
+  <a href="../about.html"><span class="idx">10</span>About</a>
+  <a href="../app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
+  <a href="../contact.html"><span class="idx">12</span>Contact</a>
+  <a href="../cv/"><span class="idx">13</span>Curriculum Vitae</a>
+</div>
+
+<main>
+
+<header class="lp-hero" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+  <div class="container lp-hero-grid">
+    <div>
+      <nav class="lp-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../teaching.html">Teaching</a><span aria-hidden="true">/</span><a href="../lessons.html">Lessons</a><span aria-hidden="true">/</span><a href="../lessons.html#mbi802">MBI802</a><span aria-hidden="true">/</span><span aria-current="page">Normalisation, the simple way</span></nav>
+      <div class="lp-tags"><a class="lp-tag lp-tag--course" href="../lessons.html#mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">MBI802</a><span class="lp-tag">Lesson</span></div>
+      <h1>Normalisation, the simple way</h1>
+      <p class="lp-lead">Why a messy table causes trouble, then 1NF, 2NF and 3NF one step at a time, using a pizza shop’s order sheet. Every step is coloured and animated, and the page saves as a PDF.</p>
+      <div class="lp-facts"><span><b>Database Management Systems</b></span><span>5 min read</span><span>Free, no login</span></div>
+      <div class="lp-actions">
+        <a class="btn btn-solid lp-go" href="https://ureshan2011.github.io/thisisnotalms/#/normalisation-basics" target="_blank" rel="noopener">Open the interactive lesson <span class="arrow">↗</span></a>
+        <a class="btn" href="#lesson">Read it here <span class="arrow">↓</span></a>
+      </div>
+    </div>
+    <a class="lp-window" href="https://ureshan2011.github.io/thisisnotalms/#/normalisation-basics" target="_blank" rel="noopener" aria-label="Open Normalisation, the simple way on the lessons site">
+      <span class="lp-window-bar"><i></i><i></i><i></i><span>MBI802 · Normalisation, the simple way</span></span>
+      <img src="../assets/images/lessons/normalisation-basics-640.webp" srcset="../assets/images/lessons/normalisation-basics-640.webp 640w, ../assets/images/lessons/normalisation-basics-1280.webp 1280w" sizes="(max-width: 980px) 92vw, 520px" width="640" height="400" alt="The first screen of Normalisation, the simple way" fetchpriority="high" decoding="async"/>
+    </a>
+  </div>
+</header>
+
+<div class="lp-body" id="lesson" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+  <div class="container lp-layout">
+    <aside class="lp-toc" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <p class="lp-toc-title">On this page</p>
+        <ol><li><a href="#store-each-fact-once">Store each fact once.</a></li><li><a href="#three-steps-one-at-a-time">Three steps, one at a time.</a></li><li><a href="#one-value-in-each-cell">One value in each cell.</a></li><li><a href="#every-column-needs-the-whole-key">Every column needs the whole key.</a></li><li><a href="#columns-depend-on-the-key-not-on-each-other">Columns depend on the key, not on each other.</a></li><li><a href="#four-small-tables-each-about-one-thing">Four small tables, each about one thing.</a></li><li><a href="#six-quick-questions">Six quick questions</a></li><li><a href="#one-sheet-became-four-tables-and-each-fact-now-lives-in-one-">One sheet became four tables, and each fact now lives in one place.</a></li><li><a href="#save-this-page-as-a-pdf">Save this page as a PDF.</a></li></ol>
+      </details>
+      <a class="lp-toc-go" href="https://ureshan2011.github.io/thisisnotalms/#/normalisation-basics" target="_blank" rel="noopener">Open the interactive lesson ↗</a>
+    </aside>
+    <article class="lp-article">
+      <p class="lp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>This is the written version of Normalisation, the simple way, taken from the lesson itself. The simulations, drag-and-drop activities and quizzes only work in <a href="https://ureshan2011.github.io/thisisnotalms/#/normalisation-basics" target="_blank" rel="noopener">the interactive lesson</a>.</span></p>
+      <div class="lp-prose">
+<h2 id="store-each-fact-once"><span class="lp-kicker">1 · Why it matters</span>Store each fact once.</h2>
+<p>Normalisation means splitting a big table into smaller ones, so every piece of information is written in one place only.</p>
+<ul class="lp-bits"><li>Copies everywhere</li><li>Order 1001 <strong>Amaya</strong> 021 555 0199</li><li>Order 1003 <strong>Amaya</strong> 021 555 0101</li></ul>
+<p>Amaya’s phone number is written on every order. Change one copy, miss another, and now there are two numbers for one person.</p>
+<p>One copy, pointed to</p>
+<p>Customer C1 <strong>Amaya</strong> 021 555 0199</p>
+<p>The number is written once. Each order just says which customer it belongs to. Change the number once and every order sees the change.</p>
+<p><strong>Less typing</strong> Each fact is written once, not on every order.</p>
+<p><strong>No contradictions</strong> One copy of a phone number can’t disagree with itself.</p>
+<p><strong>Add things any time</strong> A new pizza can go on the menu before anyone orders it.</p>
+<p><strong>Delete safely</strong> Cancelling an order doesn’t wipe out the customer.</p>
+<p><strong>Easy to search</strong> One value per cell means a query can count and filter.</p>
+<h3>Meet the pizza shop</h3>
+<p>A small pizza shop takes orders by phone. The owner writes every order on one sheet, like this. Pick a problem below and press the button to see what goes wrong.</p>
+<p>Amaya gets a new phone number. The owner fixes it on order 1001, but forgets order 1003.</p>
+<p>The shop’s order sheet</p>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Order</th><th>Items</th><th>Qty</th><th>Price</th><th>Date</th><th>Cust ID</th><th>Customer</th><th>Phone</th></tr></thead><tbody><tr><td>1001</td><td>Chicken Pizza, Garlic Bread</td><td>1, 2</td><td>$18, $6</td><td>3 Mar</td><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr><tr><td>1002</td><td>Veggie Pizza</td><td>1</td><td>$16</td><td>3 Mar</td><td>C2</td><td>Ravi</td><td>022 555 0202</td></tr><tr><td>1003</td><td>Chicken Pizza, Cola</td><td>2, 1</td><td>$18, $3</td><td>4 Mar</td><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr></tbody></table></div>
+<h2 id="three-steps-one-at-a-time"><span class="lp-kicker">2 · The plan</span>Three steps, one at a time.</h2>
+<p>Each step fixes one kind of mess. A table must pass a step before it can move to the next.</p>
+<p>Start <strong>The messy sheet</strong> Lists inside cells. The same facts typed again and again.</p>
+<p>1NF <strong>First normal form</strong> One value in each cell.</p>
+<p>2NF <strong>Second normal form</strong> Every column needs the whole key.</p>
+<p>3NF <strong>Third normal form</strong> Columns depend on the key, not on each other.</p>
+<h3>Two words you need first</h3>
+<p>Key</p>
+<p>The column that picks out exactly one row. Order <strong>1001</strong> means one order and only one, like a student ID means one student.</p>
+<p>Sometimes one column isn’t enough and two columns together make the key.</p>
+<p>Depends on</p>
+<p>If you know one thing, you know the other. Know the item and you know its price. So <strong>Price depends on Item</strong>.</p>
+<p>Textbooks write this as Item → Price and call it a functional dependency.</p>
+<h2 id="one-value-in-each-cell"><span class="lp-kicker">3 · Step 1 · First normal form</span>One value in each cell.</h2>
+<p>No lists inside a cell. If an order has two pizzas, that is two rows.</p>
+<p class="lp-label">The 1NF rule</p>
+<p>Every cell holds <strong>one value</strong>, and every row can be picked out by a <strong>key</strong>.</p>
+<p>Before After 1NF</p>
+<p>Orange cells hold more than one value. That is what 1NF fixes.</p>
+<h2 id="every-column-needs-the-whole-key"><span class="lp-kicker">4 · Step 2 · Second normal form</span>Every column needs the whole key.</h2>
+<p>Our key is two columns, Order and Item. A column that needs only one of them is in the wrong table.</p>
+<p class="lp-label">The 2NF rule</p>
+<p>The table is in 1NF, and every other column needs <strong>the whole key</strong>, not just part of it. If the key is a single column, there are no parts, so the table is already in 2NF.</p>
+<p>The 1NF table, coloured by what each column needs</p>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Order</th><th>Item</th><th>Qty</th><th>Price</th><th>Date</th><th>Cust ID</th><th>Customer</th><th>Phone</th></tr></thead><tbody><tr><td>1001</td><td>Chicken Pizza</td><td>1</td><td>$18</td><td>3 Mar</td><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr><tr><td>1001</td><td>Garlic Bread</td><td>2</td><td>$6</td><td>3 Mar</td><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr><tr><td>1002</td><td>Veggie Pizza</td><td>1</td><td>$16</td><td>3 Mar</td><td>C2</td><td>Ravi</td><td>022 555 0202</td></tr><tr><td>1003</td><td>Chicken Pizza</td><td>2</td><td>$18</td><td>4 Mar</td><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr><tr><td>1003</td><td>Cola</td><td>1</td><td>$3</td><td>4 Mar</td><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr></tbody></table></div>
+<p>Key: Order + Item Needs both Needs only the Item Needs only the Order</p>
+<p>For each column, ask: to know this value, what do I need? Tap a card.</p>
+<h2 id="columns-depend-on-the-key-not-on-each-other"><span class="lp-kicker">5 · Step 3 · Third normal form</span>Columns depend on the key, not on each other.</h2>
+<p>If one ordinary column tells you another, those two belong in their own table.</p>
+<p class="lp-label">The 3NF rule</p>
+<p>The table is in 2NF, and no column depends on <strong>another column that is not the key</strong>. Quick test: cover the key. Can one of the other columns tell you another? If yes, move them out.</p>
+<p>Customer and Phone <strong>Amaya · 021 555 0101</strong></p>
+<p>The order tells you the customer, and the customer tells you the name and phone. The phone number is a fact about Amaya, not about order 1001.</p>
+<p>Orders, from step 2</p>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Order</th><th>Date</th><th>Cust ID</th><th>Customer</th><th>Phone</th></tr></thead><tbody><tr><td>1001</td><td>3 Mar</td><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr><tr><td>1002</td><td>3 Mar</td><td>C2</td><td>Ravi</td><td>022 555 0202</td></tr><tr><td>1003</td><td>4 Mar</td><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr></tbody></table></div>
+<p>Customer and Phone (amber) depend on Cust ID, not on Order. Amaya is typed twice.</p>
+<p class="lp-label">One line to remember</p>
+<p>Every column should be about the key 1NF, the whole key 2NF, and nothing but the key 3NF.</p>
+<h2 id="four-small-tables-each-about-one-thing"><span class="lp-kicker">6 · The result</span>Four small tables, each about one thing.</h2>
+<p>Customers, Orders, Order items and Menu. The keys link them, so nothing is lost and nothing is typed twice.</p>
+<p>Try the same three problems on the new tables.</p>
+<p>Customers</p>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Cust ID</th><th>Customer</th><th>Phone</th></tr></thead><tbody><tr><td>C1</td><td>Amaya</td><td>021 555 0101</td></tr><tr><td>C2</td><td>Ravi</td><td>022 555 0202</td></tr></tbody></table></div>
+<p>Orders</p>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Order</th><th>Date</th><th>Cust ID</th></tr></thead><tbody><tr><td>1001</td><td>3 Mar</td><td>C1</td></tr><tr><td>1002</td><td>3 Mar</td><td>C2</td></tr><tr><td>1003</td><td>4 Mar</td><td>C1</td></tr></tbody></table></div>
+<p>Order items</p>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Order</th><th>Item</th><th>Qty</th></tr></thead><tbody><tr><td>1001</td><td>Chicken Pizza</td><td>1</td></tr><tr><td>1001</td><td>Garlic Bread</td><td>2</td></tr><tr><td>1002</td><td>Veggie Pizza</td><td>1</td></tr><tr><td>1003</td><td>Chicken Pizza</td><td>2</td></tr><tr><td>1003</td><td>Cola</td><td>1</td></tr></tbody></table></div>
+<p>Menu</p>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Item</th><th>Price</th></tr></thead><tbody><tr><td>Chicken Pizza</td><td>$18</td></tr><tr><td>Garlic Bread</td><td>$6</td></tr><tr><td>Veggie Pizza</td><td>$16</td></tr><tr><td>Cola</td><td>$3</td></tr></tbody></table></div>
+<h2 id="six-quick-questions"><span class="lp-kicker">Check yourself</span>Six quick questions</h2>
+<p>Answer, read why, move on. Nothing is stored and there is no pass mark.</p>
+<p>A cell says “Maths, Science, English”. Which step fixes this?</p>
+<h2 id="one-sheet-became-four-tables-and-each-fact-now-lives-in-one-"><span class="lp-kicker">What this lesson said</span>One sheet became four tables, and each fact now lives in one place.</h2>
+<ul><li>01 <strong>Store each fact once.</strong> Copies drift apart. One copy can’t disagree with itself.</li><li>02 <strong>1NF: one value in each cell.</strong> Lists become rows, and a key picks out each row.</li><li>03 <strong>2NF: every column needs the whole key.</strong> Price needed only the Item, so it moved to Menu.</li><li>04 <strong>3NF: columns depend on the key, not on each other.</strong> Customer details moved to Customers, linked by Cust ID.</li><li>05 <strong>Check with one question.</strong> For each column ask: to know this value, what do I need?</li></ul>
+<h2 id="save-this-page-as-a-pdf"><span class="lp-kicker">Take it with you</span>Save this page as a PDF.</h2>
+<p>The PDF keeps the colours and every table, with each step shown finished and the answers to the questions written out.</p>
+<ol><li>Press the button below.</li><li>In the window that opens, set the destination to <strong>Save as PDF</strong>.</li><li>Press <strong>Save</strong>.</li></ol>
+<p>If the colours come out grey, open More settings and tick Background graphics.</p>
+      </div>
+      <nav class="lp-pager" aria-label="More in this course"><a class="is-prev" href="../lessons/er-mapping.html"><small>Previous lesson</small><b>ER to relational mapping</b></a><a class="is-next" href="../lessons/normalisation.html"><small>Next lesson</small><b>Database normalisation</b></a></nav>
+    </article>
+  </div>
+</div>
+
+<section class="lp-cta">
+  <div class="container lp-section lp-cta-inner" style="border:0">
+    <div>
+      <h2>Now try the real thing.</h2>
+      <p>Everything above is on one page so you can read it anywhere. The lesson itself runs in your browser: no login, no install.</p>
+    </div>
+    <div class="lp-actions" style="margin-top:0">
+      <a class="btn btn-solid lp-go" href="https://ureshan2011.github.io/thisisnotalms/#/normalisation-basics" target="_blank" rel="noopener" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">Open the interactive lesson <span class="arrow">↗</span></a>
+      <a class="btn" href="../lessons.html">All lessons <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section soft" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+  <div class="container">
+    <div class="lp-section-head"><h2>More from MBI802, Database Management Systems</h2></div>
+    <div class="lp-cards">
+        <a class="lp-card" href="../lessons/intro-to-dbms.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/intro-to-dbms-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Lesson</span>
+            <span class="lp-card-title">Introduction to DBMS</span>
+            <span class="lp-card-blurb">Break a hospital's spreadsheet and watch it contradict itself, turn a bare number into information, then read the full eight-lesson outline with a preview of the material. Nothing to install.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/mysql-setup.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/mysql-setup-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Video</span>
+            <span class="lp-card-title">Setting up MySQL</span>
+            <span class="lp-card-blurb">Two short guide videos — one for MacOS, one for Windows — so your MySQL client and Workbench are installed and ready before the first hands-on class.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../app/lessons/sql-programming.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/sql-programming-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Lesson</span>
+            <span class="lp-card-title">Introduction to SQL with MySQL</span>
+            <span class="lp-card-blurb">The language databases actually speak. Create a database, build a table, insert real rows, then ask it questions — one interactive slide at a time.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="https://ureshan2011.github.io/thisisnotalms/#/sql-sandbox" target="_blank" rel="noopener" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/sql-sandbox-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Practice</span>
+            <span class="lp-card-title">SQL Sandbox</span>
+            <span class="lp-card-blurb">Real SQL in your browser, on a phone or a laptop, with nothing to install. Eight short levels take you from zero to building a database on your own; eight challenges test anyone who thinks they already know it. Type your student ID once and your progress is saved.</span>
+            <span class="lp-card-cta">Open on the lessons site ↗</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../app/lessons/database-concepts.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/database-concepts-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Lesson</span>
+            <span class="lp-card-title">Advanced database concepts</span>
+            <span class="lp-card-blurb">One table, built up step by step: add a column, change a data type, set a primary key and auto-number it, back it up and restore it, then ORDER BY and count it. Finishes with a safe look at SQL injection.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/web-architecture.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/web-architecture-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Lesson</span>
+            <span class="lp-card-title">Client, server and databases</span>
+            <span class="lp-card-blurb">How a website actually works, for absolute beginners. Sort jobs between the two computers, then follow one search all the way to the database and back — watching the server run the SQL as it goes. Ends in a safe attack lab.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
+      <div class="footer-copy">&copy; <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter/X</a>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/premium.js"></script>
+<script src="../assets/js/hunt.js" defer></script>
+<script src="../assets/js/lesson-page.js" defer></script>
+</body>
+</html>

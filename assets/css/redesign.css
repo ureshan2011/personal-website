@@ -1445,6 +1445,9 @@ html.hunt-loading .hunt-toggle[aria-pressed="true"] .hunt-needle { animation: hu
 .stage-mosaic.compact { grid-template-columns: 1.1fr 1fr; grid-template-areas: "main main" "side a" "side b"; }
 .stage-mosaic.compact .m-side { aspect-ratio: 4 / 5; }
 .stage-mosaic.compact .m-a, .stage-mosaic.compact .m-b { aspect-ratio: auto; }
+/* .pair: one wide shot with two below it, each column as wide as its photo's shape */
+.stage-mosaic.compact.pair { grid-template-columns: 1.07fr 1.71fr; grid-template-areas: "main main" "a b"; }
+.stage-mosaic.compact.pair .m-b { aspect-ratio: 900 / 526; }
 @media (max-width: 640px) {
   .stage-mosaic { gap: 6px; grid-template-columns: 1.1fr 1fr; grid-template-areas: "main main" "side a" "side b"; }
   .stage-mosaic .m-side { aspect-ratio: 4 / 5; }

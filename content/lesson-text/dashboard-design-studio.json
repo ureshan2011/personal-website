@@ -1,0 +1,851 @@
+{
+ "slug": "dashboard-design-studio",
+ "url": "https://ureshan2011.github.io/thisisnotalms/#/dashboard-design-studio",
+ "title": "Dashboard design studio: five teams, five clients",
+ "pageTitle": "Dashboard design studio: five teams, five clients · MBI806B",
+ "extractedAt": "2026-12-22",
+ "words": 2857,
+ "videos": [],
+ "blocks": [
+  {
+   "t": "eyebrow",
+   "html": "Group activity · Data visualisation"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Dashboard design studio"
+  },
+  {
+   "t": "p",
+   "html": "A dashboard is a decision on one screen. In this activity, five teams each get a different client, a different reader and a different screen. Your job is to decide what goes on the page, which chart answers each question, and where each one sits, then mock it up in a free tool. You are not building it yet. You are designing it."
+  },
+  {
+   "t": "p",
+   "html": "Time <strong>about 90 minutes</strong> Teams <strong>5, with 4 to 6 people each</strong> You need <strong>a laptop and a free Google account</strong>"
+  },
+  {
+   "t": "eyebrow",
+   "html": "By the end you should be able to"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "State who a dashboard is for and the decision it supports",
+    "Turn a decision into three to five questions",
+    "Choose the right chart for each question, and say what you rejected",
+    "Lay out a one-page dashboard so the eye lands on the right thing first",
+    "Use colour and titles to direct attention",
+    "Test a design on someone else in five seconds"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Printable version"
+  },
+  {
+   "t": "p",
+   "html": "The whole activity as one PDF: the method, the tool guide, and a four-page pack for each of the five teams (the brief, the data, a sketch page and a rationale table). Print the team packs and hand one to each team."
+  },
+  {
+   "t": "eyebrow",
+   "html": "What to expect"
+  },
+  {
+   "t": "p",
+   "html": "Most teams want to start building straight away. Resist it for the first twenty minutes. The teams that write down their reader and their questions first usually finish with a better dashboard, and much less to fix."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Part 1 · The tool"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Use a free, easy mockup tool."
+  },
+  {
+   "t": "p",
+   "html": "Pick the tool your whole team can already open in the next minute. The tool is not the point."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Our pick"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Google Slides"
+  },
+  {
+   "t": "p",
+   "html": "Free with any Google account, nothing to install, and the whole team edits the same file at once. A slide is a ready-made 16:9 canvas, and Insert → Chart gives you real bar, line and pie charts you can edit with your own numbers. Everybody already knows how to use it."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Watch for:</strong> It has no dashboard templates, so you build the layout from rectangles and text boxes. That is a feature for this activity: you decide the layout instead of filling in a template."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Prettier, if someone knows it"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Canva"
+  },
+  {
+   "t": "p",
+   "html": "Free plan, runs in the browser, lots of dashboard-style templates, and a built-in chart tool where you type the numbers in."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Watch for:</strong> Templates tempt teams to fill boxes instead of choosing charts. Check that your team can edit the same design at once on the free plan before you start, and note that some elements are paid."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Most control, steepest to learn"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Figma"
+  },
+  {
+   "t": "p",
+   "html": "The free plan is what professional designers use for screen mockups, with precise grids and alignment."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Watch for:</strong> There is a learning curve, and the free plan limits how many files a team can share, so only pick it if a team member already uses it."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Free, no sign-up"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Excalidraw (for the sketch)"
+  },
+  {
+   "t": "p",
+   "html": "A shared whiteboard that looks hand-drawn. Perfect for the five-minute layout sketch before you open a mockup tool. Paper and pencil work just as well."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Watch for:</strong> It cannot draw charts from data. Use it for the sketch, then move to Slides, Canva or Figma."
+  },
+  {
+   "t": "p",
+   "html": "Free plans and limits change. Check the current limits on the tool’s own site before you commit your team to it."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Setting up a dashboard canvas in Google Slides, about 5 minutes"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "1 Go to slides.google.com and create a blank presentation. Name it with your team number and client, for example “Team 3 · Tāmaki Courier”.",
+    "2 Check the slide size under File → Page setup. Choose the size that matches your brief: widescreen 16:9 for a desktop, TV or projector, or a custom portrait size for a phone.",
+    "3 Turn on guides and snapping from the View menu, so rectangles and charts line up on a grid.",
+    "4 Draw one rectangle per visual first, in light grey, and label each with the question it answers. This is your layout. Move things around until the priority order is right.",
+    "5 Replace each grey rectangle with a real chart: Insert → Chart, then choose bar, column, line or pie. Use “Open source” to edit the numbers in the linked Google Sheet and paste in your data table.",
+    "6 Format for the reader: one strong colour plus greys, big enough text for the screen, direct labels instead of legends, and a title that states the finding.",
+    "7 Share the file with your teammates as editors so you can all work at once. Keep a final copy as a PDF or PNG for the presentation."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Why not start in Power BI"
+  },
+  {
+   "t": "p",
+   "html": "Power BI will happily make a chart for you in ten seconds, and the chart it picks is rarely the right one. Designing on a blank slide first forces you to decide before the software decides for you. When the design is settled, building it is the easy part. Set up Power BI when you are ready."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Part 2 · How to design one"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Five steps, in this order."
+  },
+  {
+   "t": "p",
+   "html": "Each step feeds the next. Skipping to step five is how teams end up with a screen full of charts and no message."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "1 Name the reader and the decision Write one sentence: “[Who] needs to decide [what], looking at [which screen], [how often].” If you cannot write it, you cannot design the dashboard. Every later choice comes back to this sentence.",
+    "2 Write the questions List three to five questions the reader must be able to answer within five seconds. Each question will become one visual. A visual that answers no question is decoration, and it goes.",
+    "3 Match each question to a chart Use the cheat sheet below. Decide the chart from the type of question, not from what looks interesting. Write down the chart you rejected and why. That sentence is half of your presentation.",
+    "4 Sketch the layout on paper Five minutes, pencil, no computer. Put the most important thing top-left, group visuals that answer related questions, and keep the whole screen to six to nine items. Decide the layout before choosing colours.",
+    "5 Mock it up, then test it Build the sketch in your tool using the real numbers from your data tables. Then run the five-second test: show another team the screen for five seconds, hide it, and ask what the main message was."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Chart cheat sheet · pick by the type of question"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "The question is about",
+     "Reach for",
+     "Be careful with"
+    ],
+    [
+     "Compare categories (cafés, channels, depots)",
+     "Horizontal bar chart, sorted from largest to smallest",
+     "Pie or donut with more than four slices, 3D charts, bright rainbow colours"
+    ],
+    [
+     "Show a trend over time",
+     "Line chart, with a target or last-year line where one exists",
+     "A y-axis that starts well above zero on a bar, columns for 60 data points"
+    ],
+    [
+     "Compare a result with a target",
+     "A bar with a target marker, or a progress bar, with the number written next to it",
+     "Speedometer gauges, red/green traffic lights on their own"
+    ],
+    [
+     "Show part of a whole (two to four parts)",
+     "A single stacked bar, or a donut with direct labels",
+     "Pies with many thin slices, two pies side by side to compare"
+    ],
+    [
+     "Find a pattern across two categories (day × time)",
+     "Heatmap with the values printed in the cells",
+     "Twelve line charts, a rainbow colour scale"
+    ],
+    [
+     "Show where people drop out of a process",
+     "A funnel, or horizontal bars with the percentage kept at each step",
+     "A table of five numbers with no visual"
+    ],
+    [
+     "Show one important number",
+     "A KPI tile: the number, the unit, and a comparison (target, last period)",
+     "A bare number that nobody can judge"
+    ],
+    [
+     "Relate two measures (spend and revenue)",
+     "Scatter plot, labelled points",
+     "A dual-axis line chart, where the crossing point means nothing"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "eyebrow",
+   "html": "Six habits of a dashboard that gets read"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Top-left is read first"
+  },
+  {
+   "t": "p",
+   "html": "Put the single most important item there. Readers scan roughly in a Z or an F shape, so size and position carry the priority."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Six to nine visuals, not twenty"
+  },
+  {
+   "t": "p",
+   "html": "Every extra chart steals attention from the others. If a team cannot say which question a visual answers, remove it."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Say the finding in the title"
+  },
+  {
+   "t": "p",
+   "html": "“Saturday revenue is double Monday’s” tells the reader what to see. “Revenue by day” makes them work it out."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Use colour to point, not to decorate"
+  },
+  {
+   "t": "p",
+   "html": "Grey for everything, one strong colour for the thing that matters. Add a second cue (icon, label, position) so colour is never the only signal."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Compare with something"
+  },
+  {
+   "t": "p",
+   "html": "A number without a target, a last period or a benchmark cannot be judged. Show the comparison next to it."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Align, space, and remove clutter"
+  },
+  {
+   "t": "p",
+   "html": "Snap everything to a grid, leave white space between groups, and delete gridlines, borders and 3D effects that carry no information."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Part 3 · Layout"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Three skeletons to start from."
+  },
+  {
+   "t": "p",
+   "html": "The brief tells you which one fits. Change it if you can explain why, but do not start from a blank screen."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Summary board"
+  },
+  {
+   "t": "p",
+   "html": "For A manager reviewing last week or last month"
+  },
+  {
+   "t": "p",
+   "html": "Numbers first, then the trend that explains them, then the detail for anyone who wants it."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Glance board"
+  },
+  {
+   "t": "p",
+   "html": "For A team looking up from other work, from a distance"
+  },
+  {
+   "t": "p",
+   "html": "Almost nothing on it. The status says whether to act, and the biggest area says where."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Explorer"
+  },
+  {
+   "t": "p",
+   "html": "For An analyst who will filter and click"
+  },
+  {
+   "t": "p",
+   "html": "Controls on the left, results on the right. Only suits a reader who has time and a reason to explore."
+  },
+  {
+   "t": "p",
+   "html": "The outlined box in each skeleton is where the eye lands first. Whatever you put there is the most important thing on the page, so choose it on purpose."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Part 4 · The five scenarios"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "One client for each team."
+  },
+  {
+   "t": "p",
+   "html": "Same method, five very different readers. Each brief has the real numbers you need, so there is nothing to download."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Team",
+     "Client",
+     "Reader",
+     "Screen",
+     "How often"
+    ],
+    [
+     "1",
+     "Kōtuku Café Group",
+     "Regional manager",
+     "Tablet, in a meeting",
+     "Weekly"
+    ],
+    [
+     "2",
+     "Harbourview Medical Centre",
+     "Practice manager",
+     "Desktop, shared on screen",
+     "Monthly"
+    ],
+    [
+     "3",
+     "Tāmaki Courier Co.",
+     "Duty controllers",
+     "Wall TV, read from a distance",
+     "All day, glanced at"
+    ],
+    [
+     "4",
+     "Rimu Outdoor Gear",
+     "Marketing manager and CEO",
+     "Laptop and projector",
+     "Monthly"
+    ],
+    [
+     "5",
+     "Tūī Valley Council",
+     "Residents of the valley",
+     "Phone, portrait",
+     "Once or twice a year"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "eyebrow",
+   "html": "Team 1 · Six cafés across Auckland · hospitality"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Kōtuku Café Group: The Monday-morning sales review"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>Reader</strong> Hana Rātana, the group’s regional manager",
+    "<strong>Screen</strong> A tablet, held in her hand in the weekly meeting with café managers",
+    "<strong>How often</strong> Every Monday, for ten minutes"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Kōtuku runs six cafés. Every Monday Hana meets the six café managers to review last week and decide where to move people and stock. Today she gets a spreadsheet with 40 columns, printed on three sheets of paper."
+  },
+  {
+   "t": "p",
+   "html": "She wants one screen she can hold up in the meeting. The managers should be able to see in seconds which café is ahead of target, which is behind, and whether the group as a whole is heading in the right direction."
+  },
+  {
+   "t": "eyebrow",
+   "html": "The decision this dashboard supports"
+  },
+  {
+   "t": "p",
+   "html": "Which cafés need extra staff or stock this week, and which are on track?"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "The reader must be able to answer, in five seconds"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "How is each café doing against its quarterly target?",
+    "Is group revenue going up or down over the quarter, and when did it change?",
+    "Which days of the week are busiest, so rosters can match demand?",
+    "Which café has the weakest average spend per customer?"
+   ]
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your data"
+  },
+  {
+   "t": "p",
+   "html": "Copy these into your chart tool. Work out any rates and totals you need from the counts."
+  },
+  {
+   "t": "p",
+   "html": "Table A · This quarter, by café"
+  },
+  {
+   "t": "p",
+   "html": "Average spend per customer is revenue divided by customers."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Café",
+     "Revenue",
+     "Target",
+     "Customers",
+     "Avg spend"
+    ],
+    [
+     "Ponsonby",
+     "$412,000",
+     "$400,000",
+     "61,200",
+     "$6.73"
+    ],
+    [
+     "Newmarket",
+     "$368,500",
+     "$390,000",
+     "58,900",
+     "$6.26"
+    ],
+    [
+     "Takapuna",
+     "$301,200",
+     "$300,000",
+     "40,100",
+     "$7.51"
+    ],
+    [
+     "Mt Eden",
+     "$254,800",
+     "$280,000",
+     "38,300",
+     "$6.65"
+    ],
+    [
+     "Botany",
+     "$223,400",
+     "$250,000",
+     "36,700",
+     "$6.09"
+    ],
+    [
+     "Henderson",
+     "$168,900",
+     "$210,000",
+     "29,800",
+     "$5.67"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "p",
+   "html": "Table B · Group revenue by week (13-week quarter)"
+  },
+  {
+   "t": "p",
+   "html": "Weeks 11 and 12 were school holidays."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Week",
+     "Revenue",
+     "Week",
+     "Revenue"
+    ],
+    [
+     "Week 1",
+     "$128,000",
+     "Week 8",
+     "$139,400"
+    ],
+    [
+     "Week 2",
+     "$130,500",
+     "Week 9",
+     "$137,100"
+    ],
+    [
+     "Week 3",
+     "$127,900",
+     "Week 10",
+     "$141,300"
+    ],
+    [
+     "Week 4",
+     "$133,200",
+     "Week 11",
+     "$129,500"
+    ],
+    [
+     "Week 5",
+     "$135,600",
+     "Week 12",
+     "$124,600"
+    ],
+    [
+     "Week 6",
+     "$132,800",
+     "Week 13",
+     "$132,000"
+    ],
+    [
+     "Week 7",
+     "$136,900",
+     "",
+     ""
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "p",
+   "html": "Table C · Average group revenue per day of the week"
+  },
+  {
+   "t": "p",
+   "html": "Rounded to the nearest $100."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Day",
+     "Revenue",
+     "Day",
+     "Revenue"
+    ],
+    [
+     "Monday",
+     "$13,600",
+     "Friday",
+     "$20,300"
+    ],
+    [
+     "Tuesday",
+     "$14,400",
+     "Saturday",
+     "$28,200"
+    ],
+    [
+     "Wednesday",
+     "$15,100",
+     "Sunday",
+     "$24,900"
+    ],
+    [
+     "Thursday",
+     "$16,500",
+     "",
+     ""
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "What their dashboard gets wrong today"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A 3D pie chart splits group revenue between the six cafés. The slices are nearly the same size and cannot be compared.",
+    "Every café is shown in a different bright colour, so colour carries no meaning.",
+    "Red and green traffic lights show “behind” and “ahead”, which a colour-blind manager cannot tell apart.",
+    "The headline number is $1,728,800 with no target, no last-quarter figure and no arrow, so nobody knows whether it is good."
+   ]
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your design must"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Landscape tablet, about 1024 × 768. Nothing smaller than a readable size.",
+    "No more than six visuals. Hana has ten minutes.",
+    "Must work for a colour-blind reader: never use colour as the only signal."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Stretch challenge"
+  },
+  {
+   "t": "p",
+   "html": "The managers keep asking “is this a bad week or a bad café?” Add one element that separates a café problem from a group-wide dip, without adding a seventh chart."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Part 5 · The session"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Ninety minutes, timed."
+  },
+  {
+   "t": "p",
+   "html": "Put the timer on the screen where every team can see it. The schedule only works if people keep to it."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "1 Form teams and read your brief · 10 min Five teams of four to six. Each team takes the next scenario, reads the brief out loud, and agrees the one-sentence reader and decision statement.",
+    "2 Critique the dashboard they have today · 10 min Go through the “what the current dashboard gets wrong” list. For each item, say why it fails the reader. This is your design checklist.",
+    "3 Questions, then charts · 15 min Write the questions, then choose a chart for each from the cheat sheet. Write down one chart you rejected.",
+    "4 Sketch the layout on paper · 10 min Pencil on the sketch page. Priority top-left, related visuals together. Photograph it.",
+    "5 Build the mockup · 25 min Divide the work: one person per two or three visuals, one person owns layout and consistency. Use the real numbers from your data tables.",
+    "6 Five-second test · 5 min Swap with another team. Show for five seconds, hide, and ask what the main message was. Write down what they said.",
+    "7 Present and give feedback · 15 min Three minutes per team: the reader, the layout, and two design decisions with the chart you rejected. Then two minutes of feedback each."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "What each team hands in"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Deliverable",
+     "What it is"
+    ],
+    [
+     "A one-page mockup",
+     "The dashboard as the reader will see it, built from the real numbers in your data tables, in the tool you chose."
+    ],
+    [
+     "A design rationale table",
+     "One row per visual: the question it answers, the chart you chose, the chart you rejected and why, and how you used colour."
+    ],
+    [
+     "A three-minute pitch",
+     "Who the reader is, how the layout leads their eye, and two decisions you are proud of. Everyone in the team speaks."
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "eyebrow",
+   "html": "A design rationale table, with one row filled in"
+  },
+  {
+   "t": "p",
+   "html": "The example is for a gym, which is not one of the five clients. Your table needs one row for every visual on your dashboard."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Question it answers",
+     "Chart chosen",
+     "Chart rejected, and why",
+     "How colour is used"
+    ],
+    [
+     "Which classes are over-full and which are empty?",
+     "Horizontal bars of average attendance as a share of capacity, sorted, with a line at 100%",
+     "Pie chart. Twelve classes would make twelve thin slices, and a slice cannot show capacity.",
+     "Grey bars. Accent colour only on classes above 90% full."
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "eyebrow",
+   "html": "Part 6 · Feedback"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Give feedback that changes the design."
+  },
+  {
+   "t": "p",
+   "html": "You are not marking each other. You are finding what a real reader would trip over."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "The five-second test"
+  },
+  {
+   "t": "p",
+   "html": "Show another team’s dashboard for exactly five seconds, then hide it. Ask: “What was it about? What should the reader do?” If they cannot say, the layout is not leading the eye. Write down what they said, word for word, before explaining anything."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Three sticky notes"
+  },
+  {
+   "t": "p",
+   "html": "When you walk around the other teams’ screens, leave three notes on each: <strong>I noticed</strong> (where my eye went first), <strong>I got lost at</strong> (what slowed me down), and <strong>One change</strong> (the single edit that would help most)."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Checklist for any dashboard"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Five-second test: could a stranger say the main message after five seconds?",
+    "Is the most important item in the most prominent position?",
+    "Can you point to the question each visual answers?",
+    "Is every chart the right type for its question?",
+    "Does every number have something to compare against?",
+    "Do the titles state findings rather than topics?",
+    "Is colour used with purpose, with a second cue for status?",
+    "Could the screen be read on the device and from the distance in the brief?",
+    "Has anything been included that the reader does not need?",
+    "Is anything shown that should not be, such as identifying information?"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Knowledge check"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Five quick questions."
+  },
+  {
+   "t": "p",
+   "html": "Nothing is stored. Answer, read why, and move on."
+  },
+  {
+   "t": "p",
+   "html": "A manager wants to see how twelve months of revenue moved, including the December peak. Which chart?"
+  },
+  {
+   "t": "eyebrow",
+   "html": "What this lesson said"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Design the decision, then draw the chart."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "01 <strong>A dashboard exists to support one decision.</strong> Write down who is reading, on what screen, and what they must decide, before you draw anything.",
+    "02 <strong>Every visual answers a question.</strong> If you cannot say which question a chart answers, it is decoration, and it can go.",
+    "03 <strong>Pick the chart from the type of question.</strong> Comparisons get bars, change over time gets a line, patterns across two categories get a heatmap. Always note the chart you rejected.",
+    "04 <strong>Layout leads the eye.</strong> Top-left is read first, related items sit together, and six to nine visuals is plenty.",
+    "05 <strong>Colour and titles do the pointing.</strong> Grey for the rest, one strong colour for what matters, and titles that state the finding.",
+    "06 <strong>Test it on someone who has not seen it.</strong> If a stranger cannot get the message in five seconds, the design has not finished."
+   ]
+  }
+ ]
+}

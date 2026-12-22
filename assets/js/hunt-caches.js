@@ -79,7 +79,7 @@ window.HUNT_CACHES = [
     name: "The classroom", level: 1,
     clue: "Watch a team of six build a parcel drone, one Sprint at a time.",
     hint: "Find the 3D Scrum studio.",
-    find: "All 40 lessons run free in the browser, with no sign-up.",
+    find: "All 49 lessons run free in the browser, with no sign-up.",
     at: "#scrum-studio", u: 0.94, v: 0.08
   },
   {

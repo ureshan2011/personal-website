@@ -1,0 +1,603 @@
+{
+ "slug": "normalisation-basics",
+ "url": "https://ureshan2011.github.io/thisisnotalms/#/normalisation-basics",
+ "title": "Normalisation, the simple way",
+ "pageTitle": "Normalisation, the simple way · MBI802",
+ "extractedAt": "2026-12-22",
+ "words": 1009,
+ "videos": [],
+ "blocks": [
+  {
+   "t": "eyebrow",
+   "html": "1 · Why it matters"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Store each fact once."
+  },
+  {
+   "t": "p",
+   "html": "Normalisation means splitting a big table into smaller ones, so every piece of information is written in one place only."
+  },
+  {
+   "t": "p",
+   "html": "Copies everywhere"
+  },
+  {
+   "t": "p",
+   "html": "Order 1001 <strong>Amaya</strong> 021 555 0199"
+  },
+  {
+   "t": "p",
+   "html": "Order 1003 <strong>Amaya</strong> 021 555 0101"
+  },
+  {
+   "t": "p",
+   "html": "Amaya’s phone number is written on every order. Change one copy, miss another, and now there are two numbers for one person."
+  },
+  {
+   "t": "p",
+   "html": "One copy, pointed to"
+  },
+  {
+   "t": "p",
+   "html": "Customer C1 <strong>Amaya</strong> 021 555 0199"
+  },
+  {
+   "t": "p",
+   "html": "The number is written once. Each order just says which customer it belongs to. Change the number once and every order sees the change."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Less typing</strong> Each fact is written once, not on every order."
+  },
+  {
+   "t": "p",
+   "html": "<strong>No contradictions</strong> One copy of a phone number can’t disagree with itself."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Add things any time</strong> A new pizza can go on the menu before anyone orders it."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Delete safely</strong> Cancelling an order doesn’t wipe out the customer."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Easy to search</strong> One value per cell means a query can count and filter."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Meet the pizza shop"
+  },
+  {
+   "t": "p",
+   "html": "A small pizza shop takes orders by phone. The owner writes every order on one sheet, like this. Pick a problem below and press the button to see what goes wrong."
+  },
+  {
+   "t": "p",
+   "html": "Amaya gets a new phone number. The owner fixes it on order 1001, but forgets order 1003."
+  },
+  {
+   "t": "p",
+   "html": "The shop’s order sheet"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Order",
+     "Items",
+     "Qty",
+     "Price",
+     "Date",
+     "Cust ID",
+     "Customer",
+     "Phone"
+    ],
+    [
+     "1001",
+     "Chicken Pizza, Garlic Bread",
+     "1, 2",
+     "$18, $6",
+     "3 Mar",
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ],
+    [
+     "1002",
+     "Veggie Pizza",
+     "1",
+     "$16",
+     "3 Mar",
+     "C2",
+     "Ravi",
+     "022 555 0202"
+    ],
+    [
+     "1003",
+     "Chicken Pizza, Cola",
+     "2, 1",
+     "$18, $3",
+     "4 Mar",
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "eyebrow",
+   "html": "2 · The plan"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Three steps, one at a time."
+  },
+  {
+   "t": "p",
+   "html": "Each step fixes one kind of mess. A table must pass a step before it can move to the next."
+  },
+  {
+   "t": "p",
+   "html": "Start <strong>The messy sheet</strong> Lists inside cells. The same facts typed again and again."
+  },
+  {
+   "t": "p",
+   "html": "1NF <strong>First normal form</strong> One value in each cell."
+  },
+  {
+   "t": "p",
+   "html": "2NF <strong>Second normal form</strong> Every column needs the whole key."
+  },
+  {
+   "t": "p",
+   "html": "3NF <strong>Third normal form</strong> Columns depend on the key, not on each other."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Two words you need first"
+  },
+  {
+   "t": "p",
+   "html": "Key"
+  },
+  {
+   "t": "p",
+   "html": "The column that picks out exactly one row. Order <strong>1001</strong> means one order and only one, like a student ID means one student."
+  },
+  {
+   "t": "p",
+   "html": "Sometimes one column isn’t enough and two columns together make the key."
+  },
+  {
+   "t": "p",
+   "html": "Depends on"
+  },
+  {
+   "t": "p",
+   "html": "If you know one thing, you know the other. Know the item and you know its price. So <strong>Price depends on Item</strong>."
+  },
+  {
+   "t": "p",
+   "html": "Textbooks write this as Item → Price and call it a functional dependency."
+  },
+  {
+   "t": "eyebrow",
+   "html": "3 · Step 1 · First normal form"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "One value in each cell."
+  },
+  {
+   "t": "p",
+   "html": "No lists inside a cell. If an order has two pizzas, that is two rows."
+  },
+  {
+   "t": "eyebrow",
+   "html": "The 1NF rule"
+  },
+  {
+   "t": "p",
+   "html": "Every cell holds <strong>one value</strong>, and every row can be picked out by a <strong>key</strong>."
+  },
+  {
+   "t": "p",
+   "html": "Before After 1NF"
+  },
+  {
+   "t": "p",
+   "html": "Orange cells hold more than one value. That is what 1NF fixes."
+  },
+  {
+   "t": "eyebrow",
+   "html": "4 · Step 2 · Second normal form"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Every column needs the whole key."
+  },
+  {
+   "t": "p",
+   "html": "Our key is two columns, Order and Item. A column that needs only one of them is in the wrong table."
+  },
+  {
+   "t": "eyebrow",
+   "html": "The 2NF rule"
+  },
+  {
+   "t": "p",
+   "html": "The table is in 1NF, and every other column needs <strong>the whole key</strong>, not just part of it. If the key is a single column, there are no parts, so the table is already in 2NF."
+  },
+  {
+   "t": "p",
+   "html": "The 1NF table, coloured by what each column needs"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Order",
+     "Item",
+     "Qty",
+     "Price",
+     "Date",
+     "Cust ID",
+     "Customer",
+     "Phone"
+    ],
+    [
+     "1001",
+     "Chicken Pizza",
+     "1",
+     "$18",
+     "3 Mar",
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ],
+    [
+     "1001",
+     "Garlic Bread",
+     "2",
+     "$6",
+     "3 Mar",
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ],
+    [
+     "1002",
+     "Veggie Pizza",
+     "1",
+     "$16",
+     "3 Mar",
+     "C2",
+     "Ravi",
+     "022 555 0202"
+    ],
+    [
+     "1003",
+     "Chicken Pizza",
+     "2",
+     "$18",
+     "4 Mar",
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ],
+    [
+     "1003",
+     "Cola",
+     "1",
+     "$3",
+     "4 Mar",
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "p",
+   "html": "Key: Order + Item Needs both Needs only the Item Needs only the Order"
+  },
+  {
+   "t": "p",
+   "html": "For each column, ask: to know this value, what do I need? Tap a card."
+  },
+  {
+   "t": "eyebrow",
+   "html": "5 · Step 3 · Third normal form"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Columns depend on the key, not on each other."
+  },
+  {
+   "t": "p",
+   "html": "If one ordinary column tells you another, those two belong in their own table."
+  },
+  {
+   "t": "eyebrow",
+   "html": "The 3NF rule"
+  },
+  {
+   "t": "p",
+   "html": "The table is in 2NF, and no column depends on <strong>another column that is not the key</strong>. Quick test: cover the key. Can one of the other columns tell you another? If yes, move them out."
+  },
+  {
+   "t": "p",
+   "html": "Customer and Phone <strong>Amaya · 021 555 0101</strong>"
+  },
+  {
+   "t": "p",
+   "html": "The order tells you the customer, and the customer tells you the name and phone. The phone number is a fact about Amaya, not about order 1001."
+  },
+  {
+   "t": "p",
+   "html": "Orders, from step 2"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Order",
+     "Date",
+     "Cust ID",
+     "Customer",
+     "Phone"
+    ],
+    [
+     "1001",
+     "3 Mar",
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ],
+    [
+     "1002",
+     "3 Mar",
+     "C2",
+     "Ravi",
+     "022 555 0202"
+    ],
+    [
+     "1003",
+     "4 Mar",
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "p",
+   "html": "Customer and Phone (amber) depend on Cust ID, not on Order. Amaya is typed twice."
+  },
+  {
+   "t": "eyebrow",
+   "html": "One line to remember"
+  },
+  {
+   "t": "p",
+   "html": "Every column should be about the key 1NF, the whole key 2NF, and nothing but the key 3NF."
+  },
+  {
+   "t": "eyebrow",
+   "html": "6 · The result"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Four small tables, each about one thing."
+  },
+  {
+   "t": "p",
+   "html": "Customers, Orders, Order items and Menu. The keys link them, so nothing is lost and nothing is typed twice."
+  },
+  {
+   "t": "p",
+   "html": "Try the same three problems on the new tables."
+  },
+  {
+   "t": "p",
+   "html": "Customers"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Cust ID",
+     "Customer",
+     "Phone"
+    ],
+    [
+     "C1",
+     "Amaya",
+     "021 555 0101"
+    ],
+    [
+     "C2",
+     "Ravi",
+     "022 555 0202"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "p",
+   "html": "Orders"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Order",
+     "Date",
+     "Cust ID"
+    ],
+    [
+     "1001",
+     "3 Mar",
+     "C1"
+    ],
+    [
+     "1002",
+     "3 Mar",
+     "C2"
+    ],
+    [
+     "1003",
+     "4 Mar",
+     "C1"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "p",
+   "html": "Order items"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Order",
+     "Item",
+     "Qty"
+    ],
+    [
+     "1001",
+     "Chicken Pizza",
+     "1"
+    ],
+    [
+     "1001",
+     "Garlic Bread",
+     "2"
+    ],
+    [
+     "1002",
+     "Veggie Pizza",
+     "1"
+    ],
+    [
+     "1003",
+     "Chicken Pizza",
+     "2"
+    ],
+    [
+     "1003",
+     "Cola",
+     "1"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "p",
+   "html": "Menu"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Item",
+     "Price"
+    ],
+    [
+     "Chicken Pizza",
+     "$18"
+    ],
+    [
+     "Garlic Bread",
+     "$6"
+    ],
+    [
+     "Veggie Pizza",
+     "$16"
+    ],
+    [
+     "Cola",
+     "$3"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "eyebrow",
+   "html": "Check yourself"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Six quick questions"
+  },
+  {
+   "t": "p",
+   "html": "Answer, read why, move on. Nothing is stored and there is no pass mark."
+  },
+  {
+   "t": "p",
+   "html": "A cell says “Maths, Science, English”. Which step fixes this?"
+  },
+  {
+   "t": "eyebrow",
+   "html": "What this lesson said"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "One sheet became four tables, and each fact now lives in one place."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "01 <strong>Store each fact once.</strong> Copies drift apart. One copy can’t disagree with itself.",
+    "02 <strong>1NF: one value in each cell.</strong> Lists become rows, and a key picks out each row.",
+    "03 <strong>2NF: every column needs the whole key.</strong> Price needed only the Item, so it moved to Menu.",
+    "04 <strong>3NF: columns depend on the key, not on each other.</strong> Customer details moved to Customers, linked by Cust ID.",
+    "05 <strong>Check with one question.</strong> For each column ask: to know this value, what do I need?"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Take it with you"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Save this page as a PDF."
+  },
+  {
+   "t": "p",
+   "html": "The PDF keeps the colours and every table, with each step shown finished and the answers to the questions written out."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Press the button below.",
+    "In the window that opens, set the destination to <strong>Save as PDF</strong>.",
+    "Press <strong>Save</strong>."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "If the colours come out grey, open More settings and tick Background graphics."
+  }
+ ]
+}

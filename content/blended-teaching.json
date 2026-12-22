@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-09-28",
+  "syncedAt": "2026-12-22",
   "source": "https://raw.githubusercontent.com/ureshan2011/thisisnotalms/main/src/content/courses.ts",
   "base": "https://ureshan2011.github.io/thisisnotalms/",
   "courses": [
@@ -82,9 +82,18 @@
           "url": "https://ureshan2011.github.io/thisisnotalms/#/threats-to-strategy"
         },
         {
+          "id": "local-beats-global",
+          "slug": "local-beats-global",
+          "n": 4,
+          "title": "When the local beats the global",
+          "blurb": "A trip through nine markets, from Berlin to Auckland. At each stop a global giant met a local business: Walmart and Aldi, Uber and Grab, eBay and Taobao, McDonald’s and Jollibee, eBay and Trade Me. Why the local won, and how culture ends up inside the system.",
+          "kind": "Lesson",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/local-beats-global"
+        },
+        {
           "id": "five-stories",
           "slug": "five-stories",
-          "n": 4,
+          "n": 5,
           "title": "Five stories that changed everything",
           "blurb": "Airbnb, Netflix, Xero, Canva and Alibaba — how each started from one frustration and built a platform that rewired its industry. IS architecture, growth figures and discussion questions for each.",
           "kind": "Lesson",
@@ -93,7 +102,7 @@
         {
           "id": "platform-strategy",
           "slug": "platform-strategy",
-          "n": 5,
+          "n": 6,
           "title": "Platform strategy",
           "blurb": "Why Uber owns no cars and the App Store writes no apps. Network effects, the chicken-and-egg problem, governance and boundary resources, Amazon against GE Predix — then a group research task and a knowledge check.",
           "kind": "Lesson",
@@ -102,7 +111,7 @@
         {
           "id": "systems-security",
           "slug": "systems-security",
-          "n": 6,
+          "n": 7,
           "title": "Systems security",
           "blurb": "What can go wrong, what it would cost, and how to defend and recover. Calculate real risk exposure, profile the attackers, tell malware apart, run a backup simulator and choose a disaster-recovery plan.",
           "kind": "Lesson",
@@ -111,7 +120,7 @@
         {
           "id": "xr-explorer",
           "slug": "xr-explorer",
-          "n": 7,
+          "n": 8,
           "title": "Immersive realities",
           "blurb": "A walk through AR, VR and mixed reality, with two demos that run in the browser. No headset needed, and no prior graphics knowledge assumed.",
           "kind": "Lesson",
@@ -120,16 +129,25 @@
         {
           "id": "bonus-lecture",
           "slug": "bonus-lecture",
-          "n": 8,
+          "n": 9,
           "title": "Capstone: shipping your own site",
           "blurb": "The final lecture. Design a layout in Google Stitch, turn it into real code with Claude Code, and put it live on GitHub Pages. Includes a prompt generator for your own portfolio.",
           "kind": "Lab",
           "url": "https://ureshan2011.github.io/thisisnotalms/#/bonus-lecture"
         },
         {
+          "id": "apa-referencing",
+          "slug": "apa-referencing",
+          "n": 10,
+          "title": "APA 7 citations: the crash course",
+          "blurb": "Everything needed to cite correctly, from the first in-text citation to the last reference entry. When to cite, short and block quotes, the four parts of every reference, five mistakes that cost marks, and an eight-question check. Open to anybody, no password.",
+          "kind": "Reference",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/apa-referencing"
+        },
+        {
           "id": "study-packs",
           "slug": "study-packs",
-          "n": 9,
+          "n": 11,
           "title": "The written study pack",
           "blurb": "The whole course rewritten as a properly typeset book: eleven chapters, worked examples, practice questions and answer keys. Yours to download and keep.",
           "kind": "Pack",
@@ -142,7 +160,7 @@
       "slug": "mbi802",
       "name": "Database Management Systems",
       "accent": "default",
-      "lede": "From a spreadsheet that contradicts itself to a normalised database you can query. Sixteen lessons, in the order the course teaches them — the first one opens for anybody, with nothing to install.",
+      "lede": "From a spreadsheet that contradicts itself to a normalised database you can query. Twenty-one lessons, in the order the course teaches them — the first one opens for anybody, with nothing to install.",
       "summary": "From a spreadsheet that contradicts itself to a normalised database you can query.",
       "facts": "15 credits, Level 8, no prerequisites",
       "keyline": "Each lesson assumes the one before it. SQL before diagrams, diagrams before mapping, mapping before normalisation — that order is the course, not a filing system.",
@@ -189,9 +207,18 @@
           "url": "https://ureshan2011.github.io/thisisnotalms/#/sql-programming"
         },
         {
+          "id": "sql-sandbox",
+          "slug": "sql-sandbox",
+          "n": 4,
+          "title": "SQL Sandbox",
+          "blurb": "Real SQL in your browser, on a phone or a laptop, with nothing to install. Eight short levels take you from zero to building a database on your own; eight challenges test anyone who thinks they already know it. Type your student ID once and your progress is saved.",
+          "kind": "Practice",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/sql-sandbox"
+        },
+        {
           "id": "database-concepts",
           "slug": "database-concepts",
-          "n": 4,
+          "n": 5,
           "title": "Advanced database concepts",
           "blurb": "One table, built up step by step: add a column, change a data type, set a primary key and auto-number it, back it up and restore it, then ORDER BY and count it. Finishes with a safe look at SQL injection.",
           "kind": "Lesson",
@@ -200,7 +227,7 @@
         {
           "id": "web-architecture",
           "slug": "web-architecture",
-          "n": 5,
+          "n": 6,
           "title": "Client, server and databases",
           "blurb": "How a website actually works, for absolute beginners. Sort jobs between the two computers, then follow one search all the way to the database and back — watching the server run the SQL as it goes. Ends in a safe attack lab.",
           "kind": "Lesson",
@@ -209,16 +236,25 @@
         {
           "id": "er-diagrams",
           "slug": "er-diagrams",
-          "n": 6,
+          "n": 7,
           "title": "ER diagrams",
           "blurb": "Sketch the world before you build the tables. Entities, attributes and relationships in Chen's notation, and how to read cardinality at a glance.",
           "kind": "Lesson",
           "url": "https://ureshan2011.github.io/thisisnotalms/#/er-diagrams"
         },
         {
+          "id": "er-first-steps",
+          "slug": "er-first-steps",
+          "n": 8,
+          "title": "ER diagram tutorial",
+          "blurb": "Six practice tasks for students new to ER diagrams: three simple and three moderate, based on a bank, a university, a hospital and an online shop (including total and partial participation). Identify the entities, attributes and relationships, draw the diagram in Chen's notation, then check the answers. Includes a printable tutorial and a separate answers PDF.",
+          "kind": "Practice",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/er-first-steps"
+        },
+        {
           "id": "er-activities",
           "slug": "er-activities",
-          "n": 7,
+          "n": 9,
           "title": "ER diagrams in practice",
           "blurb": "Model five real systems — a library, a university, a hospital, an online store and a hotel — then check your diagram against a worked answer.",
           "kind": "Practice",
@@ -227,7 +263,7 @@
         {
           "id": "er-advanced",
           "slug": "er-advanced",
-          "n": 8,
+          "n": 10,
           "title": "Advanced ER concepts",
           "blurb": "Real data is messier than the textbook. Weak entities, identifying relationships, and multivalued or derived attributes, with two exercises to test yourself.",
           "kind": "Lesson",
@@ -236,7 +272,7 @@
         {
           "id": "er-attributes",
           "slug": "er-attributes",
-          "n": 9,
+          "n": 11,
           "title": "Attributes and participation",
           "blurb": "The details that decide whether a model is right or wrong. Break attributes into their parts, then read total against partial participation through guided activities.",
           "kind": "Lesson",
@@ -245,34 +281,52 @@
         {
           "id": "er-mapping",
           "slug": "er-mapping",
-          "n": 10,
+          "n": 12,
           "title": "ER to relational mapping",
           "blurb": "Turn entity-relationship diagrams into real relational tables — entities, relationships, keys, and every tricky case in between.",
           "kind": "Lesson",
           "url": "https://ureshan2011.github.io/thisisnotalms/#/er-mapping"
         },
         {
+          "id": "normalisation-basics",
+          "slug": "normalisation-basics",
+          "n": 13,
+          "title": "Normalisation, the simple way",
+          "blurb": "Why a messy table causes trouble, then 1NF, 2NF and 3NF one step at a time, using a pizza shop’s order sheet. Every step is coloured and animated, and the page saves as a PDF.",
+          "kind": "Lesson",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/normalisation-basics"
+        },
+        {
           "id": "normalisation",
           "slug": "normalisation",
-          "n": 11,
+          "n": 14,
           "title": "Database normalisation",
-          "blurb": "From messy tables to clean ones. Spot the anomalies, then split a table step by step from 1NF all the way to 3NF.",
+          "blurb": "What 1NF, 2NF and 3NF require, shown on one table with dependency arrows: partial and transitive dependencies, and how to split them out.",
           "kind": "Lesson",
           "url": "https://ureshan2011.github.io/thisisnotalms/#/normalisation"
         },
         {
           "id": "normalisation-activities",
           "slug": "normalisation-activities",
-          "n": 12,
+          "n": 15,
           "title": "Normalisation activities",
           "blurb": "Seven short tables to practise on, mixed up and with no hints. Work out what normal form each is in and normalise it. The answers sit behind a password so you try it first.",
           "kind": "Practice",
           "url": "https://ureshan2011.github.io/thisisnotalms/#/normalisation-activities"
         },
         {
+          "id": "diwali",
+          "slug": "diwali",
+          "n": 16,
+          "title": "Happy Diwali: light three diyas",
+          "blurb": "A Diwali wish from me to you, with music, fireworks and greetings in fourteen languages. Tidy a sweet shop’s messy order sheet in three small steps (1NF, 2NF, 3NF); each one lights a diya. Ends with a Diwali card you can save and share.",
+          "kind": "Practice",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/diwali"
+        },
+        {
           "id": "normalisation-videos",
           "slug": "normalisation-videos",
-          "n": 13,
+          "n": 17,
           "title": "Normalisation on video",
           "blurb": "Prefer to watch? A short walkthrough series — why we normalise, functional dependencies, and First Normal Form — each as a clip you can play any time.",
           "kind": "Video",
@@ -281,7 +335,7 @@
         {
           "id": "sql-reels",
           "slug": "sql-reels",
-          "n": 14,
+          "n": 18,
           "title": "UPDATE and DELETE",
           "blurb": "Change and remove rows with confidence. Short scrollable reels that show how to edit data without breaking everything around it.",
           "kind": "Video",
@@ -290,7 +344,7 @@
         {
           "id": "security-lab",
           "slug": "security-lab",
-          "n": 15,
+          "n": 19,
           "title": "SwiftShop security lab",
           "blurb": "A deliberately insecure shop with twenty hidden vulnerabilities, from editable price tags and secrets in the page source to XSS, privilege escalation and business-logic flaws. Find them, exploit them, then explain the fix.",
           "kind": "Lab",
@@ -299,7 +353,7 @@
         {
           "id": "sql-certifications",
           "slug": "sql-certifications",
-          "n": 16,
+          "n": 20,
           "title": "Free SQL certifications",
           "blurb": "Nine genuinely free credentials — Oracle badges, IBM digital badges, HackerRank exams, Cisco certs and more. No credit card for any of them.",
           "kind": "Reference",
@@ -308,7 +362,7 @@
         {
           "id": "study-packs",
           "slug": "study-packs",
-          "n": 17,
+          "n": 21,
           "title": "The written study pack",
           "blurb": "The whole course rewritten as a properly typeset book: eight chapters, worked examples, practice questions and answer keys. Yours to download and keep.",
           "kind": "Pack",
@@ -413,9 +467,18 @@
           "url": "https://ureshan2011.github.io/thisisnotalms/#/peer-audit"
         },
         {
+          "id": "scope-plan",
+          "slug": "scope-plan",
+          "n": 6,
+          "title": "Write a scope management plan, as a team",
+          "blurb": "Thirty minutes, one small IT project, a team of four to six. Split the sections of a cut-down scope management plan, write your own, swap and run four checks on a teammate’s. Comes with a PDF: the brief on page 1 and a fillable template on pages 2 to 5.",
+          "kind": "Practice",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/scope-plan"
+        },
+        {
           "id": "cost-management",
           "slug": "cost-management",
-          "n": 6,
+          "n": 7,
           "title": "Project cost management",
           "blurb": "Plan, estimate, budget — and avoid the traps that sink most IT projects. Seven interactive sections around the SecurePay NZ scenario: PERT calculator, budget builder, live S-curve and a closing challenge.",
           "kind": "Lesson",
@@ -424,7 +487,7 @@
         {
           "id": "collaboration-reflex",
           "slug": "collaboration-reflex-lecture",
-          "n": 7,
+          "n": 8,
           "title": "The collaboration reflex",
           "blurb": "Conflict and communication management taught through forty-five real, anonymised classroom conflicts: six full stories, four frameworks, and the one reflex experienced professionals reach for even when it is the wrong answer.",
           "kind": "Lesson",
@@ -433,7 +496,7 @@
         {
           "id": "conflict-swap",
           "slug": "conflict-swap",
-          "n": 8,
+          "n": 9,
           "title": "Conflict swap",
           "blurb": "Write a real conflict you have lived through, anonymously. The class shuffles everyone's stories so you analyse someone else's — root cause, the mode that was used, and the mode that should have been. A class code from me, no login.",
           "kind": "Practice",
@@ -442,7 +505,7 @@
         {
           "id": "jira-certifications",
           "slug": "jira-certifications",
-          "n": 9,
+          "n": 10,
           "title": "Free Jira and Agile certifications",
           "blurb": "Three hand-picked credentials: Atlassian's own Jira learning path, a LinkedIn Agile Professional Certificate, and a quick free completion cert.",
           "kind": "Reference",
@@ -526,31 +589,49 @@
           "url": "https://ureshan2011.github.io/thisisnotalms/#/predicting-with-data"
         },
         {
+          "id": "linear-regression-lab",
+          "slug": "linear-regression-lab",
+          "n": 4,
+          "title": "Linear regression lab: what makes a medical bill bigger?",
+          "blurb": "The whole job on real data. Find a 1,338-person insurance dataset on Kaggle and read its data card, download it, load it into Google Colab, find and drop the duplicate, train a linear regression and test it fairly, then predict three customers’ bills. Real screenshots and walkthroughs for every click, and a short report to post as a reply in Teams.",
+          "kind": "Lab",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/linear-regression-lab"
+        },
+        {
+          "id": "decision-tree-lab",
+          "slug": "decision-tree-lab",
+          "n": 5,
+          "title": "Decision tree lab: who is about to cancel?",
+          "blurb": "The same nine steps, a new model. Take 7,043 phone and internet customers from Kaggle, find the blank values that isnull() can’t see, compare who leaves, then grow a decision tree in Google Colab, beat the “guess the obvious” score and turn the tree into a rule a retention team can use. Real screenshots throughout, and a short report to post as a reply in Teams.",
+          "kind": "Lab",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/decision-tree-lab"
+        },
+        {
           "id": "power-bi-setup",
           "slug": "power-bi-setup",
-          "n": 4,
+          "n": 6,
           "title": "Setting up Power BI",
           "blurb": "From nothing to your first chart. Everybody starts in the browser, which works the same on a Mac as on a PC — nobody should spend the first class watching a download bar.",
           "kind": "Lab",
           "url": "https://ureshan2011.github.io/thisisnotalms/#/power-bi-setup"
+        },
+        {
+          "id": "dashboard-design-studio",
+          "slug": "dashboard-design-studio",
+          "n": 7,
+          "title": "Dashboard design studio: five teams, five clients",
+          "blurb": "A 90-minute group activity. Each team gets a different client, reader and screen, plus the real numbers, then designs a one-page dashboard: the questions, the right chart for each, and the layout. Mock it up in a free tool (Google Slides), test it on another team in five seconds, and download the printable pack with all five briefs.",
+          "kind": "Practice",
+          "url": "https://ureshan2011.github.io/thisisnotalms/#/dashboard-design-studio"
         }
       ]
     }
   ],
   "general": [
     {
-      "id": "apa-referencing",
-      "slug": "apa-referencing",
-      "n": 1,
-      "title": "APA 7 citations: the crash course",
-      "blurb": "Everything needed to cite correctly, from the first in-text citation to the last reference entry. Fourteen interactive slides and a practice quiz.",
-      "kind": "Reference",
-      "url": "https://ureshan2011.github.io/thisisnotalms/#/apa-referencing"
-    },
-    {
       "id": "pre-class",
       "slug": "pre-class",
-      "n": 2,
+      "n": 1,
       "title": "The pre-class idea swarm",
       "blurb": "A full-screen countdown for the minutes before class. Key concepts drift like a galaxy, then swarm together to reveal the course code right as we begin.",
       "kind": "Reference",
