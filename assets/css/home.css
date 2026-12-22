@@ -63,7 +63,7 @@ h1 { font-size: clamp(38px, 4.9vw, 70px); line-height: 1.02; letter-spacing: -.0
   .js .role.is-open .role-img { width: 42%; }
   .js .role::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(10, 10, 12, .82)); pointer-events: none; transition: opacity .3s; }
   .js .role.is-open::after { opacity: 0; }
-  .js .role-tab button { display: flex; align-items: flex-end; position: absolute; inset: 0; z-index: 2; width: 100%; padding: 0 0 20px 20px; border: 0; border-radius: inherit; background: none; color: #fff; font: 600 19px/1.2 var(--sans); letter-spacing: -.01em; text-align: left; cursor: pointer; }
+  .js .role-tab button { display: flex; align-items: flex-end; position: absolute; inset: 0; z-index: 2; width: 100%; padding: 0 0 20px clamp(12px, 1.4vw, 20px); border: 0; border-radius: inherit; background: none; color: #fff; font: 600 clamp(16px, 1.32vw, 19px)/1.2 var(--sans); letter-spacing: -.01em; text-align: left; cursor: pointer; }
   .js .role-tab button::after { content: "+"; position: absolute; right: 14px; top: 14px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgba(18, 17, 16, .72); font-size: 20px; font-weight: 500; line-height: 1; transition: background .2s; }
   .js .role-tab button:hover::after { background: var(--accent); }
   .js .role-tab button:focus-visible { outline-color: #fff; outline-offset: -6px; }
