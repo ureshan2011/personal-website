@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Decision tree lab: who is about to cancel? | MBI806B Lesson</title>
+<meta name="author" content="Yasas Sri Wickramasinghe"/>
+<meta name="description" content="The same nine steps, a new model. Take 7,043 phone and internet customers from Kaggle, find the blank values that isnull() can’t see, compare who leaves,…"/>
+<link rel="icon" href="../assets/images/icons/favicon.png"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="theme-color" content="#2f6bff"/>
+<link rel="canonical" href="https://www.yasassri.me/lessons/decision-tree-lab.html"/>
+<link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Dr. Yasas Sri Wickramasinghe"/>
+<meta property="og:title" content="Decision tree lab: who is about to cancel? | MBI806B Lesson"/>
+<meta property="og:description" content="The same nine steps, a new model. Take 7,043 phone and internet customers from Kaggle, find the blank values that isnull() can’t see, compare who leaves,…"/>
+<meta property="og:url" content="https://www.yasassri.me/lessons/decision-tree-lab.html"/>
+<meta property="og:image" content="https://www.yasassri.me/assets/images/lessons/decision-tree-lab-1280.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@sri_yasas"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://www.yasassri.me/lessons/decision-tree-lab.html#lesson",
+  "name": "Decision tree lab: who is about to cancel?",
+  "description": "The same nine steps, a new model. Take 7,043 phone and internet customers from Kaggle, find the blank values that isnull() can’t see, compare who leaves, then grow a decision tree in Google Colab, beat the “guess the obvious” score and turn the tree into a rule a retention team can use. Real screenshots throughout, and a short report to post as a reply in Teams.",
+  "url": "https://www.yasassri.me/lessons/decision-tree-lab.html",
+  "image": "https://www.yasassri.me/assets/images/lessons/decision-tree-lab-1280.webp",
+  "learningResourceType": "Lab",
+  "educationalLevel": "Postgraduate (NZQF Level 8)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "timeRequired": "PT27M",
+  "teaches": [
+    "Judge a dataset from its data card, licence included",
+    "Find dirty values that isnull() can’t see, and fix them",
+    "Compare groups by the share of customers who left",
+    "Grow a decision tree and beat the “guess the obvious” score",
+    "Read the tree as rules a manager can act on",
+    "Spot overfitting, and say what the tree can’t tell you"
+  ],
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.yasassri.me/#yasas",
+    "name": "Dr. Yasas Sri Wickramasinghe",
+    "url": "https://www.yasassri.me/"
+  },
+  "isPartOf": [
+    {
+      "@type": "Course",
+      "name": "Business Data Analytics with AI and ML",
+      "courseCode": "MBI806B",
+      "description": "What AI and ML actually mean, where you already rely on them without noticing, and how a real decision gets made step by step.",
+      "url": "https://www.yasassri.me/lessons.html#mbi806b",
+      "provider": {
+        "@type": "Person",
+        "@id": "https://www.yasassri.me/#yasas",
+        "name": "Dr. Yasas Sri Wickramasinghe"
+      }
+    }
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.yasassri.me/lessons/decision-tree-lab.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.yasassri.me/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Teaching",
+      "item": "https://www.yasassri.me/teaching.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Lessons",
+      "item": "https://www.yasassri.me/lessons.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "MBI806B",
+      "item": "https://www.yasassri.me/lessons.html#mbi806b"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Decision tree lab: who is about to cancel?",
+      "item": "https://www.yasassri.me/lessons/decision-tree-lab.html"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="../assets/css/fonts.css" rel="stylesheet"/>
+<link href="../assets/css/fonts-newsreader.css" rel="stylesheet"/>
+<link href="../assets/css/redesign.css" rel="stylesheet"/>
+<link href="../assets/css/lesson-page.css" rel="stylesheet"/>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N2BH0F6SNE');
+</script>
+</head>
+<body class="lp-page">
+
+<div class="progress-bar"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">Yasas Sri <em>Wickramasinghe</em></a>
+    <div class="nav-links">
+      <a href="../research.html">Research</a>
+      <a class="active" href="../teaching.html">Teaching</a>
+      <a href="../students.html">Students</a>
+      <a href="../products.html">Products</a>
+      <a href="../news.html">News</a>
+      <a href="../blogs.html">Writing</a>
+      <a href="../about.html">About</a>
+      <a href="../app/#/">Platform <span class="nav-badge">New</span></a>
+      <a href="../contact.html">Contact</a>
+      <a class="btn btn-solid" href="../work-with-me.html">Work With Me <span class="arrow">→</span></a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="../index.html"><span class="idx">01</span>Home</a>
+  <a href="../work-with-me.html"><span class="idx">02</span>Work With Me</a>
+  <a href="../speaking.html"><span class="idx">03</span>Speaking</a>
+  <a href="../research.html"><span class="idx">04</span>Research</a>
+  <a class="active" href="../teaching.html"><span class="idx">05</span>Teaching</a>
+  <a href="../students.html"><span class="idx">06</span>Students</a>
+  <a href="../products.html"><span class="idx">07</span>Products</a>
+  <a href="../news.html"><span class="idx">08</span>News</a>
+  <a href="../blogs.html"><span class="idx">09</span>Writing</a>
+  <a href="../about.html"><span class="idx">10</span>About</a>
+  <a href="../app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
+  <a href="../contact.html"><span class="idx">12</span>Contact</a>
+  <a href="../cv/"><span class="idx">13</span>Curriculum Vitae</a>
+</div>
+
+<main>
+
+<header class="lp-hero" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+  <div class="container lp-hero-grid">
+    <div>
+      <nav class="lp-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../teaching.html">Teaching</a><span aria-hidden="true">/</span><a href="../lessons.html">Lessons</a><span aria-hidden="true">/</span><a href="../lessons.html#mbi806b">MBI806B</a><span aria-hidden="true">/</span><span aria-current="page">Decision tree lab: who is about to cancel?</span></nav>
+      <div class="lp-tags"><a class="lp-tag lp-tag--course" href="../lessons.html#mbi806b" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">MBI806B</a><span class="lp-tag">Lab</span></div>
+      <h1>Decision tree lab: who is about to cancel?</h1>
+      <p class="lp-lead">The same nine steps, a new model. Take 7,043 phone and internet customers from Kaggle, find the blank values that isnull() can’t see, compare who leaves, then grow a decision tree in Google Colab, beat the “guess the obvious” score and turn the tree into a rule a retention team can use. Real screenshots throughout, and a short report to post as a reply in Teams.</p>
+      <div class="lp-facts"><span><b>Business Data Analytics with AI and ML</b></span><span>27 min read</span><span>Free, no login</span></div>
+      <div class="lp-actions">
+        <a class="btn btn-solid lp-go" href="https://ureshan2011.github.io/thisisnotalms/#/decision-tree-lab" target="_blank" rel="noopener">Open the interactive lesson <span class="arrow">↗</span></a>
+        <a class="btn" href="#lesson">Read it here <span class="arrow">↓</span></a>
+      </div>
+    </div>
+    <a class="lp-window" href="https://ureshan2011.github.io/thisisnotalms/#/decision-tree-lab" target="_blank" rel="noopener" aria-label="Open Decision tree lab: who is about to cancel? on the lessons site">
+      <span class="lp-window-bar"><i></i><i></i><i></i><span>MBI806B · Decision tree lab: who is about to cancel?</span></span>
+      <img src="../assets/images/lessons/decision-tree-lab-640.webp" srcset="../assets/images/lessons/decision-tree-lab-640.webp 640w, ../assets/images/lessons/decision-tree-lab-1280.webp 1280w" sizes="(max-width: 980px) 92vw, 520px" width="640" height="400" alt="The first screen of Decision tree lab: who is about to cancel?" fetchpriority="high" decoding="async"/>
+    </a>
+  </div>
+</header>
+
+<div class="lp-body" id="lesson" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+  <div class="container lp-layout">
+    <aside class="lp-toc" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <p class="lp-toc-title">On this page</p>
+        <ol><li><a href="#decision-trees-on-real-data-start-to-finish">Decision trees on real data, start to finish</a></li><li><a href="#the-job">The job.</a></li><li><a href="#find-it-on-kaggle">Find it on Kaggle</a></li><li><a href="#read-the-data-card-first">Read the data card first</a></li><li><a href="#download-unzip-rename">Download, unzip, rename</a></li><li><a href="#into-google-colab">Into Google Colab</a></li><li><a href="#get-to-know-your-data">Get to know your data</a></li><li><a href="#clean-it-compare-groups-look-at-it">Clean it, compare groups, look at it</a></li><li><a href="#grow-a-tree-then-test-it-fairly">Grow a tree, then test it fairly</a></li><li><a href="#now-predict-someone-new">Now predict someone new</a></li><li><a href="#what-it-can-t-tell-you">What it can’t tell you</a></li><li><a href="#write-it-up-reply-in-teams">Write it up. Reply in Teams.</a></li><li><a href="#five-questions">Five questions</a></li><li><a href="#six-things-to-take-away">Six things to take away</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li><li><a href="#everything-in-one-place">Everything in one place</a></li><li><a href="#always-ask-compared-with-what">Always ask: compared with what?</a></li></ol>
+      </details>
+      <a class="lp-toc-go" href="https://ureshan2011.github.io/thisisnotalms/#/decision-tree-lab" target="_blank" rel="noopener">Open the interactive lesson ↗</a>
+    </aside>
+    <article class="lp-article">
+      <p class="lp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>This is the written version of Decision tree lab: who is about to cancel?, taken from the lesson itself. The simulations, drag-and-drop activities and quizzes only work in <a href="https://ureshan2011.github.io/thisisnotalms/#/decision-tree-lab" target="_blank" rel="noopener">the interactive lesson</a>.</span></p>
+      <div class="lp-prose">
+<h2 id="decision-trees-on-real-data-start-to-finish"><span class="lp-kicker">Lesson 5 of 5</span>Decision trees on real data, start to finish</h2>
+<p>In Three ways to predict things you grew a tree on fourteen gym members. Today you grow one for a phone and internet company with 7,043 customers, to answer the question every subscription business asks: who is about to leave? Find the data, clean it, grow the tree, read it, test it fairly. Then write it up and post it in Teams.</p>
+<p>Time <strong>about 2 hours</strong> Needs <strong>a laptop and a Google account</strong> Hand in <strong>a short report, as a reply in Teams</strong></p>
+<p class="lp-label">By the end of this lesson you can</p>
+<ul><li>Judge a dataset from its data card, licence included</li><li>Find dirty values that isnull() can’t see, and fix them</li><li>Compare groups by the share of customers who left</li><li>Grow a decision tree and beat the “guess the obvious” score</li><li>Read the tree as rules a manager can act on</li><li>Spot overfitting, and say what the tree can’t tell you</li></ul>
+<h2 id="the-job"><span class="lp-kicker">Before you start</span>The job.</h2>
+<p>Read this bit properly. Everything after it is just doing it.</p>
+<p>Imagine you've just joined a phone and internet company as a junior analyst. In your first week the head of customer retention comes over with a printout and a worried look.</p>
+<p><strong>"Last month 1,869 of our 7,043 customers left. My team can call a few hundred people a month and offer them a deal to stay. Who should we call? And give me a rule my team can actually follow. Not a black box."</strong></p>
+<p>That second sentence is why this is a job for a <strong>decision tree</strong>. Last week's linear regression predicted a <em>number</em>: a medical bill. This week the answer is a <em>choice</em>: leaves or stays. A decision tree answers with a short list of yes/no questions, like a flowchart. You can read it out in a meeting, and the retention team can follow it without opening Python.</p>
+<ul class="lp-bits"><li><strong>7,043</strong> customers in the dataset</li><li><strong>9</strong> steps, each with a tick box</li><li><strong>1</strong> short report, posted as a reply in Teams</li></ul>
+<h3>What you need</h3>
+<h4>A laptop</h4>
+<p>Mac, Windows or Chromebook. Everything happens in the browser, so they all work the same.</p>
+<h4>Your Google and Kaggle accounts</h4>
+<p>The same ones as last week. No Kaggle account yet? Step 1 shows you, and it takes a minute.</p>
+<h4>Last week's lab, ideally</h4>
+<p>Steps 1 to 4 work the same way, so they'll go quickly. Missed it? Everything you need is still here.</p>
+<h4>About two hours</h4>
+<p>The steps take about an hour and a half if nothing goes wrong. Leave the rest for the report.</p>
+<p>Tip: put this page on one half of your screen and Colab on the other. The new ideas are in steps 6, 7 and 8, so save your energy for those.</p>
+<p class="lp-label">Your checklist</p>
+<p>Click a step to jump to it. Ticks are saved in this browser only, so you can stop and come back later.</p>
+<h2 id="find-it-on-kaggle"><span class="lp-kicker">Step 1 · about 5 minutes</span>Find it on Kaggle</h2>
+<p>Same place as last week. A different search.</p>
+<ol><li>1 Go to kaggle.com and sign in No account? Click <strong>Register</strong>, top right, then <strong>Register with Google</strong>, using the same Google account you use for Colab.</li><li>2 Click Datasets in the menu on the left, then search Or skip straight there with the button below the screenshot.</li></ol>
+<p>Real screenshot, October 2026. Kaggle tweaks its layout now and then, so yours may look slightly different.</p>
+<p>318 results, and three of them on the first screen are called something like Telco Customer Churn. Go for the original, the same way as last week: most upvotes, most notebooks, oldest date. The third one, marked 11.1.3+, is a newer version from IBM with extra columns. It's a perfectly good dataset, but it isn't the one this lab is written for, and none of your numbers would match mine.</p>
+<h4>Open the dataset</h4>
+<ol><li>Sign in to Kaggle.</li><li>Search for <strong>telco customer churn</strong>.</li><li>Open <strong>Telco Customer Churn</strong> by BlastChar.</li></ol>
+<h2 id="read-the-data-card-first"><span class="lp-kicker">Step 2 · about 15 minutes</span>Read the data card first</h2>
+<p>This card is shorter than last week's, and it hides more. Read the small print.</p>
+<p>Same habit as last week: before you download anything, read the label. Who made this, what's in it, what are you allowed to do with it? This time pay extra attention to the licence on the right. It isn't the same kind as last week's.</p>
+<p>Open the full-size screenshot ↗</p>
+<h3>Scroll down and keep reading</h3>
+<p>About Dataset, in full. Four bullet points instead of a list of 21 columns.</p>
+<h4>Context</h4>
+<p>One borrowed sentence and a source: IBM's sample data sets. "Sample" is the word to notice.</p>
+<h4>Content</h4>
+<p>The most useful part. Instead of listing all 21 columns, it sorts them into four groups: whether the customer left (that's <strong>Churn</strong>, the thing to predict), the services they have, their account details, and a little about who they are. That's a map of the whole table.</p>
+<h4>Inspiration</h4>
+<p>Last week this told you what to predict. This one says "to explore this type of models", which tells you nothing. So the business question is yours to set, and that's normal at work.</p>
+<h4>What's missing</h4>
+<p>No column-by-column descriptions on the card, no date, no collection method. The column descriptions are hiding in the Data Explorer further down, so that's where you go next.</p>
+<p>The Data Explorer. Notice the file's long, awkward name. You'll rename it in step 3.</p>
+<p>Now click the <strong>Column</strong> tab inside the Data Explorer and scroll. Three columns are worth stopping at:</p>
+<p>customerID: 7,043 unique values for 7,043 customers. Question 8.</p>
+<p>Churn: 100% mismatched. Sound familiar? Question 6.</p>
+<p>TotalCharges: 0 missing, but 11 mismatched. Question 7, and the most important one.</p>
+<h4>Data card detective</h4>
+<p>Answer these eight from the Kaggle page alone, before you download anything. Write your answers down: they go straight into section 1 of your report. Then check.</p>
+<h4>How many customers are in it, and how many columns? Where to look: Data Explorer, About this file</h4>
+<h4>Which column are we trying to predict, and what exactly does it mean? Where to look: Content, the first bullet, and the Data Explorer</h4>
+<h4>Is this a real phone company? Where to look: The Context paragraph, and the IBM link at the bottom</h4>
+<h4>Are you allowed to use it? Where to look: License, on the right</h4>
+<h4>When is this data from? Where to look: The top of the page, and Expected update frequency</h4>
+<h4>Kaggle says Churn is 100% "mismatched". Is it broken? Where to look: Data Explorer → Column tab → Churn</h4>
+<h4>TotalCharges shows 0 missing, but 11 mismatched. What might that mean? Where to look: Column tab → TotalCharges</h4>
+<h4>customerID has 7,043 unique values. Should the model learn from it? Where to look: Column tab → customerID</h4>
+<h2 id="download-unzip-rename"><span class="lp-kicker">Step 3 · about 5 minutes</span>Download, unzip, rename</h2>
+<p>One new step this time: give the file a name you can type.</p>
+<p><strong>Seeing a sign-in page instead?</strong> You're not signed in. Sign in with the same Google account, and Kaggle brings you back to the dataset. Click Download again.</p>
+<p>You get a zip again, and inside it a CSV with a long name: <strong>WA_Fn-UseC_-Telco-Customer-Churn.csv</strong>. That's IBM's internal file name. You'll have to type it into Python, and one wrong underscore means an error. So rename it <strong>telco.csv</strong>. Renaming changes the label on the file, not a single thing inside it.</p>
+<p>What Kaggle shows if you click Download while signed out.</p>
+<h3>Unzip it and rename it</h3>
+<p>Pick your computer. The walkthrough plays once; use Back and Next to go at your own speed.</p>
+<p>Drawn for this lab · Mac Finder</p>
+<p>Open your <strong>Downloads</strong> folder. Kaggle's file is called <strong>archive.zip</strong>, and it's tiny: about 176 KB.</p>
+<h4>Check what you've got</h4>
+<ul><li>You should have a file called <strong>telco.csv</strong>, about 978 KB. Bigger than last week's: 7,043 customers instead of 1,338.</li><li>Double-click it to open it in Excel or Numbers. 7,044 lines, including the header row, and 21 columns across.</li><li>Close it <strong>without saving</strong>. If Excel offers to convert or fix anything, say no. You want the file exactly as Kaggle gave it.</li></ul>
+<h2 id="into-google-colab"><span class="lp-kicker">Step 4 · about 10 minutes</span>Into Google Colab</h2>
+<p>A fresh notebook for this lab. Don't add to last week's.</p>
+<p>The same empty notebook as last week. It'll be called Untitled until you rename it.</p>
+<h3>Upload the CSV</h3>
+<p>Drawn for this lab · Colab needs you signed in, so this part can't be screenshotted from outside</p>
+<h4>Files</h4>
+<p>First, give it a name you'll recognise. Click <strong>Untitled0.ipynb</strong> at the top and call it <strong>DT lab – your name</strong>.</p>
+<h3>Load it with pandas</h3>
+<p>Same first cell as last week, with the new file name. <code>pd</code> is pandas, Python's tool for tables, and <code>df</code> is the table itself (short for <em>data frame</em>).</p>
+<p class="lp-label">Cell 1</p>
+<pre><code>import pandas as pd
+ 
+df = pd.read_csv(&quot;telco.csv&quot;)
+df.head()</code></pre>
+<p>Run it in your own notebook first. Then press ▶ here to check yours matches.</p>
+<h4>Get your first five rows</h4>
+<ol><li>New notebook, renamed with your name in it.</li><li>telco.csv uploaded into the Files panel.</li><li>Cell 1 typed and run. You see the same five customers as above.</li></ol>
+<p>Red error instead? It's almost always the file name. Jump to at the bottom.</p>
+<h2 id="get-to-know-your-data"><span class="lp-kicker">Step 5 · about 15 minutes</span>Get to know your data</h2>
+<p>The same four commands as last week. This time two of them are trying to warn you about something.</p>
+<p>A new cell for each, run it, and compare with mine. Then read the output properly before moving on. Two of these outputs carry a clue about a problem. See if you spot them before I point them out.</p>
+<p class="lp-label">Cell 2 · how big is it?</p>
+<pre><code>df.shape</code></pre>
+<p class="lp-label">Cell 3 · what's in each column?</p>
+<pre><code>df.info()</code></pre>
+<p class="lp-label">Cell 4 · what do the numbers look like?</p>
+<pre><code>df.describe().round(1)</code></pre>
+<p class="lp-label">Cell 5 · how many left?</p>
+<pre><code>df[&quot;Churn&quot;].value_counts()</code></pre>
+<h4>Your turn: contracts</h4>
+<p>In a new cell, count the contract types the same way: <code>df["Contract"].value_counts()</code>. What share of customers can leave any month they like? Write one sentence about it for your report.</p>
+<h2 id="clean-it-compare-groups-look-at-it"><span class="lp-kicker">Step 6 · about 30 minutes</span>Clean it, compare groups, look at it</h2>
+<p>The longest step, and where most of the learning is. Read each reason before you type.</p>
+<p>Same three jobs as last week: make sure the data is <strong>clean</strong>, <strong>compare groups</strong> to find the suspects, and <strong>look</strong> at them in a chart. But this dataset has a trap the last one didn't, and the first check you run will walk straight past it.</p>
+<h3>Check 1: is anything missing?</h3>
+<p>Count the empty cells in every column.</p>
+<p>A model can't learn from a blank, and most tools either crash on gaps or quietly skip those rows. So you look for gaps first and decide what to do about them yourself.</p>
+<p class="lp-label">Cell 6</p>
+<pre><code>df.isnull().sum()</code></pre>
+<h3>Check 2: the blanks that aren't missing</h3>
+<p>Find the values in TotalCharges that aren't numbers, look at who they belong to, then fix them.</p>
+<p>pandas only counts a cell as missing if it's truly empty. A single space looks empty to you, but to pandas it's a character, the same as a letter. So <code>isnull()</code> says "nothing missing" and moves on.</p>
+<p>That one space does real damage, though. One non-number in a column makes pandas read the <em>whole column</em> as text. Text can't be added up, averaged or given to a model. Real company data is full of these: a space, a dash, "N/A", "unknown", "?". None of them count as missing.</p>
+<p>Because all three clues point at it: info() said text, describe() left it out, and Kaggle flagged 11 values. Always follow the clues before you go looking anywhere else.</p>
+<h4>Count them</h4>
+<ul><li><strong><code>df["TotalCharges"] == " "</code></strong> ask every value in the column: are you exactly one space? You get True or False for each customer</li><li><strong><code>.sum()</code></strong> count the Trues. Python counts True as 1 and False as 0</li><li><strong><code>print( )</code></strong> show the answer as a plain number</li></ul>
+<p class="lp-label">Cell 7</p>
+<pre><code>print((df[&quot;TotalCharges&quot;] == &quot; &quot;).sum())</code></pre>
+<h4>Look at who they are before you decide anything</h4>
+<p>This is a filter, like last week's: the rule goes inside the square brackets. The second pair of brackets just picks four columns, so the output fits on screen.</p>
+<p class="lp-label">Cell 8</p>
+<pre><code>df[df[&quot;TotalCharges&quot;] == &quot; &quot;][[&quot;tenure&quot;, &quot;MonthlyCharges&quot;, &quot;TotalCharges&quot;, &quot;Churn&quot;]]</code></pre>
+<h4>Fix them</h4>
+<ul><li><strong><code>pd.to_numeric(..., errors="coerce")</code></strong> turn the column into numbers. Anything that can’t become a number becomes NaN, a real gap, instead of stopping with an error</li><li><strong><code>.fillna(0)</code></strong> fill those gaps with 0</li><li><strong><code>.dtype</code></strong> check the column’s type</li></ul>
+<p class="lp-label">Cell 9</p>
+<pre><code>df[&quot;TotalCharges&quot;] = pd.to_numeric(df[&quot;TotalCharges&quot;], errors=&quot;coerce&quot;)
+df[&quot;TotalCharges&quot;] = df[&quot;TotalCharges&quot;].fillna(0)
+df[&quot;TotalCharges&quot;].dtype</code></pre>
+<h3>Check 3: is anyone in here twice?</h3>
+<p>Count repeated customer IDs. Then count rows that match another row in every column except the ID.</p>
+<p>Same reason as last week: a customer in the data twice gets two votes when the model learns. This time you can check two ways. A repeated <strong>ID</strong> means the same customer was entered twice, so that's definitely a copy. Rows that match on everything <strong>except</strong> the ID are different customers who happen to look the same. Those need a closer look before you do anything.</p>
+<p class="lp-label">Cell 10</p>
+<pre><code>print(df[&quot;customerID&quot;].duplicated().sum(), &quot;repeated customer IDs&quot;)
+print(df.drop(columns=&quot;customerID&quot;).duplicated().sum(), &quot;rows that match another row apart from the ID&quot;)</code></pre>
+<h4>Don't take my word for it</h4>
+<p>Check my claim that the lookalikes are all first-month customers. In a new cell: <code>df[df.drop(columns="customerID").duplicated(keep=False)]["tenure"].value_counts()</code>. <code>keep=False</code> means "show every copy, including the first", just like last week.</p>
+<h3>Check 4: can a model read every column you'll use?</h3>
+<p>Turn Churn, Contract and InternetService from words into numbers.</p>
+<p>A decision tree asks questions like "is this number 0.5 or less?" It can compare 0 with 0.5. It can't compare "Month-to-month" with anything. So every column the tree uses, and the answer it learns, has to be a number.</p>
+<ul><li><strong>Churn</strong> is the answer the tree learns to give: 1 for left, 0 for stayed. It's also the fix for Kaggle's "100% mismatched".</li><li><strong>Contract</strong> gets 0, 1 and 2, in that order, because there's a real order: month-to-month is the shortest, two years the longest. With the order kept, the tree can ask "is the contract shorter than a year?" in one question.</li><li><strong>InternetService</strong> has three answers: fibre, DSL, or no internet. We only want one question from it: fibre or not? So you make a new column, <strong>Fiber</strong>, with 1 for fibre and 0 for anything else. Why fibre? Cell 13 shows you in a minute.</li></ul>
+<p class="lp-label">Cell 11 · run this once only</p>
+<pre><code>df[&quot;Churn&quot;] = df[&quot;Churn&quot;].map({&quot;Yes&quot;: 1, &quot;No&quot;: 0})
+df[&quot;Contract&quot;] = df[&quot;Contract&quot;].map({&quot;Month-to-month&quot;: 0, &quot;One year&quot;: 1, &quot;Two year&quot;: 2})
+df[&quot;Fiber&quot;] = df[&quot;InternetService&quot;].map({&quot;Fiber optic&quot;: 1, &quot;DSL&quot;: 0, &quot;No&quot;: 0})
+df[[&quot;Churn&quot;, &quot;Contract&quot;, &quot;InternetService&quot;, &quot;Fiber&quot;]].head()</code></pre>
+<h3>Compare groups: who leaves more?</h3>
+<p>Work out what share of customers left for each contract type. Then do the same for fibre against no fibre.</p>
+<p>Go back to the retention manager's question: <em>who should we call?</em> You can't see the answer by scrolling through 7,043 rows. What you can do is split customers into groups and compare. If one group leaves far more than another, whatever makes those groups different is a suspect.</p>
+<p>This matters even more today than last week, because finding groups that leave more is <em>exactly</em> what a decision tree does. Doing it by hand first means you'll recognise the tree's answer when you see it, and you'll know whether to trust it.</p>
+<ul><li><strong>Contract</strong> is the obvious suspect. A month-to-month customer can walk away any month at no cost. Someone on a two-year contract usually has to pay to leave early.</li><li><strong>Fibre</strong> is the company's fastest and most expensive service. Do people paying the most leave the most? Worth checking.</li></ul>
+<h4>The trick: the average of 1s and 0s is a share</h4>
+<p>Last week you compared average <em>bills</em>. Today the answer column is just 1s and 0s. So what's the average of a column of 1s and 0s? Try it on ten customers. Click a few to change them and watch the sum.</p>
+<p class="lp-label">Ten customers. Click one to change whether they left.</p>
+<p>Add them up <code>0 + 1 + 0 + 0 + 1 + 0 + 0 + 0 + 1 + 0 = 3</code></p>
+<p>Divide by how many <code>3 ÷ 10 = 0.3</code></p>
+<p>So the average of the Churn column is <strong>0.3</strong>, which is the same thing as saying <strong>30% of these customers left</strong>.</p>
+<p>Add up the 1s and you've counted the customers who left. Divide by how many there are and you have the share who left. So <code>.mean()</code> on Churn means "what share of this group left?". That's the whole trick.</p>
+<h4>By contract</h4>
+<ul><li><strong><code>df.groupby("Contract")</code></strong> sort the customers into groups by contract: 0, 1 and 2</li><li><strong><code>["Churn"]</code></strong> in each group, look only at the Churn column</li><li><strong><code>.mean()</code></strong> average it, which, as you just saw, is the share who left</li><li><strong><code>.round(3)</code></strong> three decimal places, so it’s readable</li></ul>
+<p class="lp-label">Cell 12</p>
+<pre><code>df.groupby(&quot;Contract&quot;)[&quot;Churn&quot;].mean().round(3)</code></pre>
+<h4>By fibre</h4>
+<p class="lp-label">Cell 13</p>
+<pre><code>df.groupby(&quot;Fiber&quot;)[&quot;Churn&quot;].mean().round(3)</code></pre>
+<h4>Your turn: two more suspects</h4>
+<p>Same pattern, two new columns. These two are already usable as they are, because groupby can group by text. Only the thing you take the mean of has to be a number.</p>
+<ol><li><code>df.groupby("PaymentMethod")["Churn"].mean().round(3)</code>. Which way of paying stands out?</li><li><code>df.groupby("SeniorCitizen")["Churn"].mean().round(3)</code>. Do seniors leave more or less?</li></ol>
+<h3>Look before you model</h3>
+<p>Draw two charts: the share who left for each contract type, and the share who left by months as a customer.</p>
+<p>The contract chart is for other people. Three numbers in a table are easy to skim past. Three bars, one towering over the others, are not. It's the chart you'd put in front of the retention manager.</p>
+<p>The tenure chart is for you. Tenure has 73 different values, from 0 to 72 months. That's far too many to read as a table, but a line shows its shape in one glance: what happens to customers as they stay longer.</p>
+<p>It's the third suspect. You'd guess a customer who joined last month is easier to lose than one who's been around for five years. A chart will tell you whether that's true, and when the risk drops.</p>
+<ul><li><strong><code>rates = df.groupby("Contract")["Churn"].mean()</code></strong> the three shares from cell 12, saved under the name rates</li><li><strong><code>rates.plot(kind="bar", rot=0)</code></strong> draw them as bars. rot=0 keeps the labels underneath upright</li><li><strong><code>plt.xlabel( ) and plt.ylabel( )</code></strong> label both axes. A chart with no labels is a puzzle, not a chart</li></ul>
+<p class="lp-label">Cell 14</p>
+<pre><code>import matplotlib.pyplot as plt
+ 
+rates = df.groupby(&quot;Contract&quot;)[&quot;Churn&quot;].mean()
+rates.plot(kind=&quot;bar&quot;, rot=0)
+plt.xlabel(&quot;Contract: 0 = month-to-month, 1 = one year, 2 = two year&quot;)
+plt.ylabel(&quot;Share who left&quot;)
+plt.show()</code></pre>
+<p class="lp-label">Cell 15</p>
+<pre><code>df.groupby(&quot;tenure&quot;)[&quot;Churn&quot;].mean().plot()
+plt.xlabel(&quot;Months as a customer&quot;)
+plt.ylabel(&quot;Share who left&quot;)
+plt.show()</code></pre>
+<h2 id="grow-a-tree-then-test-it-fairly"><span class="lp-kicker">Step 7 · about 25 minutes</span>Grow a tree, then test it fairly</h2>
+<p>You'll pick the first question yourself, then let the computer do the rest, and check it honestly.</p>
+<p>A decision tree is a flowchart of yes/no questions. Growing one, which is what "training" means here, is surprisingly simple. The computer tries every question it could ask and keeps the one that sorts leavers from stayers most cleanly. Then it does exactly the same thing again inside each of the two groups it made. And again. That's the whole method.</p>
+<p>Before the computer does it, you do it.</p>
+<h4>Make the first cut yourself</h4>
+<p>These are the real 5,634 customers the tree will learn from. Pick a question and the crowd splits into a "yes" pile and a "no" pile. A good question puts most of the leavers (orange) in one pile. For the two number questions, drag the slider to find the best cut-off. Can you beat the contract question?</p>
+<p class="lp-label">Before any question</p>
+<p><strong>5,634</strong> customers to learn from. <strong>27%</strong> of them left.</p>
+<p class="lp-label">Pick a first question</p>
+<p>Pick one of the four questions above to split the crowd into two piles.</p>
+<h4>Split the customers, as last week</h4>
+<p>Choose the columns the tree may use, then hide 20% of the customers for the test.</p>
+<p>Same reason as last week. A model tested on the customers it learned from always looks brilliant, like a student marked on the exact questions they practised. So 20% are hidden until the test.</p>
+<ul><li><strong>tenure, Contract and Fiber</strong>: the three suspects you found in step 6.</li><li><strong>MonthlyCharges</strong>: the price. A natural suspect too, so let the tree decide whether it matters.</li><li><strong>Not customerID</strong>: it's a name tag (question 8). <strong>Not TotalCharges</strong>: it's almost exactly tenure × MonthlyCharges, so it would tell the tree the same thing twice.</li><li><strong>Not the other fifteen</strong>, for now. Fewer columns make a tree you can read. You can try adding more once it works.</li></ul>
+<p class="lp-label">Cell 16</p>
+<pre><code>from sklearn.model_selection import train_test_split
+ 
+X = df[[&quot;tenure&quot;, &quot;MonthlyCharges&quot;, &quot;Contract&quot;, &quot;Fiber&quot;]]
+y = df[&quot;Churn&quot;]
+ 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+ 
+print(len(X_train), &quot;customers to learn from&quot;)
+print(len(X_test), &quot;customers kept back for the test&quot;)</code></pre>
+<h4>The score to beat</h4>
+<p>Before training anything, work out the score you'd get with no model at all, by saying "stays" to every test customer.</p>
+<p>Most customers stay. So a "model" that says <em>stays</em> to everyone is right most of the time, while being completely useless: it never finds a single leaver. Whatever your tree scores, it has to beat that, or it has learned nothing.</p>
+<p>Take this habit to work. Whenever someone shows you an accuracy score, ask "compared with what?" A model that's 95% accurate at spotting fraud sounds great, until you learn that 99% of payments aren't fraud.</p>
+<ul><li><strong><code>y_test == 0</code></strong> ask every test customer: did you stay? True or False for each</li><li><strong><code>.mean()</code></strong> the share of Trues: the share who stayed</li></ul>
+<p class="lp-label">Cell 17</p>
+<pre><code>print(&quot;Always guessing 'stays':&quot;, round((y_test == 0).mean(), 3))</code></pre>
+<h4>Grow the tree</h4>
+<ul><li><strong><code>DecisionTreeClassifier</code></strong> a tree that sorts people into classes, here “stays” and “leaves”. Last week’s LinearRegression predicted a number; a classifier predicts a category</li><li><strong><code>max_depth=3</code></strong> it may ask at most three questions about any customer. That keeps it small enough to read. “What if you let it grow?”, below, shows the other reason</li><li><strong><code>random_state=42</code></strong> when two questions score exactly the same, the tree picks one at random. This makes it pick the same one as mine</li><li><strong><code>tree.fit(X_train, y_train)</code></strong> grow the tree from the 5,634 training customers</li><li><strong><code>tree.score(X_test, y_test)</code></strong> test it on the 1,409 hidden customers: the share it gets right</li></ul>
+<p class="lp-label">Cell 18</p>
+<pre><code>from sklearn.tree import DecisionTreeClassifier
+ 
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+tree.fit(X_train, y_train)
+ 
+print(&quot;Score:&quot;, round(tree.score(X_test, y_test), 3))</code></pre>
+<h3>Read the tree</h3>
+<p>This is the big advantage of a decision tree. Linear regression gave you five numbers. A tree gives you a picture you can follow with your finger.</p>
+<p class="lp-label">Cell 19</p>
+<pre><code>from sklearn.tree import plot_tree
+ 
+plt.figure(figsize=(16, 7))
+plot_tree(tree, feature_names=list(X.columns), class_names=[&quot;Stays&quot;, &quot;Leaves&quot;], filled=True, rounded=True)
+plt.show()</code></pre>
+<h4>Contract &lt;= 0.5</h4>
+<p>The question. Contract is 0, 1 or 2, so "0.5 or less" is the computer's way of asking "is it 0?", meaning month-to-month. <strong>True goes left, False goes right.</strong></p>
+<h4>samples = 5634</h4>
+<p>How many training customers reached this box. At the top, that's all of them.</p>
+<h4>value = [4138, 1496]</h4>
+<p>Of those, how many stayed and how many left, in that order. 1,496 of 5,634 left.</p>
+<h4>class = Stays</h4>
+<p>The bigger group, which is what the tree would predict if it stopped here.</p>
+<h4>gini = 0.39</h4>
+<p>How mixed the box is. 0 means everyone did the same thing, and 0.5 is a fifty-fifty mix. The tree looks for questions that bring this down. You can mostly ignore it.</p>
+<h4>The colours</h4>
+<p>Orange boxes say "stays", blue says "leaves". The stronger the colour, the more one-sided the box.</p>
+<p>Watch out for one trap. The second question on the left is <strong>Fiber &lt;= 0.5</strong>, which means "is Fiber 0?", or <em>no fibre</em>. So for that box, True (left) means <strong>no</strong> fibre. When a column is 1s and 0s, read <code>&lt;= 0.5</code> as "is it 0?".</p>
+<p class="lp-label">Cell 20 · the same tree, as text</p>
+<pre><code>from sklearn.tree import export_text
+ 
+print(export_text(tree, feature_names=list(X.columns)))</code></pre>
+<p class="lp-label">The rule for the retention manager</p>
+<p><strong>Month-to-month, on fibre, and a customer for 14 months or less.</strong> Of the 785 training customers who fit that description, 546 left. That's 7 in 10. It's the only leaf on the tree that says "leaves", and it's three things you found yourself in step 6: contract, fibre and the early months, now with a cut-off attached. Notice the tree also has seven leaves that say "stays", even where plenty of people left. More on that in step 8.</p>
+<h3>Who did it actually catch?</h3>
+<p>The score counts every right answer the same. But the retention manager doesn't care about the customers who were always going to stay. They care about the ones who leave. So count those.</p>
+<ul><li><strong><code>tree.predict(X_test)</code></strong> the tree’s answer for each of the 1,409 test customers: 1 for leaves, 0 for stays</li><li><strong><code>(predictions == 1) &amp; (y_test == 1)</code></strong> True only where the tree said “leaves” and the customer really did leave. &amp; means both</li><li><strong><code>.sum()</code></strong> count them</li></ul>
+<p class="lp-label">Cell 21</p>
+<pre><code>predictions = tree.predict(X_test)
+caught = ((predictions == 1) &amp; (y_test == 1)).sum()
+ 
+print(&quot;Customers in the test who really left:&quot;, y_test.sum())
+print(&quot;Of those, the tree caught:&quot;, caught)</code></pre>
+<p><strong>146</strong> Caught really left, and the tree said “leaves”</p>
+<p><strong>227</strong> Missed really left, but the tree said “stays”</p>
+<p><strong>61</strong> False alarms really stayed, but the tree said “leaves”</p>
+<p><strong>975</strong> Rightly left alone really stayed, and the tree said “stays”</p>
+<p><strong>For the retention team:</strong> the tree flags 207 of the 1,409 test customers. Call those 207 and 146 of them, about 7 in 10, really were about to leave. Call 207 customers at random and you would reach about 55. That is what the tree is worth, even though it misses 227 leavers.</p>
+<h3>What if you let it grow?</h3>
+<p>Why stop at three questions? Surely more questions means a smarter tree. Take the limit off and see. In <em>Three ways to predict things</em> you watched a tree do this to fourteen gym members. Here it is on 5,634 real ones.</p>
+<p class="lp-label">Cell 22</p>
+<pre><code>big_tree = DecisionTreeClassifier(random_state=42)
+big_tree.fit(X_train, y_train)
+ 
+print(&quot;On the customers it learned from:&quot;, round(big_tree.score(X_train, y_train), 3))
+print(&quot;On customers it has never seen:&quot;, round(big_tree.score(X_test, y_test), 3))</code></pre>
+<p>Every depth from 1 to "no limit", grown on your data with your split. Drag the dial and watch the two lines come apart.</p>
+<p>3</p>
+<ul><li>Customers it learned from (5,634)</li><li>New customers it never saw (1,409)</li><li>Guessing “stays” for everyone</li></ul>
+<p><strong>78.9%</strong> on customers it learned from</p>
+<p><strong>146 / 373</strong> real leavers it caught</p>
+<p>The best score on new customers, and still small enough to read on one screen. This is the tree the lab uses.</p>
+<h4>Your turn: change the depth</h4>
+<p>In cell 18, change <code>max_depth=3</code> to 2, then 4, then 5. Each time, run cells 18 and 21 and write down the score and how many leavers it caught. Which would you hand to the retention manager, and why? Put it back to 3 when you're done.</p>
+<h2 id="now-predict-someone-new"><span class="lp-kicker">Step 8 · about 10 minutes</span>Now predict someone new</h2>
+<p>Take a customer the tree has never seen, and follow them down the branches.</p>
+<p>Here's your tree, drawn as a flowchart. Pick a customer or set your own, and watch their path light up: three questions, then a leaf. The leaf says what share of training customers like them left.</p>
+<p class="lp-label">Try a customer</p>
+<ol><li>1 Is the contract month-to-month? <strong>Yes</strong></li><li>2 Do they have fibre internet? <strong>Yes</strong></li><li>3 A customer for 14 months or less? <strong>Yes</strong></li><li>= <strong>70% of customers like this left</strong> (546 of 785 in training). The tree predicts <strong>leaves</strong>.</li></ol>
+<pre><code>customer = pd.DataFrame({
+    &quot;tenure&quot;: [2], &quot;MonthlyCharges&quot;: [95],
+    &quot;Contract&quot;: [0], &quot;Fiber&quot;: [1],
+})
+print(tree.predict(customer))
+print(tree.predict_proba(customer).round(2))
+[1]
+[[0.3 0.7]]</code></pre>
+<p>The last two lines are what your notebook prints for this customer: the prediction (1 = leaves, 0 = stays), then the chance of staying and of leaving. The chance is just the share of training customers who landed on the same leaf.</p>
+<p>Try <strong>A close call</strong>. Month-to-month, two months in, no fibre: 46% of customers like that left. That's a lot, but a few more stayed than left, so the leaf says "stays". A tree only ever gives one answer per leaf. That's why the probability on the second line is worth reporting too.</p>
+<h3>Do it in your notebook</h3>
+<p class="lp-label">Cell 23</p>
+<pre><code>new_customers = pd.DataFrame({
+    &quot;tenure&quot;:         [2, 40, 60],
+    &quot;MonthlyCharges&quot;: [95, 60, 25],
+    &quot;Contract&quot;:       [0, 1, 2],
+    &quot;Fiber&quot;:          [1, 0, 0],
+})
+ 
+print(tree.predict(new_customers))
+print(tree.predict_proba(new_customers).round(2))</code></pre>
+<p class="lp-label">Made-up customers only</p>
+<p>Not your own phone account, and definitely not real customers from a job. Customer records are personal information, and New Zealand's Privacy Act 2020 limits using them for anything other than the reason they were collected. A class notebook you'll screenshot into a report isn't that reason.</p>
+<h4>Your three customers</h4>
+<ol><li>Change the numbers in cell 23 to three customers you make up. Make one of them a close call.</li><li>Run it, and copy each prediction and chance of leaving into the table in your report.</li><li>For each one, write whether it looks sensible to you, and why. "It seems low because…" is fine.</li></ol>
+<h2 id="what-it-can-t-tell-you"><span class="lp-kicker">Before you write it up</span>What it can’t tell you</h2>
+<p>A tree looks so clear that people trust it more than they should. Your report needs a paragraph on this, so here's a head start.</p>
+<h4>It learned from a made-up company</h4>
+<p>IBM's fictional telco, in California, in an unnamed year. The patterns are realistic, and that's all. It tells you nothing reliable about any real New Zealand provider today.</p>
+<h4>It misses six in ten leavers</h4>
+<p>227 of the 373 who left, the tree said would stay. Four columns can't see a competitor's offer, a bad call with the help desk, or someone moving house. The data doesn't have those things.</p>
+<h4>It thinks in steps, not slopes</h4>
+<p>Fourteen months on fibre and month-to-month: "leaves". Fifteen months: "stays". Nobody really changes overnight at month fifteen. A tree draws hard lines because questions have yes/no answers.</p>
+<h4>Everyone on a leaf gets the same chance</h4>
+<p>A customer one month in and one fourteen months in both get 70%. Your tenure chart showed the first month is far riskier. The tree can't see that difference once they share a leaf.</p>
+<h4>It shows who leaves, not why</h4>
+<p>Fibre customers leave more. That doesn't mean fibre makes them leave. Maybe fibre is where rivals compete hardest, or it's the priciest plan, or the fibre service is poor. The tree can't tell those apart, and neither can you, from this data alone.</p>
+<h4>Should it be used at all?</h4>
+<p>If only customers who look likely to leave get a discount, loyal customers end up paying more for the same service. Some people call that a loyalty penalty. In 2022 UK regulators banned home and car insurers from charging renewing customers more than new ones for exactly this reason. Is it fair for a phone company? Your report should give your view, and a reason for it.</p>
+<h2 id="write-it-up-reply-in-teams"><span class="lp-kicker">Step 9 · the hand-in</span>Write it up. Reply in Teams.</h2>
+<p>Short and specific beats long and vague. I'd rather read 700 words that are yours than 2,000 that aren't.</p>
+<p class="lp-label">Deadline passed</p>
+<p>Friday 16 October 2026, 11:59 pm</p>
+<p>New Zealand time. Clocks are on daylight saving by then.</p>
+<p>On your device's clock that's Friday, 16 October at 10:59 am (UTC).</p>
+<p>The deadline has passed.</p>
+<p>Write it for the retention manager from the start of the lab: someone smart who has never opened Python and wants to know who to call. Every number has to come from your own notebook, not from this page. If yours differ from mine, use yours and say why you think they differ.</p>
+<ol><li>01 The dataset ~100 words Name it, link it, who made it. Is the company real, and what does the licence let you do? Rows, columns, and what Churn means. One thing on the card you would question.</li><li>02 Cleaning ~150 words What was hiding in TotalCharges, how you found it, what you did and why. What the duplicate check showed, and why you kept those rows. Screenshot your cleaning cells.</li><li>03 What I noticed before modelling ~150 words The share who left by contract and by fibre. One of your charts, described in plain English. Which group would you call first?</li><li>04 My tree ~200 words The four columns, the score to beat, your score. Your tree, and its "leaves" path as one sentence a manager could act on. How many leavers it caught, and what happened with no max_depth.</li><li>05 My predictions ~150 words Three made-up customers, the prediction and chance of leaving for each, and whether each looks sensible to you.</li><li>06 What the tree can't tell us ~150 words At least two limits. Then your view: is it fair to give discounts only to customers the tree says are about to leave?</li><li>07 Screenshots at least 4 From your own notebook, with your name in its title: the data loaded, your TotalCharges fix, your tree, and your score.</li></ol>
+<ul><li><strong>Length</strong> 600 to 1,000 words, plus your screenshots</li><li><strong>Format</strong> PDF. In Word: File → Save As → PDF. A.docx is fine if PDF is a struggle.</li><li><strong>File name</strong> <code>MBI806B-DT-Lab-YourName.pdf</code></li><li><strong>Post it</strong> As a <strong>reply under my decision tree lab post</strong> in the class channel. Not a new post, and not a private message.</li><li><strong>Due</strong> Friday 16 October 2026, 11:59 pm, New Zealand time</li></ul>
+<p>Download the report template Word, with all seven headings and prompts in grey.</p>
+<h3>Replying to the post in Teams</h3>
+<p>Same as last week, but under the <strong>decision tree</strong> lab post, not the linear regression one. Check the title before you press Send.</p>
+<p>Drawn for this lab · the layout of a Teams channel, simplified</p>
+<h4>Teams</h4>
+<p><strong># General</strong> Posts · Files · Notes New post</p>
+<p>Open Microsoft <strong>Teams</strong> and click <strong>Teams</strong> on the left, then your <strong>MBI806B</strong> class team.</p>
+<h4>Before you press Send</h4>
+<ul><li>Your name is in your notebook's title and at the top of the report.</li><li>Every number in the report came from your own notebook.</li><li>At least four screenshots, including your tree.</li><li>Saved as a PDF called <code>MBI806B-DT-Lab-YourName.pdf</code>, with your name in place of YourName.</li><li>Posted as a <strong>reply under the decision tree lab post</strong> in Teams, with one line saying what it is.</li></ul>
+<h2 id="five-questions"><span class="lp-kicker">Quick quiz</span>Five questions</h2>
+<p>Nothing is saved and nobody sees it. Read why the wrong answers are wrong. That's the useful part.</p>
+<p>isnull() said nothing was missing, yet 11 TotalCharges values weren’t numbers. Why didn’t isnull() catch them?</p>
+<h2 id="six-things-to-take-away"><span class="lp-kicker">What this lesson said</span>Six things to take away</h2>
+<ul><li>01 <strong>Check the licence, not just the columns.</strong> This dataset is fictional, undated, and not openly licensed. All three change what you can claim and share.</li><li>02 <strong>Clean data can still be dirty.</strong> isnull() said zero. Eleven blanks were hiding as spaces. Check the types, not just the gaps.</li><li>03 <strong>A duplicate check is a question, not a delete button.</strong> 22 lookalike rows were 22 different new customers. Last week’s duplicate was a real copy. You only know by looking.</li><li>04 <strong>The average of 1s and 0s is a share.</strong> That one trick turned a Yes/No column into "42.7% of month-to-month customers left".</li><li>05 <strong>Always ask: compared with what?</strong> 0.796 sounds good. Guessing "stays" for everyone gets 0.735. That gap, and who it flags, is the tree’s real value.</li><li>06 <strong>Hold the tree back.</strong> Three questions deep, it beat every deeper tree on new customers. With no limit, it memorised.</li></ul>
+<p>Data: BlastChar, Telco Customer Churn, Kaggle, from IBM's sample data sets (a fictional company); data files © original authors. Screenshots of Kaggle and Google Colab taken October 2026.</p>
+<h2 id="when-it-goes-wrong"><span class="lp-kicker">Stuck?</span>When it goes wrong</h2>
+<p>These are the ones that catch people. None of them mean you're bad at this.</p>
+<h4>FileNotFoundError: telco.csv</h4>
+<p>Colab can't find a file with that name. Did you rename it? If not, either rename it now (in the Files panel: three dots next to the file → <strong>Rename file</strong>) or use the long name in cell 1. Also check it's in the Files panel at all: Colab wipes uploads whenever the session disconnects.</p>
+<h4>ValueError: could not convert string to float: ' '</h4>
+<p>You've given TotalCharges to something that needs numbers, before fixing the blanks. Run cell 9, or click <strong>Runtime → Run all</strong>.</p>
+<h4>Churn or Contract is suddenly all NaN</h4>
+<p>You ran cell 11 twice. The first run turned the words into numbers. The second went looking for "Yes" and "Month-to-month", found none, and gave up. Click <strong>Runtime → Run all</strong> to start clean.</p>
+<h4>KeyError: 'churn'</h4>
+<p>Column names are case-sensitive, and this dataset isn't consistent: it's <code>Churn</code> and <code>Contract</code> with capitals, but <code>tenure</code> all lower case. Copy names exactly from <code>df.info()</code>.</p>
+<h4>NameError: name 'tree' is not defined</h4>
+<p>Colab has forgotten an earlier cell, usually after a disconnect or running cells out of order. Click <strong>Runtime → Run all</strong>.</p>
+<h4>The tree picture is too small to read</h4>
+<p>Check <code>plt.figure(figsize=(16, 7))</code> is in the same cell, above <code>plot_tree</code>. Still small? Right-click the picture and open it in a new tab, where you can zoom. Or use the text version from cell 20.</p>
+<h4>My numbers are slightly different from yours</h4>
+<p>Check you still have 7,043 rows (this lab doesn't drop any) and that <code>random_state=42</code> is in both cell 16 and cell 18. A tree breaks ties at random too, so leaving it out of cell 18 can change the tree. Different isn't wrong, but say so in your report.</p>
+<h4>Kaggle won't let me download</h4>
+<p>You need to be signed in. Sign in with Google, then click Download again.</p>
+<h4>Still stuck</h4>
+<p>Reply under the announcement post in Teams, or message me, with a screenshot of the whole error, top to bottom. "It doesn't work" I can't do much with. A screenshot I can usually sort in a minute.</p>
+<h4>Completely lost?</h4>
+<p>Here's my finished notebook. Download it, then in Colab choose <strong>File → Upload notebook</strong>. Compare it with yours cell by cell. Don't hand in mine: your report needs screenshots of your own notebook, with your name on it, and I can tell.</p>
+<h2 id="everything-in-one-place"><span class="lp-kicker">Links</span>Everything in one place</h2>
+<p>The dataset and Colab are the two you'll open most.</p>
+<ul><li>Telco Customer Churn, on Kaggle The dataset. BlastChar, from IBM’s sample data. Data files © Original Authors.</li><li>IBM’s page about the data Linked from the data card. Where "fictional telco company" comes from.</li><li>Google Colab Where every step of the lab happens. Free, nothing to install.</li><li>Report template (Word) The seven headings, with prompts. Fill it in, save as PDF.</li><li>The finished notebook Only if you’re stuck. In Colab: File → Upload notebook.</li><li>Three ways to predict things Where you first grew a tree, on fourteen gym members.</li><li>Linear regression lab Last week’s lab. Steps 1 to 4 are the same, in more detail.</li><li>scikit-learn: DecisionTreeClassifier The official page for the model you used, for when you want more.</li></ul>
+<p>Kaggle home: kaggle.com. Want more? Add PaymentMethod or SeniorCitizen to the tree (you'll need to turn them into numbers first), and see whether the score or the catch changes.</p>
+<h2 id="always-ask-compared-with-what"><span class="lp-kicker">Your lecturer</span>Always ask: compared with what?</h2>
+<p>Two labs in, you've now done the whole job twice, with two different models. Notice what didn't change: read the label, check the data properly, look before you model, test it on people it hasn't seen, and say what it can't do. The model was the shortest part both times. The habits around it are what make your numbers worth trusting.</p>
+<p>Yasas Sri Wickramasinghe MBI806B lecturer</p>
+      </div>
+      <nav class="lp-pager" aria-label="More in this course"><a class="is-prev" href="../lessons/linear-regression-lab.html"><small>Previous lesson</small><b>Linear regression lab: what makes a medical bill bigger?</b></a><a class="is-next" href="../lessons/power-bi-setup.html"><small>Next lesson</small><b>Setting up Power BI</b></a></nav>
+    </article>
+  </div>
+</div>
+
+<section class="lp-cta">
+  <div class="container lp-section lp-cta-inner" style="border:0">
+    <div>
+      <h2>Now try the real thing.</h2>
+      <p>Everything above is on one page so you can read it anywhere. The lesson itself runs in your browser: no login, no install.</p>
+    </div>
+    <div class="lp-actions" style="margin-top:0">
+      <a class="btn btn-solid lp-go" href="https://ureshan2011.github.io/thisisnotalms/#/decision-tree-lab" target="_blank" rel="noopener" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">Open the interactive lesson <span class="arrow">↗</span></a>
+      <a class="btn" href="../lessons.html">All lessons <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section soft" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+  <div class="container">
+    <div class="lp-section-head"><h2>More from MBI806B, Business Data Analytics with AI and ML</h2></div>
+    <div class="lp-cards">
+        <a class="lp-card" href="../lessons/intro-to-business-analytics.html" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+          <span class="lp-card-media"><img src="../assets/images/lessons/intro-to-business-analytics-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI806B · Lesson</span>
+            <span class="lp-card-title">Welcome to business data analytics</span>
+            <span class="lp-card-blurb">For absolute beginners: what AI and ML actually mean, where you already use them without noticing, how real decisions get made step by step, and a first look at Power BI.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/python-setup.html" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+          <span class="lp-card-media"><img src="../assets/images/lessons/python-setup-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI806B · Lab</span>
+            <span class="lp-card-title">Setting up Python</span>
+            <span class="lp-card-blurb">No installing, no downloads. Open Google Colab in your browser — identical on Mac and Windows — and write your first line of Python in two minutes.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/predicting-with-data.html" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+          <span class="lp-card-media"><img src="../assets/images/lessons/predicting-with-data-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI806B · Lesson</span>
+            <span class="lp-card-title">Three ways to predict things</span>
+            <span class="lp-card-blurb">Linear regression, decision trees and random forests, explained with no maths. Move a line until it fits, grow a tree until it cheats, watch nine trees outvote the best one — then run real Python in the page.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/linear-regression-lab.html" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+          <span class="lp-card-media"><img src="../assets/images/lessons/linear-regression-lab-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI806B · Lab</span>
+            <span class="lp-card-title">Linear regression lab: what makes a medical bill bigger?</span>
+            <span class="lp-card-blurb">The whole job on real data. Find a 1,338-person insurance dataset on Kaggle and read its data card, download it, load it into Google Colab, find and drop the duplicate, train a linear regression and test it fairly, then predict three customers’ bills. Real screenshots and walkthroughs for every click, and a short report to post as a reply in Teams.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/power-bi-setup.html" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+          <span class="lp-card-media"><img src="../assets/images/lessons/power-bi-setup-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI806B · Lab</span>
+            <span class="lp-card-title">Setting up Power BI</span>
+            <span class="lp-card-blurb">From nothing to your first chart. Everybody starts in the browser, which works the same on a Mac as on a PC — nobody should spend the first class watching a download bar.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/dashboard-design-studio.html" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd">
+          <span class="lp-card-media"><img src="../assets/images/lessons/dashboard-design-studio-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI806B · Practice</span>
+            <span class="lp-card-title">Dashboard design studio: five teams, five clients</span>
+            <span class="lp-card-blurb">A 90-minute group activity. Each team gets a different client, reader and screen, plus the real numbers, then designs a one-page dashboard: the questions, the right chart for each, and the layout. Mock it up in a free tool (Google Slides), test it on another team in five seconds, and download the printable pack with all five briefs.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
+      <div class="footer-copy">&copy; <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter/X</a>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/premium.js"></script>
+<script src="../assets/js/hunt.js" defer></script>
+<script src="../assets/js/lesson-page.js" defer></script>
+</body>
+</html>

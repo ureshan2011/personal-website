@@ -1,0 +1,1580 @@
+{
+ "slug": "decision-tree-lab",
+ "url": "https://ureshan2011.github.io/thisisnotalms/#/decision-tree-lab",
+ "title": "Decision tree lab: who is about to cancel?",
+ "pageTitle": "Decision tree lab: who is about to cancel? · MBI806B",
+ "extractedAt": "2026-12-22",
+ "words": 6453,
+ "videos": [],
+ "blocks": [
+  {
+   "t": "eyebrow",
+   "html": "Lesson 5 of 5"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Decision trees on real data, start to finish"
+  },
+  {
+   "t": "p",
+   "html": "In Three ways to predict things you grew a tree on fourteen gym members. Today you grow one for a phone and internet company with 7,043 customers, to answer the question every subscription business asks: who is about to leave? Find the data, clean it, grow the tree, read it, test it fairly. Then write it up and post it in Teams."
+  },
+  {
+   "t": "p",
+   "html": "Time <strong>about 2 hours</strong> Needs <strong>a laptop and a Google account</strong> Hand in <strong>a short report, as a reply in Teams</strong>"
+  },
+  {
+   "t": "eyebrow",
+   "html": "By the end of this lesson you can"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Judge a dataset from its data card, licence included",
+    "Find dirty values that isnull() can’t see, and fix them",
+    "Compare groups by the share of customers who left",
+    "Grow a decision tree and beat the “guess the obvious” score",
+    "Read the tree as rules a manager can act on",
+    "Spot overfitting, and say what the tree can’t tell you"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Before you start"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "The job."
+  },
+  {
+   "t": "p",
+   "html": "Read this bit properly. Everything after it is just doing it."
+  },
+  {
+   "t": "p",
+   "html": "Imagine you've just joined a phone and internet company as a junior analyst. In your first week the head of customer retention comes over with a printout and a worried look."
+  },
+  {
+   "t": "p",
+   "html": "<strong>\"Last month 1,869 of our 7,043 customers left. My team can call a few hundred people a month and offer them a deal to stay. Who should we call? And give me a rule my team can actually follow. Not a black box.\"</strong>"
+  },
+  {
+   "t": "p",
+   "html": "That second sentence is why this is a job for a <strong>decision tree</strong>. Last week's linear regression predicted a <em>number</em>: a medical bill. This week the answer is a <em>choice</em>: leaves or stays. A decision tree answers with a short list of yes/no questions, like a flowchart. You can read it out in a meeting, and the retention team can follow it without opening Python."
+  },
+  {
+   "t": "p",
+   "html": "<strong>7,043</strong> customers in the dataset"
+  },
+  {
+   "t": "p",
+   "html": "<strong>9</strong> steps, each with a tick box"
+  },
+  {
+   "t": "p",
+   "html": "<strong>1</strong> short report, posted as a reply in Teams"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "What you need"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "A laptop"
+  },
+  {
+   "t": "p",
+   "html": "Mac, Windows or Chromebook. Everything happens in the browser, so they all work the same."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your Google and Kaggle accounts"
+  },
+  {
+   "t": "p",
+   "html": "The same ones as last week. No Kaggle account yet? Step 1 shows you, and it takes a minute."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Last week's lab, ideally"
+  },
+  {
+   "t": "p",
+   "html": "Steps 1 to 4 work the same way, so they'll go quickly. Missed it? Everything you need is still here."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "About two hours"
+  },
+  {
+   "t": "p",
+   "html": "The steps take about an hour and a half if nothing goes wrong. Leave the rest for the report."
+  },
+  {
+   "t": "p",
+   "html": "Tip: put this page on one half of your screen and Colab on the other. The new ideas are in steps 6, 7 and 8, so save your energy for those."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Your checklist"
+  },
+  {
+   "t": "p",
+   "html": "Click a step to jump to it. Ticks are saved in this browser only, so you can stop and come back later."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 1 · about 5 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Find it on Kaggle"
+  },
+  {
+   "t": "p",
+   "html": "Same place as last week. A different search."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "1 Go to kaggle.com and sign in No account? Click <strong>Register</strong>, top right, then <strong>Register with Google</strong>, using the same Google account you use for Colab.",
+    "2 Click Datasets in the menu on the left, then search Or skip straight there with the button below the screenshot."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Real screenshot, October 2026. Kaggle tweaks its layout now and then, so yours may look slightly different."
+  },
+  {
+   "t": "p",
+   "html": "318 results, and three of them on the first screen are called something like Telco Customer Churn. Go for the original, the same way as last week: most upvotes, most notebooks, oldest date. The third one, marked 11.1.3+, is a newer version from IBM with extra columns. It's a perfectly good dataset, but it isn't the one this lab is written for, and none of your numbers would match mine."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Open the dataset"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Sign in to Kaggle.",
+    "Search for <strong>telco customer churn</strong>.",
+    "Open <strong>Telco Customer Churn</strong> by BlastChar."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 2 · about 15 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Read the data card first"
+  },
+  {
+   "t": "p",
+   "html": "This card is shorter than last week's, and it hides more. Read the small print."
+  },
+  {
+   "t": "p",
+   "html": "Same habit as last week: before you download anything, read the label. Who made this, what's in it, what are you allowed to do with it? This time pay extra attention to the licence on the right. It isn't the same kind as last week's."
+  },
+  {
+   "t": "p",
+   "html": "Open the full-size screenshot ↗"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Scroll down and keep reading"
+  },
+  {
+   "t": "p",
+   "html": "About Dataset, in full. Four bullet points instead of a list of 21 columns."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Context"
+  },
+  {
+   "t": "p",
+   "html": "One borrowed sentence and a source: IBM's sample data sets. \"Sample\" is the word to notice."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Content"
+  },
+  {
+   "t": "p",
+   "html": "The most useful part. Instead of listing all 21 columns, it sorts them into four groups: whether the customer left (that's <strong>Churn</strong>, the thing to predict), the services they have, their account details, and a little about who they are. That's a map of the whole table."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Inspiration"
+  },
+  {
+   "t": "p",
+   "html": "Last week this told you what to predict. This one says \"to explore this type of models\", which tells you nothing. So the business question is yours to set, and that's normal at work."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "What's missing"
+  },
+  {
+   "t": "p",
+   "html": "No column-by-column descriptions on the card, no date, no collection method. The column descriptions are hiding in the Data Explorer further down, so that's where you go next."
+  },
+  {
+   "t": "p",
+   "html": "The Data Explorer. Notice the file's long, awkward name. You'll rename it in step 3."
+  },
+  {
+   "t": "p",
+   "html": "Now click the <strong>Column</strong> tab inside the Data Explorer and scroll. Three columns are worth stopping at:"
+  },
+  {
+   "t": "p",
+   "html": "customerID: 7,043 unique values for 7,043 customers. Question 8."
+  },
+  {
+   "t": "p",
+   "html": "Churn: 100% mismatched. Sound familiar? Question 6."
+  },
+  {
+   "t": "p",
+   "html": "TotalCharges: 0 missing, but 11 mismatched. Question 7, and the most important one."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Data card detective"
+  },
+  {
+   "t": "p",
+   "html": "Answer these eight from the Kaggle page alone, before you download anything. Write your answers down: they go straight into section 1 of your report. Then check."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "How many customers are in it, and how many columns? Where to look: Data Explorer, About this file"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Which column are we trying to predict, and what exactly does it mean? Where to look: Content, the first bullet, and the Data Explorer"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Is this a real phone company? Where to look: The Context paragraph, and the IBM link at the bottom"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Are you allowed to use it? Where to look: License, on the right"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "When is this data from? Where to look: The top of the page, and Expected update frequency"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Kaggle says Churn is 100% \"mismatched\". Is it broken? Where to look: Data Explorer → Column tab → Churn"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "TotalCharges shows 0 missing, but 11 mismatched. What might that mean? Where to look: Column tab → TotalCharges"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "customerID has 7,043 unique values. Should the model learn from it? Where to look: Column tab → customerID"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 3 · about 5 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Download, unzip, rename"
+  },
+  {
+   "t": "p",
+   "html": "One new step this time: give the file a name you can type."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Seeing a sign-in page instead?</strong> You're not signed in. Sign in with the same Google account, and Kaggle brings you back to the dataset. Click Download again."
+  },
+  {
+   "t": "p",
+   "html": "You get a zip again, and inside it a CSV with a long name: <strong>WA_Fn-UseC_-Telco-Customer-Churn.csv</strong>. That's IBM's internal file name. You'll have to type it into Python, and one wrong underscore means an error. So rename it <strong>telco.csv</strong>. Renaming changes the label on the file, not a single thing inside it."
+  },
+  {
+   "t": "p",
+   "html": "What Kaggle shows if you click Download while signed out."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Unzip it and rename it"
+  },
+  {
+   "t": "p",
+   "html": "Pick your computer. The walkthrough plays once; use Back and Next to go at your own speed."
+  },
+  {
+   "t": "p",
+   "html": "Drawn for this lab · Mac Finder"
+  },
+  {
+   "t": "p",
+   "html": "Open your <strong>Downloads</strong> folder. Kaggle's file is called <strong>archive.zip</strong>, and it's tiny: about 176 KB."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Check what you've got"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "You should have a file called <strong>telco.csv</strong>, about 978 KB. Bigger than last week's: 7,043 customers instead of 1,338.",
+    "Double-click it to open it in Excel or Numbers. 7,044 lines, including the header row, and 21 columns across.",
+    "Close it <strong>without saving</strong>. If Excel offers to convert or fix anything, say no. You want the file exactly as Kaggle gave it."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 4 · about 10 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Into Google Colab"
+  },
+  {
+   "t": "p",
+   "html": "A fresh notebook for this lab. Don't add to last week's."
+  },
+  {
+   "t": "p",
+   "html": "The same empty notebook as last week. It'll be called Untitled until you rename it."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Upload the CSV"
+  },
+  {
+   "t": "p",
+   "html": "Drawn for this lab · Colab needs you signed in, so this part can't be screenshotted from outside"
+  },
+  {
+   "t": "h",
+   "level": 5,
+   "html": "Files"
+  },
+  {
+   "t": "p",
+   "html": "First, give it a name you'll recognise. Click <strong>Untitled0.ipynb</strong> at the top and call it <strong>DT lab – your name</strong>."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Load it with pandas"
+  },
+  {
+   "t": "p",
+   "html": "Same first cell as last week, with the new file name. <code>pd</code> is pandas, Python's tool for tables, and <code>df</code> is the table itself (short for <em>data frame</em>)."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 1"
+  },
+  {
+   "t": "pre",
+   "text": "import pandas as pd\n \ndf = pd.read_csv(\"telco.csv\")\ndf.head()"
+  },
+  {
+   "t": "p",
+   "html": "Run it in your own notebook first. Then press ▶ here to check yours matches."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Get your first five rows"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "New notebook, renamed with your name in it.",
+    "telco.csv uploaded into the Files panel.",
+    "Cell 1 typed and run. You see the same five customers as above."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Red error instead? It's almost always the file name. Jump to at the bottom."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 5 · about 15 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Get to know your data"
+  },
+  {
+   "t": "p",
+   "html": "The same four commands as last week. This time two of them are trying to warn you about something."
+  },
+  {
+   "t": "p",
+   "html": "A new cell for each, run it, and compare with mine. Then read the output properly before moving on. Two of these outputs carry a clue about a problem. See if you spot them before I point them out."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 2 · how big is it?"
+  },
+  {
+   "t": "pre",
+   "text": "df.shape"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 3 · what's in each column?"
+  },
+  {
+   "t": "pre",
+   "text": "df.info()"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 4 · what do the numbers look like?"
+  },
+  {
+   "t": "pre",
+   "text": "df.describe().round(1)"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 5 · how many left?"
+  },
+  {
+   "t": "pre",
+   "text": "df[\"Churn\"].value_counts()"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your turn: contracts"
+  },
+  {
+   "t": "p",
+   "html": "In a new cell, count the contract types the same way: <code>df[\"Contract\"].value_counts()</code>. What share of customers can leave any month they like? Write one sentence about it for your report."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 6 · about 30 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Clean it, compare groups, look at it"
+  },
+  {
+   "t": "p",
+   "html": "The longest step, and where most of the learning is. Read each reason before you type."
+  },
+  {
+   "t": "p",
+   "html": "Same three jobs as last week: make sure the data is <strong>clean</strong>, <strong>compare groups</strong> to find the suspects, and <strong>look</strong> at them in a chart. But this dataset has a trap the last one didn't, and the first check you run will walk straight past it."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Check 1: is anything missing?"
+  },
+  {
+   "t": "p",
+   "html": "Count the empty cells in every column."
+  },
+  {
+   "t": "p",
+   "html": "A model can't learn from a blank, and most tools either crash on gaps or quietly skip those rows. So you look for gaps first and decide what to do about them yourself."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 6"
+  },
+  {
+   "t": "pre",
+   "text": "df.isnull().sum()"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Check 2: the blanks that aren't missing"
+  },
+  {
+   "t": "p",
+   "html": "Find the values in TotalCharges that aren't numbers, look at who they belong to, then fix them."
+  },
+  {
+   "t": "p",
+   "html": "pandas only counts a cell as missing if it's truly empty. A single space looks empty to you, but to pandas it's a character, the same as a letter. So <code>isnull()</code> says \"nothing missing\" and moves on."
+  },
+  {
+   "t": "p",
+   "html": "That one space does real damage, though. One non-number in a column makes pandas read the <em>whole column</em> as text. Text can't be added up, averaged or given to a model. Real company data is full of these: a space, a dash, \"N/A\", \"unknown\", \"?\". None of them count as missing."
+  },
+  {
+   "t": "p",
+   "html": "Because all three clues point at it: info() said text, describe() left it out, and Kaggle flagged 11 values. Always follow the clues before you go looking anywhere else."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Count them"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>df[\"TotalCharges\"] == \" \"</code></strong> ask every value in the column: are you exactly one space? You get True or False for each customer",
+    "<strong><code>.sum()</code></strong> count the Trues. Python counts True as 1 and False as 0",
+    "<strong><code>print( )</code></strong> show the answer as a plain number"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 7"
+  },
+  {
+   "t": "pre",
+   "text": "print((df[\"TotalCharges\"] == \" \").sum())"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Look at who they are before you decide anything"
+  },
+  {
+   "t": "p",
+   "html": "This is a filter, like last week's: the rule goes inside the square brackets. The second pair of brackets just picks four columns, so the output fits on screen."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 8"
+  },
+  {
+   "t": "pre",
+   "text": "df[df[\"TotalCharges\"] == \" \"][[\"tenure\", \"MonthlyCharges\", \"TotalCharges\", \"Churn\"]]"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Fix them"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>pd.to_numeric(..., errors=\"coerce\")</code></strong> turn the column into numbers. Anything that can’t become a number becomes NaN, a real gap, instead of stopping with an error",
+    "<strong><code>.fillna(0)</code></strong> fill those gaps with 0",
+    "<strong><code>.dtype</code></strong> check the column’s type"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 9"
+  },
+  {
+   "t": "pre",
+   "text": "df[\"TotalCharges\"] = pd.to_numeric(df[\"TotalCharges\"], errors=\"coerce\")\ndf[\"TotalCharges\"] = df[\"TotalCharges\"].fillna(0)\ndf[\"TotalCharges\"].dtype"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Check 3: is anyone in here twice?"
+  },
+  {
+   "t": "p",
+   "html": "Count repeated customer IDs. Then count rows that match another row in every column except the ID."
+  },
+  {
+   "t": "p",
+   "html": "Same reason as last week: a customer in the data twice gets two votes when the model learns. This time you can check two ways. A repeated <strong>ID</strong> means the same customer was entered twice, so that's definitely a copy. Rows that match on everything <strong>except</strong> the ID are different customers who happen to look the same. Those need a closer look before you do anything."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 10"
+  },
+  {
+   "t": "pre",
+   "text": "print(df[\"customerID\"].duplicated().sum(), \"repeated customer IDs\")\nprint(df.drop(columns=\"customerID\").duplicated().sum(), \"rows that match another row apart from the ID\")"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Don't take my word for it"
+  },
+  {
+   "t": "p",
+   "html": "Check my claim that the lookalikes are all first-month customers. In a new cell: <code>df[df.drop(columns=\"customerID\").duplicated(keep=False)][\"tenure\"].value_counts()</code>. <code>keep=False</code> means \"show every copy, including the first\", just like last week."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Check 4: can a model read every column you'll use?"
+  },
+  {
+   "t": "p",
+   "html": "Turn Churn, Contract and InternetService from words into numbers."
+  },
+  {
+   "t": "p",
+   "html": "A decision tree asks questions like \"is this number 0.5 or less?\" It can compare 0 with 0.5. It can't compare \"Month-to-month\" with anything. So every column the tree uses, and the answer it learns, has to be a number."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>Churn</strong> is the answer the tree learns to give: 1 for left, 0 for stayed. It's also the fix for Kaggle's \"100% mismatched\".",
+    "<strong>Contract</strong> gets 0, 1 and 2, in that order, because there's a real order: month-to-month is the shortest, two years the longest. With the order kept, the tree can ask \"is the contract shorter than a year?\" in one question.",
+    "<strong>InternetService</strong> has three answers: fibre, DSL, or no internet. We only want one question from it: fibre or not? So you make a new column, <strong>Fiber</strong>, with 1 for fibre and 0 for anything else. Why fibre? Cell 13 shows you in a minute."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 11 · run this once only"
+  },
+  {
+   "t": "pre",
+   "text": "df[\"Churn\"] = df[\"Churn\"].map({\"Yes\": 1, \"No\": 0})\ndf[\"Contract\"] = df[\"Contract\"].map({\"Month-to-month\": 0, \"One year\": 1, \"Two year\": 2})\ndf[\"Fiber\"] = df[\"InternetService\"].map({\"Fiber optic\": 1, \"DSL\": 0, \"No\": 0})\ndf[[\"Churn\", \"Contract\", \"InternetService\", \"Fiber\"]].head()"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Compare groups: who leaves more?"
+  },
+  {
+   "t": "p",
+   "html": "Work out what share of customers left for each contract type. Then do the same for fibre against no fibre."
+  },
+  {
+   "t": "p",
+   "html": "Go back to the retention manager's question: <em>who should we call?</em> You can't see the answer by scrolling through 7,043 rows. What you can do is split customers into groups and compare. If one group leaves far more than another, whatever makes those groups different is a suspect."
+  },
+  {
+   "t": "p",
+   "html": "This matters even more today than last week, because finding groups that leave more is <em>exactly</em> what a decision tree does. Doing it by hand first means you'll recognise the tree's answer when you see it, and you'll know whether to trust it."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>Contract</strong> is the obvious suspect. A month-to-month customer can walk away any month at no cost. Someone on a two-year contract usually has to pay to leave early.",
+    "<strong>Fibre</strong> is the company's fastest and most expensive service. Do people paying the most leave the most? Worth checking."
+   ]
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "The trick: the average of 1s and 0s is a share"
+  },
+  {
+   "t": "p",
+   "html": "Last week you compared average <em>bills</em>. Today the answer column is just 1s and 0s. So what's the average of a column of 1s and 0s? Try it on ten customers. Click a few to change them and watch the sum."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Ten customers. Click one to change whether they left."
+  },
+  {
+   "t": "p",
+   "html": "Add them up <code>0 + 1 + 0 + 0 + 1 + 0 + 0 + 0 + 1 + 0 = 3</code>"
+  },
+  {
+   "t": "p",
+   "html": "Divide by how many <code>3 ÷ 10 = 0.3</code>"
+  },
+  {
+   "t": "p",
+   "html": "So the average of the Churn column is <strong>0.3</strong>, which is the same thing as saying <strong>30% of these customers left</strong>."
+  },
+  {
+   "t": "p",
+   "html": "Add up the 1s and you've counted the customers who left. Divide by how many there are and you have the share who left. So <code>.mean()</code> on Churn means \"what share of this group left?\". That's the whole trick."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "By contract"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>df.groupby(\"Contract\")</code></strong> sort the customers into groups by contract: 0, 1 and 2",
+    "<strong><code>[\"Churn\"]</code></strong> in each group, look only at the Churn column",
+    "<strong><code>.mean()</code></strong> average it, which, as you just saw, is the share who left",
+    "<strong><code>.round(3)</code></strong> three decimal places, so it’s readable"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 12"
+  },
+  {
+   "t": "pre",
+   "text": "df.groupby(\"Contract\")[\"Churn\"].mean().round(3)"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "By fibre"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 13"
+  },
+  {
+   "t": "pre",
+   "text": "df.groupby(\"Fiber\")[\"Churn\"].mean().round(3)"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your turn: two more suspects"
+  },
+  {
+   "t": "p",
+   "html": "Same pattern, two new columns. These two are already usable as they are, because groupby can group by text. Only the thing you take the mean of has to be a number."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "<code>df.groupby(\"PaymentMethod\")[\"Churn\"].mean().round(3)</code>. Which way of paying stands out?",
+    "<code>df.groupby(\"SeniorCitizen\")[\"Churn\"].mean().round(3)</code>. Do seniors leave more or less?"
+   ]
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Look before you model"
+  },
+  {
+   "t": "p",
+   "html": "Draw two charts: the share who left for each contract type, and the share who left by months as a customer."
+  },
+  {
+   "t": "p",
+   "html": "The contract chart is for other people. Three numbers in a table are easy to skim past. Three bars, one towering over the others, are not. It's the chart you'd put in front of the retention manager."
+  },
+  {
+   "t": "p",
+   "html": "The tenure chart is for you. Tenure has 73 different values, from 0 to 72 months. That's far too many to read as a table, but a line shows its shape in one glance: what happens to customers as they stay longer."
+  },
+  {
+   "t": "p",
+   "html": "It's the third suspect. You'd guess a customer who joined last month is easier to lose than one who's been around for five years. A chart will tell you whether that's true, and when the risk drops."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>rates = df.groupby(\"Contract\")[\"Churn\"].mean()</code></strong> the three shares from cell 12, saved under the name rates",
+    "<strong><code>rates.plot(kind=\"bar\", rot=0)</code></strong> draw them as bars. rot=0 keeps the labels underneath upright",
+    "<strong><code>plt.xlabel( ) and plt.ylabel( )</code></strong> label both axes. A chart with no labels is a puzzle, not a chart"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 14"
+  },
+  {
+   "t": "pre",
+   "text": "import matplotlib.pyplot as plt\n \nrates = df.groupby(\"Contract\")[\"Churn\"].mean()\nrates.plot(kind=\"bar\", rot=0)\nplt.xlabel(\"Contract: 0 = month-to-month, 1 = one year, 2 = two year\")\nplt.ylabel(\"Share who left\")\nplt.show()"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 15"
+  },
+  {
+   "t": "pre",
+   "text": "df.groupby(\"tenure\")[\"Churn\"].mean().plot()\nplt.xlabel(\"Months as a customer\")\nplt.ylabel(\"Share who left\")\nplt.show()"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 7 · about 25 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Grow a tree, then test it fairly"
+  },
+  {
+   "t": "p",
+   "html": "You'll pick the first question yourself, then let the computer do the rest, and check it honestly."
+  },
+  {
+   "t": "p",
+   "html": "A decision tree is a flowchart of yes/no questions. Growing one, which is what \"training\" means here, is surprisingly simple. The computer tries every question it could ask and keeps the one that sorts leavers from stayers most cleanly. Then it does exactly the same thing again inside each of the two groups it made. And again. That's the whole method."
+  },
+  {
+   "t": "p",
+   "html": "Before the computer does it, you do it."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Make the first cut yourself"
+  },
+  {
+   "t": "p",
+   "html": "These are the real 5,634 customers the tree will learn from. Pick a question and the crowd splits into a \"yes\" pile and a \"no\" pile. A good question puts most of the leavers (orange) in one pile. For the two number questions, drag the slider to find the best cut-off. Can you beat the contract question?"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Before any question"
+  },
+  {
+   "t": "p",
+   "html": "<strong>5,634</strong> customers to learn from. <strong>27%</strong> of them left."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Pick a first question"
+  },
+  {
+   "t": "p",
+   "html": "Pick one of the four questions above to split the crowd into two piles."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Split the customers, as last week"
+  },
+  {
+   "t": "p",
+   "html": "Choose the columns the tree may use, then hide 20% of the customers for the test."
+  },
+  {
+   "t": "p",
+   "html": "Same reason as last week. A model tested on the customers it learned from always looks brilliant, like a student marked on the exact questions they practised. So 20% are hidden until the test."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>tenure, Contract and Fiber</strong>: the three suspects you found in step 6.",
+    "<strong>MonthlyCharges</strong>: the price. A natural suspect too, so let the tree decide whether it matters.",
+    "<strong>Not customerID</strong>: it's a name tag (question 8). <strong>Not TotalCharges</strong>: it's almost exactly tenure × MonthlyCharges, so it would tell the tree the same thing twice.",
+    "<strong>Not the other fifteen</strong>, for now. Fewer columns make a tree you can read. You can try adding more once it works."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 16"
+  },
+  {
+   "t": "pre",
+   "text": "from sklearn.model_selection import train_test_split\n \nX = df[[\"tenure\", \"MonthlyCharges\", \"Contract\", \"Fiber\"]]\ny = df[\"Churn\"]\n \nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n \nprint(len(X_train), \"customers to learn from\")\nprint(len(X_test), \"customers kept back for the test\")"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "The score to beat"
+  },
+  {
+   "t": "p",
+   "html": "Before training anything, work out the score you'd get with no model at all, by saying \"stays\" to every test customer."
+  },
+  {
+   "t": "p",
+   "html": "Most customers stay. So a \"model\" that says <em>stays</em> to everyone is right most of the time, while being completely useless: it never finds a single leaver. Whatever your tree scores, it has to beat that, or it has learned nothing."
+  },
+  {
+   "t": "p",
+   "html": "Take this habit to work. Whenever someone shows you an accuracy score, ask \"compared with what?\" A model that's 95% accurate at spotting fraud sounds great, until you learn that 99% of payments aren't fraud."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>y_test == 0</code></strong> ask every test customer: did you stay? True or False for each",
+    "<strong><code>.mean()</code></strong> the share of Trues: the share who stayed"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 17"
+  },
+  {
+   "t": "pre",
+   "text": "print(\"Always guessing 'stays':\", round((y_test == 0).mean(), 3))"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Grow the tree"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>DecisionTreeClassifier</code></strong> a tree that sorts people into classes, here “stays” and “leaves”. Last week’s LinearRegression predicted a number; a classifier predicts a category",
+    "<strong><code>max_depth=3</code></strong> it may ask at most three questions about any customer. That keeps it small enough to read. “What if you let it grow?”, below, shows the other reason",
+    "<strong><code>random_state=42</code></strong> when two questions score exactly the same, the tree picks one at random. This makes it pick the same one as mine",
+    "<strong><code>tree.fit(X_train, y_train)</code></strong> grow the tree from the 5,634 training customers",
+    "<strong><code>tree.score(X_test, y_test)</code></strong> test it on the 1,409 hidden customers: the share it gets right"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 18"
+  },
+  {
+   "t": "pre",
+   "text": "from sklearn.tree import DecisionTreeClassifier\n \ntree = DecisionTreeClassifier(max_depth=3, random_state=42)\ntree.fit(X_train, y_train)\n \nprint(\"Score:\", round(tree.score(X_test, y_test), 3))"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Read the tree"
+  },
+  {
+   "t": "p",
+   "html": "This is the big advantage of a decision tree. Linear regression gave you five numbers. A tree gives you a picture you can follow with your finger."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 19"
+  },
+  {
+   "t": "pre",
+   "text": "from sklearn.tree import plot_tree\n \nplt.figure(figsize=(16, 7))\nplot_tree(tree, feature_names=list(X.columns), class_names=[\"Stays\", \"Leaves\"], filled=True, rounded=True)\nplt.show()"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Contract &lt;= 0.5"
+  },
+  {
+   "t": "p",
+   "html": "The question. Contract is 0, 1 or 2, so \"0.5 or less\" is the computer's way of asking \"is it 0?\", meaning month-to-month. <strong>True goes left, False goes right.</strong>"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "samples = 5634"
+  },
+  {
+   "t": "p",
+   "html": "How many training customers reached this box. At the top, that's all of them."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "value = [4138, 1496]"
+  },
+  {
+   "t": "p",
+   "html": "Of those, how many stayed and how many left, in that order. 1,496 of 5,634 left."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "class = Stays"
+  },
+  {
+   "t": "p",
+   "html": "The bigger group, which is what the tree would predict if it stopped here."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "gini = 0.39"
+  },
+  {
+   "t": "p",
+   "html": "How mixed the box is. 0 means everyone did the same thing, and 0.5 is a fifty-fifty mix. The tree looks for questions that bring this down. You can mostly ignore it."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "The colours"
+  },
+  {
+   "t": "p",
+   "html": "Orange boxes say \"stays\", blue says \"leaves\". The stronger the colour, the more one-sided the box."
+  },
+  {
+   "t": "p",
+   "html": "Watch out for one trap. The second question on the left is <strong>Fiber &lt;= 0.5</strong>, which means \"is Fiber 0?\", or <em>no fibre</em>. So for that box, True (left) means <strong>no</strong> fibre. When a column is 1s and 0s, read <code>&lt;= 0.5</code> as \"is it 0?\"."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 20 · the same tree, as text"
+  },
+  {
+   "t": "pre",
+   "text": "from sklearn.tree import export_text\n \nprint(export_text(tree, feature_names=list(X.columns)))"
+  },
+  {
+   "t": "eyebrow",
+   "html": "The rule for the retention manager"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Month-to-month, on fibre, and a customer for 14 months or less.</strong> Of the 785 training customers who fit that description, 546 left. That's 7 in 10. It's the only leaf on the tree that says \"leaves\", and it's three things you found yourself in step 6: contract, fibre and the early months, now with a cut-off attached. Notice the tree also has seven leaves that say \"stays\", even where plenty of people left. More on that in step 8."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Who did it actually catch?"
+  },
+  {
+   "t": "p",
+   "html": "The score counts every right answer the same. But the retention manager doesn't care about the customers who were always going to stay. They care about the ones who leave. So count those."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>tree.predict(X_test)</code></strong> the tree’s answer for each of the 1,409 test customers: 1 for leaves, 0 for stays",
+    "<strong><code>(predictions == 1) &amp; (y_test == 1)</code></strong> True only where the tree said “leaves” and the customer really did leave. &amp; means both",
+    "<strong><code>.sum()</code></strong> count them"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 21"
+  },
+  {
+   "t": "pre",
+   "text": "predictions = tree.predict(X_test)\ncaught = ((predictions == 1) & (y_test == 1)).sum()\n \nprint(\"Customers in the test who really left:\", y_test.sum())\nprint(\"Of those, the tree caught:\", caught)"
+  },
+  {
+   "t": "p",
+   "html": "<strong>146</strong> Caught really left, and the tree said “leaves”"
+  },
+  {
+   "t": "p",
+   "html": "<strong>227</strong> Missed really left, but the tree said “stays”"
+  },
+  {
+   "t": "p",
+   "html": "<strong>61</strong> False alarms really stayed, but the tree said “leaves”"
+  },
+  {
+   "t": "p",
+   "html": "<strong>975</strong> Rightly left alone really stayed, and the tree said “stays”"
+  },
+  {
+   "t": "p",
+   "html": "<strong>For the retention team:</strong> the tree flags 207 of the 1,409 test customers. Call those 207 and 146 of them, about 7 in 10, really were about to leave. Call 207 customers at random and you would reach about 55. That is what the tree is worth, even though it misses 227 leavers."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "What if you let it grow?"
+  },
+  {
+   "t": "p",
+   "html": "Why stop at three questions? Surely more questions means a smarter tree. Take the limit off and see. In <em>Three ways to predict things</em> you watched a tree do this to fourteen gym members. Here it is on 5,634 real ones."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 22"
+  },
+  {
+   "t": "pre",
+   "text": "big_tree = DecisionTreeClassifier(random_state=42)\nbig_tree.fit(X_train, y_train)\n \nprint(\"On the customers it learned from:\", round(big_tree.score(X_train, y_train), 3))\nprint(\"On customers it has never seen:\", round(big_tree.score(X_test, y_test), 3))"
+  },
+  {
+   "t": "p",
+   "html": "Every depth from 1 to \"no limit\", grown on your data with your split. Drag the dial and watch the two lines come apart."
+  },
+  {
+   "t": "p",
+   "html": "3"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Customers it learned from (5,634)",
+    "New customers it never saw (1,409)",
+    "Guessing “stays” for everyone"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "<strong>78.9%</strong> on customers it learned from"
+  },
+  {
+   "t": "p",
+   "html": "<strong>146 / 373</strong> real leavers it caught"
+  },
+  {
+   "t": "p",
+   "html": "The best score on new customers, and still small enough to read on one screen. This is the tree the lab uses."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your turn: change the depth"
+  },
+  {
+   "t": "p",
+   "html": "In cell 18, change <code>max_depth=3</code> to 2, then 4, then 5. Each time, run cells 18 and 21 and write down the score and how many leavers it caught. Which would you hand to the retention manager, and why? Put it back to 3 when you're done."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 8 · about 10 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Now predict someone new"
+  },
+  {
+   "t": "p",
+   "html": "Take a customer the tree has never seen, and follow them down the branches."
+  },
+  {
+   "t": "p",
+   "html": "Here's your tree, drawn as a flowchart. Pick a customer or set your own, and watch their path light up: three questions, then a leaf. The leaf says what share of training customers like them left."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Try a customer"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "1 Is the contract month-to-month? <strong>Yes</strong>",
+    "2 Do they have fibre internet? <strong>Yes</strong>",
+    "3 A customer for 14 months or less? <strong>Yes</strong>",
+    "= <strong>70% of customers like this left</strong> (546 of 785 in training). The tree predicts <strong>leaves</strong>."
+   ]
+  },
+  {
+   "t": "pre",
+   "text": "customer = pd.DataFrame({\n    \"tenure\": [2], \"MonthlyCharges\": [95],\n    \"Contract\": [0], \"Fiber\": [1],\n})\nprint(tree.predict(customer))\nprint(tree.predict_proba(customer).round(2))\n[1]\n[[0.3 0.7]]"
+  },
+  {
+   "t": "p",
+   "html": "The last two lines are what your notebook prints for this customer: the prediction (1 = leaves, 0 = stays), then the chance of staying and of leaving. The chance is just the share of training customers who landed on the same leaf."
+  },
+  {
+   "t": "p",
+   "html": "Try <strong>A close call</strong>. Month-to-month, two months in, no fibre: 46% of customers like that left. That's a lot, but a few more stayed than left, so the leaf says \"stays\". A tree only ever gives one answer per leaf. That's why the probability on the second line is worth reporting too."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Do it in your notebook"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 23"
+  },
+  {
+   "t": "pre",
+   "text": "new_customers = pd.DataFrame({\n    \"tenure\":         [2, 40, 60],\n    \"MonthlyCharges\": [95, 60, 25],\n    \"Contract\":       [0, 1, 2],\n    \"Fiber\":          [1, 0, 0],\n})\n \nprint(tree.predict(new_customers))\nprint(tree.predict_proba(new_customers).round(2))"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Made-up customers only"
+  },
+  {
+   "t": "p",
+   "html": "Not your own phone account, and definitely not real customers from a job. Customer records are personal information, and New Zealand's Privacy Act 2020 limits using them for anything other than the reason they were collected. A class notebook you'll screenshot into a report isn't that reason."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your three customers"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Change the numbers in cell 23 to three customers you make up. Make one of them a close call.",
+    "Run it, and copy each prediction and chance of leaving into the table in your report.",
+    "For each one, write whether it looks sensible to you, and why. \"It seems low because…\" is fine."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Before you write it up"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "What it can’t tell you"
+  },
+  {
+   "t": "p",
+   "html": "A tree looks so clear that people trust it more than they should. Your report needs a paragraph on this, so here's a head start."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "It learned from a made-up company"
+  },
+  {
+   "t": "p",
+   "html": "IBM's fictional telco, in California, in an unnamed year. The patterns are realistic, and that's all. It tells you nothing reliable about any real New Zealand provider today."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "It misses six in ten leavers"
+  },
+  {
+   "t": "p",
+   "html": "227 of the 373 who left, the tree said would stay. Four columns can't see a competitor's offer, a bad call with the help desk, or someone moving house. The data doesn't have those things."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "It thinks in steps, not slopes"
+  },
+  {
+   "t": "p",
+   "html": "Fourteen months on fibre and month-to-month: \"leaves\". Fifteen months: \"stays\". Nobody really changes overnight at month fifteen. A tree draws hard lines because questions have yes/no answers."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Everyone on a leaf gets the same chance"
+  },
+  {
+   "t": "p",
+   "html": "A customer one month in and one fourteen months in both get 70%. Your tenure chart showed the first month is far riskier. The tree can't see that difference once they share a leaf."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "It shows who leaves, not why"
+  },
+  {
+   "t": "p",
+   "html": "Fibre customers leave more. That doesn't mean fibre makes them leave. Maybe fibre is where rivals compete hardest, or it's the priciest plan, or the fibre service is poor. The tree can't tell those apart, and neither can you, from this data alone."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Should it be used at all?"
+  },
+  {
+   "t": "p",
+   "html": "If only customers who look likely to leave get a discount, loyal customers end up paying more for the same service. Some people call that a loyalty penalty. In 2022 UK regulators banned home and car insurers from charging renewing customers more than new ones for exactly this reason. Is it fair for a phone company? Your report should give your view, and a reason for it."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 9 · the hand-in"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Write it up. Reply in Teams."
+  },
+  {
+   "t": "p",
+   "html": "Short and specific beats long and vague. I'd rather read 700 words that are yours than 2,000 that aren't."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Deadline passed"
+  },
+  {
+   "t": "p",
+   "html": "Friday 16 October 2026, 11:59 pm"
+  },
+  {
+   "t": "p",
+   "html": "New Zealand time. Clocks are on daylight saving by then."
+  },
+  {
+   "t": "p",
+   "html": "On your device's clock that's Friday, 16 October at 10:59 am (UTC)."
+  },
+  {
+   "t": "p",
+   "html": "The deadline has passed."
+  },
+  {
+   "t": "p",
+   "html": "Write it for the retention manager from the start of the lab: someone smart who has never opened Python and wants to know who to call. Every number has to come from your own notebook, not from this page. If yours differ from mine, use yours and say why you think they differ."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "01 The dataset ~100 words Name it, link it, who made it. Is the company real, and what does the licence let you do? Rows, columns, and what Churn means. One thing on the card you would question.",
+    "02 Cleaning ~150 words What was hiding in TotalCharges, how you found it, what you did and why. What the duplicate check showed, and why you kept those rows. Screenshot your cleaning cells.",
+    "03 What I noticed before modelling ~150 words The share who left by contract and by fibre. One of your charts, described in plain English. Which group would you call first?",
+    "04 My tree ~200 words The four columns, the score to beat, your score. Your tree, and its \"leaves\" path as one sentence a manager could act on. How many leavers it caught, and what happened with no max_depth.",
+    "05 My predictions ~150 words Three made-up customers, the prediction and chance of leaving for each, and whether each looks sensible to you.",
+    "06 What the tree can't tell us ~150 words At least two limits. Then your view: is it fair to give discounts only to customers the tree says are about to leave?",
+    "07 Screenshots at least 4 From your own notebook, with your name in its title: the data loaded, your TotalCharges fix, your tree, and your score."
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>Length</strong> 600 to 1,000 words, plus your screenshots",
+    "<strong>Format</strong> PDF. In Word: File → Save As → PDF. A.docx is fine if PDF is a struggle.",
+    "<strong>File name</strong> <code>MBI806B-DT-Lab-YourName.pdf</code>",
+    "<strong>Post it</strong> As a <strong>reply under my decision tree lab post</strong> in the class channel. Not a new post, and not a private message.",
+    "<strong>Due</strong> Friday 16 October 2026, 11:59 pm, New Zealand time"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Download the report template Word, with all seven headings and prompts in grey."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Replying to the post in Teams"
+  },
+  {
+   "t": "p",
+   "html": "Same as last week, but under the <strong>decision tree</strong> lab post, not the linear regression one. Check the title before you press Send."
+  },
+  {
+   "t": "p",
+   "html": "Drawn for this lab · the layout of a Teams channel, simplified"
+  },
+  {
+   "t": "h",
+   "level": 5,
+   "html": "Teams"
+  },
+  {
+   "t": "p",
+   "html": "<strong># General</strong> Posts · Files · Notes New post"
+  },
+  {
+   "t": "p",
+   "html": "Open Microsoft <strong>Teams</strong> and click <strong>Teams</strong> on the left, then your <strong>MBI806B</strong> class team."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Before you press Send"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Your name is in your notebook's title and at the top of the report.",
+    "Every number in the report came from your own notebook.",
+    "At least four screenshots, including your tree.",
+    "Saved as a PDF called <code>MBI806B-DT-Lab-YourName.pdf</code>, with your name in place of YourName.",
+    "Posted as a <strong>reply under the decision tree lab post</strong> in Teams, with one line saying what it is."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Quick quiz"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Five questions"
+  },
+  {
+   "t": "p",
+   "html": "Nothing is saved and nobody sees it. Read why the wrong answers are wrong. That's the useful part."
+  },
+  {
+   "t": "p",
+   "html": "isnull() said nothing was missing, yet 11 TotalCharges values weren’t numbers. Why didn’t isnull() catch them?"
+  },
+  {
+   "t": "eyebrow",
+   "html": "What this lesson said"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Six things to take away"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "01 <strong>Check the licence, not just the columns.</strong> This dataset is fictional, undated, and not openly licensed. All three change what you can claim and share.",
+    "02 <strong>Clean data can still be dirty.</strong> isnull() said zero. Eleven blanks were hiding as spaces. Check the types, not just the gaps.",
+    "03 <strong>A duplicate check is a question, not a delete button.</strong> 22 lookalike rows were 22 different new customers. Last week’s duplicate was a real copy. You only know by looking.",
+    "04 <strong>The average of 1s and 0s is a share.</strong> That one trick turned a Yes/No column into \"42.7% of month-to-month customers left\".",
+    "05 <strong>Always ask: compared with what?</strong> 0.796 sounds good. Guessing \"stays\" for everyone gets 0.735. That gap, and who it flags, is the tree’s real value.",
+    "06 <strong>Hold the tree back.</strong> Three questions deep, it beat every deeper tree on new customers. With no limit, it memorised."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Data: BlastChar, Telco Customer Churn, Kaggle, from IBM's sample data sets (a fictional company); data files © original authors. Screenshots of Kaggle and Google Colab taken October 2026."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Stuck?"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "When it goes wrong"
+  },
+  {
+   "t": "p",
+   "html": "These are the ones that catch people. None of them mean you're bad at this."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "FileNotFoundError: telco.csv"
+  },
+  {
+   "t": "p",
+   "html": "Colab can't find a file with that name. Did you rename it? If not, either rename it now (in the Files panel: three dots next to the file → <strong>Rename file</strong>) or use the long name in cell 1. Also check it's in the Files panel at all: Colab wipes uploads whenever the session disconnects."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "ValueError: could not convert string to float: ' '"
+  },
+  {
+   "t": "p",
+   "html": "You've given TotalCharges to something that needs numbers, before fixing the blanks. Run cell 9, or click <strong>Runtime → Run all</strong>."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Churn or Contract is suddenly all NaN"
+  },
+  {
+   "t": "p",
+   "html": "You ran cell 11 twice. The first run turned the words into numbers. The second went looking for \"Yes\" and \"Month-to-month\", found none, and gave up. Click <strong>Runtime → Run all</strong> to start clean."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "KeyError: 'churn'"
+  },
+  {
+   "t": "p",
+   "html": "Column names are case-sensitive, and this dataset isn't consistent: it's <code>Churn</code> and <code>Contract</code> with capitals, but <code>tenure</code> all lower case. Copy names exactly from <code>df.info()</code>."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "NameError: name 'tree' is not defined"
+  },
+  {
+   "t": "p",
+   "html": "Colab has forgotten an earlier cell, usually after a disconnect or running cells out of order. Click <strong>Runtime → Run all</strong>."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "The tree picture is too small to read"
+  },
+  {
+   "t": "p",
+   "html": "Check <code>plt.figure(figsize=(16, 7))</code> is in the same cell, above <code>plot_tree</code>. Still small? Right-click the picture and open it in a new tab, where you can zoom. Or use the text version from cell 20."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "My numbers are slightly different from yours"
+  },
+  {
+   "t": "p",
+   "html": "Check you still have 7,043 rows (this lab doesn't drop any) and that <code>random_state=42</code> is in both cell 16 and cell 18. A tree breaks ties at random too, so leaving it out of cell 18 can change the tree. Different isn't wrong, but say so in your report."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Kaggle won't let me download"
+  },
+  {
+   "t": "p",
+   "html": "You need to be signed in. Sign in with Google, then click Download again."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Still stuck"
+  },
+  {
+   "t": "p",
+   "html": "Reply under the announcement post in Teams, or message me, with a screenshot of the whole error, top to bottom. \"It doesn't work\" I can't do much with. A screenshot I can usually sort in a minute."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Completely lost?"
+  },
+  {
+   "t": "p",
+   "html": "Here's my finished notebook. Download it, then in Colab choose <strong>File → Upload notebook</strong>. Compare it with yours cell by cell. Don't hand in mine: your report needs screenshots of your own notebook, with your name on it, and I can tell."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Links"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Everything in one place"
+  },
+  {
+   "t": "p",
+   "html": "The dataset and Colab are the two you'll open most."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Telco Customer Churn, on Kaggle The dataset. BlastChar, from IBM’s sample data. Data files © Original Authors.",
+    "IBM’s page about the data Linked from the data card. Where \"fictional telco company\" comes from.",
+    "Google Colab Where every step of the lab happens. Free, nothing to install.",
+    "Report template (Word) The seven headings, with prompts. Fill it in, save as PDF.",
+    "The finished notebook Only if you’re stuck. In Colab: File → Upload notebook.",
+    "Three ways to predict things Where you first grew a tree, on fourteen gym members.",
+    "Linear regression lab Last week’s lab. Steps 1 to 4 are the same, in more detail.",
+    "scikit-learn: DecisionTreeClassifier The official page for the model you used, for when you want more."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Kaggle home: kaggle.com. Want more? Add PaymentMethod or SeniorCitizen to the tree (you'll need to turn them into numbers first), and see whether the score or the catch changes."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Your lecturer"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Always ask: compared with what?"
+  },
+  {
+   "t": "p",
+   "html": "Two labs in, you've now done the whole job twice, with two different models. Notice what didn't change: read the label, check the data properly, look before you model, test it on people it hasn't seen, and say what it can't do. The model was the shortest part both times. The habits around it are what make your numbers worth trusting."
+  },
+  {
+   "t": "p",
+   "html": "Yasas Sri Wickramasinghe MBI806B lecturer"
+  }
+ ]
+}

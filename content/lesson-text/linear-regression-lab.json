@@ -1,0 +1,1502 @@
+{
+ "slug": "linear-regression-lab",
+ "url": "https://ureshan2011.github.io/thisisnotalms/#/linear-regression-lab",
+ "title": "Linear regression lab: what makes a medical bill bigger?",
+ "pageTitle": "Linear regression lab: what makes a medical bill bigger? · MBI806B",
+ "extractedAt": "2026-12-22",
+ "words": 5389,
+ "videos": [],
+ "blocks": [
+  {
+   "t": "eyebrow",
+   "html": "Lesson 4 of 5"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Linear regression on real data, start to finish"
+  },
+  {
+   "t": "p",
+   "html": "Last lesson you fitted a line to twelve made-up flats. Today you do the whole job yourself, on a real public dataset of 1,338 people: find it, read it, clean it, model it, and use it to predict a medical bill. Then you write it up and send it to me."
+  },
+  {
+   "t": "p",
+   "html": "Time <strong>about 2 hours</strong> Needs <strong>a laptop and a Google account</strong> Hand in <strong>a short report, as a reply in Teams</strong>"
+  },
+  {
+   "t": "eyebrow",
+   "html": "By the end of this lesson you can"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Find a dataset on Kaggle and judge it from its data card",
+    "Get a CSV into Google Colab and load it with pandas",
+    "Check for missing values and duplicates, and fix what you find",
+    "Train a linear regression model and test it fairly",
+    "Read what the model learned and use it to predict",
+    "Say clearly what the model can’t tell you"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Before you start"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "The job."
+  },
+  {
+   "t": "p",
+   "html": "Read this bit properly. Everything after it is just doing it."
+  },
+  {
+   "t": "p",
+   "html": "Imagine you've just started as a junior analyst at a health insurer. On your second day the pricing manager stops by your desk with two questions."
+  },
+  {
+   "t": "p",
+   "html": "<strong>\"What actually makes one customer's medical bill bigger than another's? And if someone new signs up tomorrow, roughly what should we expect them to cost us?\"</strong>"
+  },
+  {
+   "t": "p",
+   "html": "You don't have to guess. There's a free dataset on Kaggle of 1,338 insured people: their age, BMI, number of children, whether they smoke, and what their medical bills came to. By the end of this lab you'll have answered both questions with a model you built yourself. You'll also know exactly how far to trust it, which is the part most people skip."
+  },
+  {
+   "t": "p",
+   "html": "<strong>1,338</strong> people in the dataset"
+  },
+  {
+   "t": "p",
+   "html": "<strong>9</strong> steps, each with a tick box"
+  },
+  {
+   "t": "p",
+   "html": "<strong>1</strong> short report, posted as a reply in Teams"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "What you need"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "A laptop"
+  },
+  {
+   "t": "p",
+   "html": "Mac, Windows or Chromebook. Everything happens in the browser, so they all work the same."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "A Google account"
+  },
+  {
+   "t": "p",
+   "html": "For Colab. A personal Gmail is fine. You'll use it to sign in to Kaggle too."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "A free Kaggle account"
+  },
+  {
+   "t": "p",
+   "html": "You make it in step 1. It takes a minute with the Google account above."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "About two hours"
+  },
+  {
+   "t": "p",
+   "html": "The steps take about an hour if nothing goes wrong. Leave the rest for the report."
+  },
+  {
+   "t": "p",
+   "html": "Tip: put this page on one half of your screen and Colab on the other, or keep this page open on your phone next to your laptop. You'll be going back and forth a lot."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Your checklist"
+  },
+  {
+   "t": "p",
+   "html": "Click a step to jump to it. Ticks are saved in this browser only, so you can stop and come back later."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 1 · about 10 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Find it on Kaggle"
+  },
+  {
+   "t": "p",
+   "html": "Kaggle is where data people share datasets. Hundreds of thousands of them, most of them free."
+  },
+  {
+   "t": "p",
+   "html": "Kaggle is owned by Google, and it's the biggest free library of datasets around. You can browse without an account, but you need one to download. So make that first."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "1 Go to kaggle.com and click Register, top right Choose <strong>Register with Google</strong> and use the same Google account you use for Colab. One account, fewer passwords.",
+    "2 Click Datasets in the menu on the left, then search Or skip straight there with the button below the screenshot."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Real screenshot, October 2026. Kaggle tweaks its layout now and then, so yours may look slightly different. The button names rarely change."
+  },
+  {
+   "t": "p",
+   "html": "Notice there are several datasets with the same name. That's normal on Kaggle: people re-upload popular datasets all the time. Go for the original, which is usually the one with the most upvotes, the most notebooks and the oldest date. Copies sometimes have rows changed or missing, and nobody tells you."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Make your account and open the dataset"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Register on Kaggle with Google.",
+    "Search for <strong>medical cost personal</strong>.",
+    "Open <strong>Medical Cost Personal Datasets</strong> by Miri Choi."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 2 · about 15 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Read the data card first"
+  },
+  {
+   "t": "p",
+   "html": "Skipping this is the most common mistake in analytics, and the cheapest one to avoid."
+  },
+  {
+   "t": "p",
+   "html": "The Data Card is the dataset's label. It tells you who made it, what each column means, where it came from and what you're allowed to do with it. Two minutes reading it can save you a week of carefully analysing the wrong thing."
+  },
+  {
+   "t": "p",
+   "html": "Here's the top of the page. Watch where the cursor goes, then find the same things on your screen."
+  },
+  {
+   "t": "p",
+   "html": "Open the full-size screenshot ↗"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Scroll down and keep reading"
+  },
+  {
+   "t": "p",
+   "html": "About Dataset, with the column list opened. Click View more under the first paragraph if yours is cut short."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Context</strong> says where the data came from. Here, a textbook."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Columns</strong> is the most important part of any data card. One line per column. Read every one."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Inspiration</strong> is the question the uploader had in mind. It tells you which column is the thing to predict."
+  },
+  {
+   "t": "p",
+   "html": "Notice what's <em>not</em> here: no date range, no collection method. The Metadata section further down is mostly empty. That doesn't make the data useless. It means you should be careful what you claim from it."
+  },
+  {
+   "t": "p",
+   "html": "Further down: the Data Explorer. One file, its size, the row count, and a little chart for each column."
+  },
+  {
+   "t": "p",
+   "html": "Now click the <strong>Column</strong> tab inside the Data Explorer. You get a health check for every column:"
+  },
+  {
+   "t": "p",
+   "html": "age: 1,338 valid, 0 missing. Healthy."
+  },
+  {
+   "t": "p",
+   "html": "smoker: 100% mismatched. Hold that thought. It's question 7."
+  },
+  {
+   "t": "p",
+   "html": "charges: look at the grey line under the name. It's question 8."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Data card detective"
+  },
+  {
+   "t": "p",
+   "html": "Answer these eight from the Kaggle page alone, before you download anything. Write your answers down: they go straight into section 1 of your report. Then check."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "How many people are in it, and how many columns? Where to look: Data Explorer, below the card"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Which column are we trying to predict, and what does it measure? Where to look: Content → Columns, and Inspiration"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Which country are these people in, and what currency are the charges? Where to look: The description of the region column"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Are these real patients? Where to look: The Context paragraph at the top"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Are you allowed to use it? Where to look: License, on the right"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Is anything missing? Where to look: Data Explorer → the Column tab"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Kaggle says the smoker column is 100% \"mismatched\". Is it broken? Where to look: Column tab → smoker"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Read the small grey line under each column name in the Data Explorer. Notice anything? Where to look: Data Explorer, Detail or Column tab"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 3 · about 5 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Download and unzip"
+  },
+  {
+   "t": "p",
+   "html": "One click to download, one more to unzip. The unzip is the step people forget."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Seeing a sign-in page instead?</strong> You're not signed in. Sign in with the same Google account, and Kaggle brings you back to the dataset. Click Download again."
+  },
+  {
+   "t": "p",
+   "html": "Kaggle always hands you a zip, even for one small file. A zip is a box, not the thing itself. Colab wants the CSV that's inside it, so open the box first."
+  },
+  {
+   "t": "p",
+   "html": "What Kaggle shows if you click Download while signed out."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Unzip it"
+  },
+  {
+   "t": "p",
+   "html": "Pick your computer. The walkthrough plays once; use Back and Next to go at your own speed."
+  },
+  {
+   "t": "p",
+   "html": "Drawn for this lab · Mac Finder"
+  },
+  {
+   "t": "p",
+   "html": "Open your <strong>Downloads</strong> folder. Kaggle's file is called <strong>archive.zip</strong>, and it's tiny: about 16 KB."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Check what you've got"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "You should have a file called <strong>insurance.csv</strong>, about 55 KB.",
+    "Double-click it. It opens in Excel or Numbers. Scroll down. It's just a table, 1,339 lines long including the header row.",
+    "Close it <strong>without saving</strong>. If Excel offers to convert or fix anything, say no. Excel sometimes quietly changes data, and you want the file exactly as Kaggle gave it."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 4 · about 10 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Into Google Colab"
+  },
+  {
+   "t": "p",
+   "html": "Colab is Python in your browser. If you did the Python setup lesson, you've been here before."
+  },
+  {
+   "t": "p",
+   "html": "A real, empty Colab notebook. Yours will be called Untitled0.ipynb until you rename it."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Upload the CSV"
+  },
+  {
+   "t": "p",
+   "html": "Drawn for this lab · Colab needs you signed in, so this part can't be screenshotted from outside"
+  },
+  {
+   "t": "h",
+   "level": 5,
+   "html": "Files"
+  },
+  {
+   "t": "p",
+   "html": "First, give it a name you'll recognise. Click <strong>Untitled0.ipynb</strong> at the top and call it <strong>LR lab – your name</strong>."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Load it with pandas"
+  },
+  {
+   "t": "p",
+   "html": "<strong>pandas</strong> is the Python tool for tables. Everyone gives it the short name <code>pd</code>, because you'll type it a lot. <code>df</code> is short for <em>data frame</em>, which is pandas' word for a table. Again, everyone calls it df."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 1"
+  },
+  {
+   "t": "pre",
+   "text": "import pandas as pd\n \ndf = pd.read_csv(\"insurance.csv\")\ndf.head()"
+  },
+  {
+   "t": "p",
+   "html": "Run it in your own notebook first. Then press ▶ here to check yours matches."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Get your first five rows"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "New notebook, renamed with your name in it.",
+    "insurance.csv uploaded into the Files panel.",
+    "Cell 1 typed and run. You see the same five rows as above."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Red error instead? It's almost always the file. Jump to at the bottom."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 5 · about 15 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Get to know your data"
+  },
+  {
+   "t": "p",
+   "html": "Four short commands. Each one answers a question a manager would ask."
+  },
+  {
+   "t": "p",
+   "html": "Add a new cell for each one (<strong>+ Code</strong>), type it, run it, and compare with mine. Read the output before you move on. That reading is the actual skill here. The typing is easy."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 2 · how big is it?"
+  },
+  {
+   "t": "pre",
+   "text": "df.shape"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 3 · what's in each column?"
+  },
+  {
+   "t": "pre",
+   "text": "df.info()"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 4 · what do the numbers look like?"
+  },
+  {
+   "t": "pre",
+   "text": "df.describe().round(1)"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 5 · how many smoke?"
+  },
+  {
+   "t": "pre",
+   "text": "df[\"smoker\"].value_counts()"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your turn: regions"
+  },
+  {
+   "t": "p",
+   "html": "In a new cell, count the regions the same way: <code>df[\"region\"].value_counts()</code>. Is any region much bigger than the others? Write one sentence about it for your report."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 6 · about 30 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Clean it, filter it, look at it"
+  },
+  {
+   "t": "p",
+   "html": "Three jobs, each with a reason. Read the reason first. The code is the easy part."
+  },
+  {
+   "t": "p",
+   "html": "A model learns from whatever you give it, mistakes included. So before any model, you do three things: make sure the data is <strong>clean</strong>, <strong>filter</strong> it to compare groups, and <strong>look</strong> at it in a chart. Each one answers a different question, and each one changes what you do next."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Check 1: is anything missing?"
+  },
+  {
+   "t": "p",
+   "html": "Count the empty cells in every column."
+  },
+  {
+   "t": "p",
+   "html": "A model can't learn from a blank. Most Python tools either stop with an error or quietly skip rows that have gaps, and then your numbers are based on fewer people than you think. So you look for gaps first and decide what to do about them yourself, rather than letting the tool decide for you."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 6"
+  },
+  {
+   "t": "pre",
+   "text": "df.isnull().sum()"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Check 2: is anyone in here twice?"
+  },
+  {
+   "t": "p",
+   "html": "Find any row that's an exact copy of another one, look at it, and remove the extra copy."
+  },
+  {
+   "t": "p",
+   "html": "If one person is in the data twice, they get two votes when the model learns, and your counts and averages are slightly off. Here it's one row. In a real company, duplicates come from double-clicks, re-imported files and system glitches, and they can be thousands of rows."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 7"
+  },
+  {
+   "t": "pre",
+   "text": "print(df.duplicated().sum())"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 8"
+  },
+  {
+   "t": "pre",
+   "text": "df[df.duplicated(keep=False)]"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 9"
+  },
+  {
+   "t": "pre",
+   "text": "df = df.drop_duplicates()\ndf.shape"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Check 3: can a model read every column you'll use?"
+  },
+  {
+   "t": "p",
+   "html": "Turn the smoker column's \"yes\" and \"no\" into 1 and 0."
+  },
+  {
+   "t": "p",
+   "html": "A model is arithmetic. It multiplies each input by a number and adds them up. You can multiply 1 by $23,000. You can't multiply \"yes\" by anything. So every column the model uses has to be a number. This is also the fix for Kaggle's \"100% mismatched\" warning from step 2."
+  },
+  {
+   "t": "p",
+   "html": "Because it's the only text column we're going to give the model. The model will use age, bmi, children and smoker. sex and region are text too, but we're leaving them out on purpose, and explains why."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 10 · run this once only"
+  },
+  {
+   "t": "pre",
+   "text": "df[\"smoker\"] = df[\"smoker\"].map({\"yes\": 1, \"no\": 0})\ndf.head()"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Filter: keep only the rows you want"
+  },
+  {
+   "t": "p",
+   "html": "Split the 1,337 people into two groups, smokers and non-smokers. Work out the average bill in each group. Then compare the two numbers."
+  },
+  {
+   "t": "p",
+   "html": "Go back to the pricing manager's question: <em>what makes one customer's bill bigger than another's?</em> You can't answer that by staring at 1,337 rows. Nobody can. What you <strong>can</strong> do is compare groups. If one group's bills are much bigger than another group's, whatever makes those two groups different is a strong suspect."
+  },
+  {
+   "t": "p",
+   "html": "To compare groups, you first have to pull each group out of the big table. That's all filtering is: keep the rows that match a rule, and set the rest aside for now. Nothing gets deleted. The full table is still there in <code>df</code>."
+  },
+  {
+   "t": "p",
+   "html": "You've probably done this in Excel already. Click the little arrow at the top of a column, untick everything except \"yes\", and only those rows stay on screen. Python does the same thing in one line, and you can rerun it any time."
+  },
+  {
+   "t": "p",
+   "html": "Three reasons to start with <strong>smoker</strong>:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>It's the strongest suspect.</strong> Smoking is one of the best-known causes of lung and heart disease, and those are expensive to treat. If anything in this table moves a medical bill, this should.",
+    "<strong>It splits people cleanly in two.</strong> Smoker only has two values, 1 or 0, so it gives exactly two groups and two averages to compare. Age has 47 different values, so it would give 47 little groups. That's a job for a chart, which is the next part.",
+    "<strong>Both groups are big enough to trust.</strong> Cell 5 showed 274 smokers and over a thousand non-smokers. An average of 274 people means something. An average of three people wouldn't."
+   ]
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "See it first, on ten real people"
+  },
+  {
+   "t": "p",
+   "html": "Ten rows from your cleaned data, no code yet. Pick a rule. Every row gets asked the question, the rows that answer False are set aside, and the average bill of the rows that are left updates. Try <strong>Smokers</strong>, then <strong>Non-smokers</strong>, and watch the average."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Pick a rule"
+  },
+  {
+   "t": "p",
+   "html": "No question is asked, so every row is kept."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "row",
+     "age",
+     "smoker",
+     "charges",
+     "Answer"
+    ],
+    [
+     "0",
+     "19",
+     "1",
+     "$16,885",
+     "kept"
+    ],
+    [
+     "1",
+     "18",
+     "0",
+     "$1,726",
+     "kept"
+    ],
+    [
+     "6",
+     "46",
+     "0",
+     "$8,241",
+     "kept"
+    ],
+    [
+     "9",
+     "60",
+     "0",
+     "$28,923",
+     "kept"
+    ],
+    [
+     "10",
+     "25",
+     "0",
+     "$2,721",
+     "kept"
+    ],
+    [
+     "11",
+     "62",
+     "1",
+     "$27,809",
+     "kept"
+    ],
+    [
+     "13",
+     "56",
+     "0",
+     "$11,091",
+     "kept"
+    ],
+    [
+     "14",
+     "27",
+     "1",
+     "$39,612",
+     "kept"
+    ],
+    [
+     "23",
+     "34",
+     "1",
+     "$37,702",
+     "kept"
+    ],
+    [
+     "34",
+     "28",
+     "1",
+     "$51,195",
+     "kept"
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "p",
+   "html": "<strong>$22,590</strong> average bill of the rows kept"
+  },
+  {
+   "t": "p",
+   "html": "Everyone, smokers and non-smokers mixed together. One average for all of them hides the difference we are looking for."
+  },
+  {
+   "t": "p",
+   "html": "With no filter, the average mixes everybody together, about $22,600 here. Split them, and the smokers average about $34,600 while the non-smokers average about $10,500. That gap is the reason we filter. Now do the same thing for all 1,337 people."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Ask every row the question"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>df[\"smoker\"]</code></strong> take the smoker column: one value for each of the 1,337 people",
+    "<strong><code>== 1</code></strong> ask each value: are you equal to 1? (1 means they smoke)"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 11"
+  },
+  {
+   "t": "pre",
+   "text": "df[\"smoker\"] == 1"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Keep the rows that said True"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>df[... ]</code></strong> from df, keep only the rows where the rule inside the brackets is True",
+    "<strong><code>smokers =</code></strong> save the rows you kept under a new name, so you can use them again. df itself is untouched",
+    "<strong><code>len(smokers)</code></strong> count the rows in it"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 12"
+  },
+  {
+   "t": "pre",
+   "text": "smokers = df[df[\"smoker\"] == 1]\nnon_smokers = df[df[\"smoker\"] == 0]\n \nprint(len(smokers), \"smokers\")\nprint(len(non_smokers), \"non-smokers\")"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Now compare the two groups"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>smokers[\"charges\"]</code></strong> just the bills, from the smokers table",
+    "<strong><code>.mean()</code></strong> add them all up and divide by how many there are: the average",
+    "<strong><code>round( )</code></strong> drop the cents, so it’s easy to read"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 13"
+  },
+  {
+   "t": "pre",
+   "text": "print(\"Smokers:\", round(smokers[\"charges\"].mean()))\nprint(\"Non-smokers:\", round(non_smokers[\"charges\"].mean()))"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "The shortcut you'll see everywhere"
+  },
+  {
+   "t": "p",
+   "html": "B, C and D in one line. <code>groupby(\"smoker\")</code> means \"split the rows into groups by smoker\", and the rest means \"then take the average of charges in each group\". Same numbers as cell 13, which makes it a good check. You'll see this in almost every notebook on Kaggle."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 14"
+  },
+  {
+   "t": "pre",
+   "text": "df.groupby(\"smoker\")[\"charges\"].mean().round()"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your turn: two filters of your own"
+  },
+  {
+   "t": "p",
+   "html": "The first one practises asking two questions at once. The second one checks a hunch: does a high BMI make smoking even more expensive?"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "How many smokers are over 50? Try <code>df[(df[\"age\"] &gt; 50) &amp; (df[\"smoker\"] == 1)]</code>. The <code>&amp;</code> means \"both have to be True\". Each question needs its own round brackets.",
+    "Compare <code>smokers[smokers[\"bmi\"] &gt;= 30][\"charges\"].mean()</code> with the same thing using <code>&lt; 30</code>. Notice you're filtering the smokers table this time, not df."
+   ]
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Look before you model"
+  },
+  {
+   "t": "p",
+   "html": "Draw every person as a dot on a chart, with their age along the bottom and their bill up the side. Then look at the shape the dots make."
+  },
+  {
+   "t": "p",
+   "html": "Your filter compared two averages. An average is useful, but it squashes 274 people into one number and hides everything else about them. A chart hides nothing. You see all 1,337 people at once, and your eyes find a pattern in a picture far faster than in a table."
+  },
+  {
+   "t": "p",
+   "html": "There's a bigger reason too. Linear regression draws <strong>straight lines</strong> through dots. Before you ask a computer to draw a line, look at whether the dots even look like a line. If they don't, you need to know why, because that tells you what the model has to be given."
+  },
+  {
+   "t": "p",
+   "html": "Statisticians learned this the hard way. In 1973 Francis Anscombe published four small datasets that had the same averages and the same best-fit line. Drawn as charts, they looked nothing alike: one a neat line, one a curve, two thrown off by a single odd point. The numbers couldn't tell them apart. The pictures could. It's known as Anscombe's quartet."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>Charges goes up the side</strong> because it's the thing we want to predict. By convention, the thing you predict always goes on the vertical axis.",
+    "<strong>Age goes along the bottom</strong> because it has lots of different values, 18 to 64, so the dots spread out sideways and a trend can show. It's also the input most likely to push bills up steadily as people get older.",
+    "<strong>Smoker can't go along the bottom.</strong> It only has two values, so you'd get two tall stacks of dots and learn nothing new. Instead you'll use it as <strong>colour</strong>: a third piece of information on the same chart."
+   ]
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "How to read a dot"
+  },
+  {
+   "t": "p",
+   "html": "Each dot is one row of your table. Go straight down from the dot to read their <strong>age</strong>. Go straight left to read their <strong>bill</strong>. 1,337 people means 1,337 dots."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Draw all 1,337"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>import matplotlib.pyplot as plt</code></strong> bring in Python’s drawing tool. plt is its nickname",
+    "<strong><code>plt.scatter(df[\"age\"], df[\"charges\"])</code></strong> one dot per row. The first column goes along the bottom, the second goes up the side",
+    "<strong><code>plt.xlabel(\"Age\")</code></strong> write a label under the bottom axis. ylabel does the same for the side",
+    "<strong><code>plt.show()</code></strong> put the finished chart on the screen"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 15"
+  },
+  {
+   "t": "pre",
+   "text": "import matplotlib.pyplot as plt\n \nplt.scatter(df[\"age\"], df[\"charges\"])\nplt.xlabel(\"Age\")\nplt.ylabel(\"Charges ($)\")\nplt.show()"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Test your suspect with colour"
+  },
+  {
+   "t": "p",
+   "html": "You already have a suspect. Your filter showed smokers' bills are nearly four times bigger. If smoking is what splits the bands, then colouring every dot by smoker should make the colours line up with the bands. If it isn't, the colours will be mixed up in every band. Either way, you learn something."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong><code>c=df[\"smoker\"]</code></strong> colour each dot using that person’s smoker value",
+    "<strong><code>cmap=\"coolwarm\"</code></strong> the colour scheme: 0 comes out blue, 1 comes out red"
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 16"
+  },
+  {
+   "t": "pre",
+   "text": "plt.scatter(df[\"age\"], df[\"charges\"], c=df[\"smoker\"], cmap=\"coolwarm\")\nplt.xlabel(\"Age\")\nplt.ylabel(\"Charges ($)\")\nplt.show()"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your turn: test a different suspect"
+  },
+  {
+   "t": "p",
+   "html": "Change <code>c=df[\"smoker\"]</code> to <code>c=df[\"children\"]</code> and run the cell again. Do the colours line up with the bands now? Write one sentence about what that tells you."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Play with the same dots"
+  },
+  {
+   "t": "p",
+   "html": "All 1,337 people, from the cleaned data. Hover any dot to see who it is. Views 1 and 2 match your two charts. Views 3 and 4 are a preview of step 7, so have a look now and they'll make sense in ten minutes."
+  },
+  {
+   "t": "p",
+   "html": "One dot per person. Look at the shape before anything else. It isn’t one cloud. It’s three bands, one on top of the other, and all three climb with age."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 7 · about 20 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Train it, then test it fairly"
+  },
+  {
+   "t": "p",
+   "html": "The model learns from most of the people, then gets tested on ones it has never seen."
+  },
+  {
+   "t": "p",
+   "html": "Here's the trap. Test a model on the same people it learned from and it looks brilliant. It's like marking a student on the exact questions they practised with. So before training, you hide 20% of the people. The model doesn't see them until the test."
+  },
+  {
+   "t": "p",
+   "html": "Each square is about 33 people."
+  },
+  {
+   "t": "h",
+   "level": 5,
+   "html": "All 1,337 people, after cleaning"
+  },
+  {
+   "t": "p",
+   "html": "Press the button to deal them into two piles."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 17"
+  },
+  {
+   "t": "pre",
+   "text": "from sklearn.model_selection import train_test_split\n \nX = df[[\"age\", \"bmi\", \"children\", \"smoker\"]]\ny = df[\"charges\"]\n \nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n \nprint(len(X_train), \"people to learn from\")\nprint(len(X_test), \"people kept back for the test\")"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "First, a model that only knows age"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 18"
+  },
+  {
+   "t": "pre",
+   "text": "from sklearn.linear_model import LinearRegression\n \nmodel_age = LinearRegression()\nmodel_age.fit(X_train[[\"age\"]], y_train)\n \nprint(\"Score:\", round(model_age.score(X_test[[\"age\"]], y_test), 2))"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Now give it all four inputs"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 19"
+  },
+  {
+   "t": "pre",
+   "text": "model = LinearRegression()\nmodel.fit(X_train, y_train)\n \nprint(\"Score:\", round(model.score(X_test, y_test), 2))"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Read what it learned"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 20"
+  },
+  {
+   "t": "pre",
+   "text": "print(\"Starting point:\", round(model.intercept_))\npd.Series(model.coef_, index=X.columns).round()"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "age · 249"
+  },
+  {
+   "t": "p",
+   "html": "Each extra year of age adds about $249 to the predicted bill, if everything else stays the same."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "bmi · 305"
+  },
+  {
+   "t": "p",
+   "html": "Each extra point of BMI adds about $305."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "children · 538"
+  },
+  {
+   "t": "p",
+   "html": "Each child on the policy adds about $538."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "smoker · 23,043"
+  },
+  {
+   "t": "p",
+   "html": "Smoking adds about $23,043. Same age, same BMI, same children; the only difference is smoking."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Starting point · −11,257"
+  },
+  {
+   "t": "p",
+   "html": "Where the sum starts before any inputs are added. Nobody is aged 0 with a BMI of 0, so don't read meaning into it. It's just where the line has to start to fit everyone else."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 21 · how far off is it, in dollars?"
+  },
+  {
+   "t": "pre",
+   "text": "from sklearn.metrics import mean_absolute_error\n \npredictions = model.predict(X_test)\nprint(\"Average miss in dollars:\", round(mean_absolute_error(y_test, predictions)))"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 22 · real against predicted"
+  },
+  {
+   "t": "pre",
+   "text": "plt.scatter(y_test, predictions)\nplt.plot([0, 60000], [0, 60000], color=\"black\")\nplt.xlabel(\"Real charges ($)\")\nplt.ylabel(\"Predicted charges ($)\")\nplt.show()"
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your turn: take one input away"
+  },
+  {
+   "t": "p",
+   "html": "Go back to cell 17 and take one name out of the X list, say <code>\"bmi\"</code>. Then run cells 17 and 19 again and write down the new score. Try each of the four in turn. Which one does the model miss most when it's gone? Put back all four when you're done."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 8 · about 10 minutes"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Now predict something"
+  },
+  {
+   "t": "p",
+   "html": "This is the bit the pricing manager actually asked for."
+  },
+  {
+   "t": "p",
+   "html": "A trained linear regression is just a sum. Here's the one your notebook learned, taken apart. Pick a customer or move the sliders, and watch the bill add up line by line."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Try a customer"
+  },
+  {
+   "t": "p",
+   "html": "The sliders stop at 18 and 64 because that's every age the data has. Outside that, the model is guessing blind."
+  },
+  {
+   "t": "eyebrow",
+   "html": "How the model adds it up"
+  },
+  {
+   "t": "pre",
+   "text": "Starting point\nwhere the line starts before any of the inputs\n−$11,257"
+  },
+  {
+   "t": "pre",
+   "text": "Age\n30 years × $249.19\n$7,476"
+  },
+  {
+   "t": "pre",
+   "text": "Smoker\nno, so nothing added\n$0"
+  },
+  {
+   "t": "pre",
+   "text": "new_person = pd.DataFrame({\n    \"age\": [30], \"bmi\": [25],\n    \"children\": [0], \"smoker\": [0],\n})\nmodel.predict(new_person).round()\narray([3851.])"
+  },
+  {
+   "t": "p",
+   "html": "That last line is what your notebook prints for this person. If yours differs by more than a dollar or two, something in your cleaning is different from mine."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Do it in your notebook"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Cell 23"
+  },
+  {
+   "t": "pre",
+   "text": "new_people = pd.DataFrame({\n    \"age\":      [30, 30, 55],\n    \"bmi\":      [25, 25, 32],\n    \"children\": [0, 0, 2],\n    \"smoker\":   [0, 1, 0],\n})\n \nmodel.predict(new_people).round()"
+  },
+  {
+   "t": "eyebrow",
+   "html": "Made-up people only"
+  },
+  {
+   "t": "p",
+   "html": "Not you, not your flatmate, not your mum. Health details are some of the most sensitive personal information there is, and a notebook you'll screenshot into a report is no place for them. That's true in this lab, and it's true at work."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Your three customers"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Change the numbers in cell 23 to three customers you make up. Make them different from each other.",
+    "Run it, and copy the predictions into the table in your report.",
+    "For each one, write whether the prediction looks sensible to you, and why. \"It seems high because…\" is fine."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Before you write it up"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "What it can’t tell you"
+  },
+  {
+   "t": "p",
+   "html": "A number with decimals looks more certain than it is. Your report needs a paragraph on this, so here's a head start."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "It learned from simulated American data"
+  },
+  {
+   "t": "p",
+   "html": "The textbook it comes from built these people from US Census figures. US dollars, US health system. It tells you nothing reliable about medical costs in New Zealand."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "It draws straight lines, and real life bends"
+  },
+  {
+   "t": "p",
+   "html": "Smokers with a BMI of 30 or more average $41,558. Smokers under 30 average $21,363. The two together cost far more than you'd get by adding them up separately, which is exactly what a straight-line model does. So it under-guesses those people. You saw them, under the line on the right of cell 22."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "It will happily predict nonsense"
+  },
+  {
+   "t": "p",
+   "html": "Below-zero bills for young, slim non-smokers. Any age outside 18 to 64 is a guess in the dark, and it won't warn you."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "It shows a link, not a cause"
+  },
+  {
+   "t": "p",
+   "html": "The model says smokers' bills are higher in this data. On its own, that doesn't prove smoking is the reason. Regression finds links. Proving causes takes more than one dataset and one model."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Should it be used at all?"
+  },
+  {
+   "t": "p",
+   "html": "We left out sex and region on purpose. Should an insurer price someone on their sex? On where they live? On their BMI? Countries answer this differently, and reasonable people disagree. Your report should give your view, and a reason for it."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Step 9 · the hand-in"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Write it up. Reply in Teams."
+  },
+  {
+   "t": "p",
+   "html": "Short and specific beats long and vague. I'd rather read 700 words that are yours than 2,000 that aren't."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Deadline passed"
+  },
+  {
+   "t": "p",
+   "html": "Friday 9 October 2026, 11:59 pm"
+  },
+  {
+   "t": "p",
+   "html": "New Zealand time. Clocks are on daylight saving by then."
+  },
+  {
+   "t": "p",
+   "html": "On your device's clock that's Friday, 9 October at 10:59 am (UTC)."
+  },
+  {
+   "t": "p",
+   "html": "The deadline has passed."
+  },
+  {
+   "t": "p",
+   "html": "Write it for the pricing manager from the start of the lab: someone smart who has never opened Python. Every number has to come from your own notebook, not from this page. If yours differ from mine, use yours and say why you think they differ."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "01 The dataset ~100 words Name it, link it, say who made it and what licence it uses. Rows, columns, and what each column means in your own words. One thing on the data card you would question.",
+    "02 Cleaning and filtering ~150 words Missing values, the duplicate and what you did with it, and why the smoker column had to change. Screenshot your cleaning cells.",
+    "03 What you noticed ~150 words Your coloured scatter chart, described in plain English. Average charges for smokers and non-smokers.",
+    "04 Your model ~200 words The inputs, both scores, the average miss, and each learned number as one plain sentence. There's a table for it in the template.",
+    "05 Your predictions ~150 words Three made-up customers, their predicted charges, and whether each looks sensible to you.",
+    "06 What it can't tell us ~150 words At least two limits. Then your view: should an insurer use smoking or BMI to set prices? Sex or region?",
+    "07 Screenshots at least 4 From your own notebook, with your name visible in its title: data loaded, cleaning, a chart, the score."
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>Length</strong> 600 to 1,000 words, plus your screenshots",
+    "<strong>Format</strong> PDF. In Word: File → Save As → PDF. A.docx is fine if PDF is a struggle.",
+    "<strong>File name</strong> <code>MBI806B-LR-Lab-YourName.pdf</code>",
+    "<strong>Post it</strong> As a <strong>reply under my lab announcement post</strong> in the class channel. Not a new post, and not a private message.",
+    "<strong>Due</strong> Friday 9 October 2026, 11:59 pm, New Zealand time"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Download the report template Word, with all seven headings and prompts in grey."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "html": "Replying to the post in Teams"
+  },
+  {
+   "t": "p",
+   "html": "The announcement post is in the class channel. Your report goes <strong>under</strong> it as a reply, so every report sits in one thread and we can all see the lab is done."
+  },
+  {
+   "t": "p",
+   "html": "Drawn for this lab · the layout of a Teams channel, simplified"
+  },
+  {
+   "t": "h",
+   "level": 5,
+   "html": "Teams"
+  },
+  {
+   "t": "p",
+   "html": "<strong># General</strong> Posts · Files · Notes New post"
+  },
+  {
+   "t": "p",
+   "html": "Open Microsoft <strong>Teams</strong> and click <strong>Teams</strong> on the left, then your <strong>MBI806B</strong> class team."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Before you press Send"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Your name is in your notebook's title and at the top of the report.",
+    "Every number in the report came from your own notebook.",
+    "At least four screenshots.",
+    "Saved as a PDF called <code>MBI806B-LR-Lab-YourName.pdf</code>, with your name in place of YourName.",
+    "Posted as a <strong>reply under my announcement post</strong> in Teams, with one line saying what it is."
+   ]
+  },
+  {
+   "t": "eyebrow",
+   "html": "Quick quiz"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Five questions"
+  },
+  {
+   "t": "p",
+   "html": "Nothing is saved and nobody sees it. Read why the wrong answers are wrong. That's the useful part."
+  },
+  {
+   "t": "p",
+   "html": "Kaggle said the smoker column was 100% \"mismatched\". What was actually going on?"
+  },
+  {
+   "t": "eyebrow",
+   "html": "What this lesson said"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Six things to take away"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "01 <strong>Read the data card first.</strong> This one turned out to be simulated American data with a column description that contradicts itself. You only know because you read it.",
+    "02 <strong>Check, even when it looks clean.</strong> No missing values, but one duplicate row and a text column the model couldn’t use.",
+    "03 <strong>Look before you model.</strong> The three bands told you smoking mattered before any model did.",
+    "04 <strong>Test on people the model hasn’t seen.</strong> Hold back 20%. Otherwise every model looks brilliant.",
+    "05 <strong>A model is a sum you can read.</strong> $249 a year, $305 a BMI point, $538 a child, $23,043 for smoking. That’s a sentence you can say in a meeting.",
+    "06 <strong>Say what it can’t do.</strong> Straight lines, simulated US data, bills below zero. Saying so is part of the job, not an admission of failure."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Data: Miri Choi, Medical Cost Personal Datasets, Kaggle, Open Database License; originally from Brett Lantz, Machine Learning with R (Packt). Screenshots of Kaggle and Google Colab taken October 2026."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Stuck?"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "When it goes wrong"
+  },
+  {
+   "t": "p",
+   "html": "These come up every time I run this lab. None of them mean you're bad at this."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "FileNotFoundError: insurance.csv"
+  },
+  {
+   "t": "p",
+   "html": "Colab can't see the file. Open the Files panel. If it isn't listed, upload it again: Colab wipes uploads whenever the session disconnects, for example after you've been away for a while. Check the spelling too. It's all lower case."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "I uploaded archive.zip by mistake"
+  },
+  {
+   "t": "p",
+   "html": "You'll actually get away with it. <code>pd.read_csv(\"archive.zip\")</code> works, because there's only one file inside. Better to unzip and upload the CSV, though, so you know what you're working with."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "NameError: name 'df' is not defined"
+  },
+  {
+   "t": "p",
+   "html": "Colab has forgotten your earlier cells. That happens after a disconnect, or if you run cells out of order. Click <strong>Runtime</strong>, then <strong>Run all</strong>."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "The smoker column is suddenly all NaN"
+  },
+  {
+   "t": "p",
+   "html": "You ran the <code>.map(...)</code> cell twice. The first run turned yes/no into 1/0. The second run went looking for \"yes\" and \"no\", found none, and gave up. Click <strong>Runtime → Run all</strong> to start clean."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "KeyError: 'Smoker'"
+  },
+  {
+   "t": "p",
+   "html": "Column names are case-sensitive. It's <code>smoker</code>, all lower case. Copy names exactly as they appear in <code>df.head()</code>."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "My numbers are slightly different from yours"
+  },
+  {
+   "t": "p",
+   "html": "Check you have 1,337 rows after dropping the duplicate, and that you used <code>random_state=42</code>. A different shuffle means different test people and slightly different scores. That isn't wrong, but say so in your report."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Kaggle won't let me download"
+  },
+  {
+   "t": "p",
+   "html": "You need to be signed in. Sign in with Google, then click Download again."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Still stuck"
+  },
+  {
+   "t": "p",
+   "html": "Reply under the announcement post in Teams, or message me, with a screenshot of the whole error, top to bottom. \"It doesn't work\" I can't do much with. A screenshot I can usually sort in a minute."
+  },
+  {
+   "t": "h",
+   "level": 4,
+   "html": "Completely lost?"
+  },
+  {
+   "t": "p",
+   "html": "Here's my finished notebook. Download it, then in Colab choose <strong>File → Upload notebook</strong>. Compare it with yours cell by cell. Don't hand in mine: your report needs screenshots of your own notebook, with your name on it, and I can tell."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Links"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Everything in one place"
+  },
+  {
+   "t": "p",
+   "html": "The dataset and Colab are the two you'll open most."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Medical Cost Personal Datasets, on Kaggle The dataset. Miri Choi, Open Database License.",
+    "Google Colab Where every step of the lab happens. Free, nothing to install.",
+    "Report template (Word) The seven headings, with prompts. Fill it in, save as PDF.",
+    "The finished notebook Only if you’re stuck. In Colab: File → Upload notebook.",
+    "Setting up Python If Colab is new to you, do this five-minute lesson first.",
+    "Three ways to predict things The lesson before this one: linear regression with no maths.",
+    "scikit-learn: LinearRegression The official page for the model you used, for when you want more."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Kaggle home: kaggle.com. When you've done this one, try the same nine steps on another dataset you find yourself. That's the real test."
+  },
+  {
+   "t": "eyebrow",
+   "html": "Your lecturer"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "html": "Do it yourself, even when it's slow."
+  },
+  {
+   "t": "p",
+   "html": "The first time through, every step feels fiddly. The second time, it's twenty minutes. What you're really learning today isn't pandas or scikit-learn. It's the habit: read the label, check the data, look before you model, test it fairly, and say what it can't do. That habit is what gets you trusted with the important numbers."
+  },
+  {
+   "t": "p",
+   "html": "Yasas Sri Wickramasinghe MBI806B lecturer"
+  }
+ ]
+}

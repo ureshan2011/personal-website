@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ER diagram tutorial | MBI802 Lesson</title>
+<meta name="author" content="Yasas Sri Wickramasinghe"/>
+<meta name="description" content="Six practice tasks for students new to ER diagrams: three simple and three moderate, based on a bank, a university, a hospital and an online shop (including…"/>
+<link rel="icon" href="../assets/images/icons/favicon.png"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="theme-color" content="#2f6bff"/>
+<link rel="canonical" href="https://www.yasassri.me/lessons/er-first-steps.html"/>
+<link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Dr. Yasas Sri Wickramasinghe"/>
+<meta property="og:title" content="ER diagram tutorial | MBI802 Lesson"/>
+<meta property="og:description" content="Six practice tasks for students new to ER diagrams: three simple and three moderate, based on a bank, a university, a hospital and an online shop (including…"/>
+<meta property="og:url" content="https://www.yasassri.me/lessons/er-first-steps.html"/>
+<meta property="og:image" content="https://www.yasassri.me/assets/images/lessons/er-first-steps-1280.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@sri_yasas"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://www.yasassri.me/lessons/er-first-steps.html#lesson",
+  "name": "ER diagram tutorial",
+  "description": "Six practice tasks for students new to ER diagrams: three simple and three moderate, based on a bank, a university, a hospital and an online shop (including total and partial participation). Identify the entities, attributes and relationships, draw the diagram in Chen's notation, then check the answers. Includes a printable tutorial and a separate answers PDF.",
+  "url": "https://www.yasassri.me/lessons/er-first-steps.html",
+  "image": "https://www.yasassri.me/assets/images/lessons/er-first-steps-1280.webp",
+  "learningResourceType": "Practice",
+  "educationalLevel": "Postgraduate (NZQF Level 8)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "timeRequired": "PT9M",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.yasassri.me/#yasas",
+    "name": "Dr. Yasas Sri Wickramasinghe",
+    "url": "https://www.yasassri.me/"
+  },
+  "isPartOf": [
+    {
+      "@type": "Course",
+      "name": "Database Management Systems",
+      "courseCode": "MBI802",
+      "description": "From a spreadsheet that contradicts itself to a normalised database you can query.",
+      "url": "https://www.yasassri.me/lessons.html#mbi802",
+      "provider": {
+        "@type": "Person",
+        "@id": "https://www.yasassri.me/#yasas",
+        "name": "Dr. Yasas Sri Wickramasinghe"
+      }
+    }
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.yasassri.me/lessons/er-first-steps.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.yasassri.me/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Teaching",
+      "item": "https://www.yasassri.me/teaching.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Lessons",
+      "item": "https://www.yasassri.me/lessons.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "MBI802",
+      "item": "https://www.yasassri.me/lessons.html#mbi802"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "ER diagram tutorial",
+      "item": "https://www.yasassri.me/lessons/er-first-steps.html"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="../assets/css/fonts.css" rel="stylesheet"/>
+<link href="../assets/css/fonts-newsreader.css" rel="stylesheet"/>
+<link href="../assets/css/redesign.css" rel="stylesheet"/>
+<link href="../assets/css/lesson-page.css" rel="stylesheet"/>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N2BH0F6SNE');
+</script>
+</head>
+<body class="lp-page">
+
+<div class="progress-bar"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">Yasas Sri <em>Wickramasinghe</em></a>
+    <div class="nav-links">
+      <a href="../research.html">Research</a>
+      <a class="active" href="../teaching.html">Teaching</a>
+      <a href="../students.html">Students</a>
+      <a href="../products.html">Products</a>
+      <a href="../news.html">News</a>
+      <a href="../blogs.html">Writing</a>
+      <a href="../about.html">About</a>
+      <a href="../app/#/">Platform <span class="nav-badge">New</span></a>
+      <a href="../contact.html">Contact</a>
+      <a class="btn btn-solid" href="../work-with-me.html">Work With Me <span class="arrow">→</span></a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="../index.html"><span class="idx">01</span>Home</a>
+  <a href="../work-with-me.html"><span class="idx">02</span>Work With Me</a>
+  <a href="../speaking.html"><span class="idx">03</span>Speaking</a>
+  <a href="../research.html"><span class="idx">04</span>Research</a>
+  <a class="active" href="../teaching.html"><span class="idx">05</span>Teaching</a>
+  <a href="../students.html"><span class="idx">06</span>Students</a>
+  <a href="../products.html"><span class="idx">07</span>Products</a>
+  <a href="../news.html"><span class="idx">08</span>News</a>
+  <a href="../blogs.html"><span class="idx">09</span>Writing</a>
+  <a href="../about.html"><span class="idx">10</span>About</a>
+  <a href="../app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
+  <a href="../contact.html"><span class="idx">12</span>Contact</a>
+  <a href="../cv/"><span class="idx">13</span>Curriculum Vitae</a>
+</div>
+
+<main>
+
+<header class="lp-hero" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+  <div class="container lp-hero-grid">
+    <div>
+      <nav class="lp-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../teaching.html">Teaching</a><span aria-hidden="true">/</span><a href="../lessons.html">Lessons</a><span aria-hidden="true">/</span><a href="../lessons.html#mbi802">MBI802</a><span aria-hidden="true">/</span><span aria-current="page">ER diagram tutorial</span></nav>
+      <div class="lp-tags"><a class="lp-tag lp-tag--course" href="../lessons.html#mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">MBI802</a><span class="lp-tag">Practice</span></div>
+      <h1>ER diagram tutorial</h1>
+      <p class="lp-lead">Six practice tasks for students new to ER diagrams: three simple and three moderate, based on a bank, a university, a hospital and an online shop (including total and partial participation). Identify the entities, attributes and relationships, draw the diagram in Chen's notation, then check the answers. Includes a printable tutorial and a separate answers PDF.</p>
+      <div class="lp-facts"><span><b>Database Management Systems</b></span><span>9 min read</span><span>Free, no login</span></div>
+      <div class="lp-actions">
+        <a class="btn btn-solid lp-go" href="https://ureshan2011.github.io/thisisnotalms/#/er-first-steps" target="_blank" rel="noopener">Open the interactive lesson <span class="arrow">↗</span></a>
+        <a class="btn" href="#lesson">Read it here <span class="arrow">↓</span></a>
+      </div>
+    </div>
+    <a class="lp-window" href="https://ureshan2011.github.io/thisisnotalms/#/er-first-steps" target="_blank" rel="noopener" aria-label="Open ER diagram tutorial on the lessons site">
+      <span class="lp-window-bar"><i></i><i></i><i></i><span>MBI802 · ER diagram tutorial</span></span>
+      <img src="../assets/images/lessons/er-first-steps-640.webp" srcset="../assets/images/lessons/er-first-steps-640.webp 640w, ../assets/images/lessons/er-first-steps-1280.webp 1280w" sizes="(max-width: 980px) 92vw, 520px" width="640" height="400" alt="The first screen of ER diagram tutorial" fetchpriority="high" decoding="async"/>
+    </a>
+  </div>
+</header>
+
+<div class="lp-body" id="lesson" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+  <div class="container lp-layout">
+    <aside class="lp-toc" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <p class="lp-toc-title">On this page</p>
+        <ol><li><a href="#chen-s-notation">Chen’s notation</a></li><li><a href="#how-to-draw-an-er-diagram">How to draw an ER diagram</a></li><li><a href="#customers-and-accounts">Customers and accounts</a></li><li><a href="#students-and-clubs">Students and clubs</a></li><li><a href="#wards-nurses-doctors-and-patients">Wards, nurses, doctors and patients</a></li><li><a href="#branches-employees-and-joint-accounts">Branches, employees and joint accounts</a></li><li><a href="#courses-lecturers-and-assignments">Courses, lecturers and assignments</a></li><li><a href="#customers-and-purchases">Customers and purchases</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#check-your-understanding">Check your understanding</a></li><li><a href="#key-points">Key points</a></li><li><a href="#more-practice">More practice.</a></li></ol>
+      </details>
+      <a class="lp-toc-go" href="https://ureshan2011.github.io/thisisnotalms/#/er-first-steps" target="_blank" rel="noopener">Open the interactive lesson ↗</a>
+    </aside>
+    <article class="lp-article">
+      <p class="lp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>This is the written version of ER diagram tutorial, taken from the lesson itself. The simulations, drag-and-drop activities and quizzes only work in <a href="https://ureshan2011.github.io/thisisnotalms/#/er-first-steps" target="_blank" rel="noopener">the interactive lesson</a>.</span></p>
+      <div class="lp-prose">
+<p>An ER diagram shows the data an organisation needs to store and how it is connected. This tutorial has six tasks: three simple ones and three moderate ones. For each task, read the scenario, answer the questions and draw the diagram on paper. Then check your work against the answer.</p>
+<p>Time <strong>about 90 minutes</strong> Before this <strong>the ER diagrams lesson</strong> You need <strong>paper and a pencil</strong></p>
+<p class="lp-label">After this tutorial you should be able to</p>
+<ul><li>Identify the entities in a scenario</li><li>List the attributes of each entity and choose the key</li><li>Identify the relationships and their cardinality</li><li>Draw an ER diagram using Chen’s notation</li><li>Use the correct naming conventions</li></ul>
+<p class="lp-label">Printable version</p>
+<p>The same six tasks as a PDF you can print and write on. The answers are in a separate PDF, so you can try the tasks first.</p>
+<p>Download tutorial (PDF) Download answers (PDF)</p>
+<p class="lp-label">Before you start</p>
+<p>Most people find their first ER diagram difficult, so don’t worry if yours takes a few attempts. You will probably move things around and redraw parts of it. Work slowly and check one part at a time.</p>
+<h2 id="chen-s-notation"><span class="lp-kicker">Part 1</span>Chen’s notation</h2>
+<p>These four shapes are all you need for this tutorial. Each shape has one purpose.</p>
+<h3>Entity · rectangle</h3>
+<p>A person, place, thing or event that the organisation stores data about. Each entity becomes a table.</p>
+<p>In the scenario Usually a noun, such as customer or course.</p>
+<h3>Attribute · ellipse</h3>
+<p>One piece of information about an entity. Each attribute becomes a column.</p>
+<p>In the scenario Often follows “each customer has a…”.</p>
+<h3>Key attribute · ellipse, name underlined</h3>
+<p>An attribute whose value is different for every instance. It becomes the primary key.</p>
+<p>In the scenario Often an ID, a number or a code.</p>
+<h3>Relationship · diamond</h3>
+<p>Shows how two entities are connected.</p>
+<p>In the scenario Usually a verb, such as owns, joins or teaches.</p>
+<p>Lines connect the shapes. Each attribute is connected to its entity, and each relationship is connected to the two entities it links.</p>
+<h3>Naming conventions</h3>
+<p>Later in the course, each entity becomes a table and each attribute becomes a column. Using the same naming rules now makes that step easier. We use these rules for every diagram in MBI802.</p>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Shape</th><th>Rule</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody><tr><td>Entity</td><td>Singular noun in capitals. Use _ between words.</td><td>CUSTOMER, ID_CARD</td><td>Customers, customer</td></tr><tr><td>Relationship</td><td>Verb in capitals. Use _ between words.</td><td>OWNS, WORKS_IN</td><td>Ownership, works in</td></tr><tr><td>Attribute</td><td>No spaces. Start each word with a capital letter.</td><td>FirstName, DateOfBirth</td><td>first name, DOB, fname</td></tr><tr><td>Key attribute</td><td>Same as an attribute, with the name underlined. Usually ends in ID, Number or Code.</td><td>CustomerID</td><td>id, Cust_No</td></tr></tbody></table></div>
+<h2 id="how-to-draw-an-er-diagram"><span class="lp-kicker">Part 2</span>How to draw an ER diagram</h2>
+<p>Follow these steps for each task.</p>
+<ol><li>1 Read the scenario. Read it once to understand it. Then read it again and mark the important words.</li><li>2 Find the entities. Look for nouns that the organisation stores data about. Do not include the organisation itself.</li><li>3 List the attributes. Write down the facts stored about each entity. Choose the key attribute: the one that is unique for each instance.</li><li>4 Find the relationships. Look for verbs that connect two entities. Write each one as ENTITY VERB ENTITY, for example CUSTOMER OWNS ACCOUNT.</li><li>5 Work out the cardinality and draw. Use the two questions below for each relationship. Draw the entities first, then the relationships, then the attributes.</li></ol>
+<h3><span class="lp-kicker">Step 5 in detail</span>Finding the cardinality</h3>
+<p>For each relationship, ask one question from each side.</p>
+<ul><li><strong>One CUSTOMER can own how many ACCOUNTs?</strong> Many</li><li><strong>One ACCOUNT is owned by how many CUSTOMERs?</strong> One</li></ul>
+<div class="lp-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Both answers are “one”</th><th>1:1</th></tr></thead><tbody><tr><td>One answer is “one” and the other is “many”</td><td>1:N</td></tr><tr><td>Both answers are “many”</td><td>M:N</td></tr></tbody></table></div>
+<p><strong>Where the numbers go.</strong> Write each number next to the entity it counts. A customer has many accounts, so N goes next to ACCOUNT. An account has one customer, so 1 goes next to CUSTOMER.</p>
+<h2 id="customers-and-accounts"><span class="lp-kicker">Task 1 of 6 · Simple · Bank</span>Customers and accounts</h2>
+<p>Two entities and one relationship. The other tasks follow the same steps.</p>
+<p>Simple Bank About 10 minutes</p>
+<p class="lp-label">Scenario</p>
+<p>Mere runs a small community bank in Hamilton. She keeps all her records in a paper notebook and wants to move them into a database.</p>
+<p>The bank has customers. For each customer, Mere records a customer ID, first name, last name and phone number. Each customer has a different customer ID.</p>
+<p>Customers open accounts. Each account has an account number, an account type (savings or everyday) and a balance. Each account has a different account number.</p>
+<p>A customer owns one or more accounts. Each account belongs to only one customer.</p>
+<p class="lp-label">Questions</p>
+<ol><li>1 List the entities. There are two.</li><li>2 List the attributes of each entity and identify the key attribute.</li><li>3 Identify the relationship and its cardinality.</li><li>4 Draw the ER diagram using Chen’s notation.</li></ol>
+<p>Work on paper first, then check the answer below.</p>
+<h3><span class="lp-kicker">Answer</span>Check one part at a time</h3>
+<p>When you have finished, check your answer one part at a time, starting with the entities.</p>
+<h2 id="students-and-clubs"><span class="lp-kicker">Task 2 of 6 · Simple · University</span>Students and clubs</h2>
+<p>Two entities and a many-to-many relationship. One attribute belongs to the relationship.</p>
+<p>Simple University About 10 minutes</p>
+<p>Sione works in the student centre at Southfield University. He looks after the student clubs, such as the chess club, the hiking club and the cooking club.</p>
+<p>Each student has a student ID, first name, last name and email. Each club has a club ID, club name and meeting day.</p>
+<p>A student can join many clubs, and a club has many students. Sione also wants to record the date each student joined each club.</p>
+<ol><li>1 List the entities.</li><li>2 List the attributes of each entity and identify the key attribute.</li><li>3 Identify the relationship and its cardinality.</li><li>4 Decide where the join date belongs.</li><li>5 Draw the ER diagram using Chen’s notation.</li></ol>
+<p class="lp-label">Attributes on a relationship</p>
+<p>Some facts do not belong to either entity on its own. The join date is one of them. A student in three clubs has three different join dates, and a club has a different join date for each member. The date only makes sense for one student and one club together, so it is connected to the relationship diamond.</p>
+<h2 id="wards-nurses-doctors-and-patients"><span class="lp-kicker">Task 3 of 6 · Moderate · Hospital</span>Wards, nurses, doctors and patients</h2>
+<p>Four entities and three relationships. Work on one relationship at a time.</p>
+<p>Moderate Hospital About 20 minutes</p>
+<p>Priya is a charge nurse at Riverside Hospital. The hospital tracks patients on whiteboards, and Priya has been asked to help design a database.</p>
+<p>The hospital has wards. Each ward has a ward number, ward name and number of beds.</p>
+<p>Patients stay in wards. Each patient stays in one ward, and a ward has many patients. For each patient, the hospital records a patient ID, first name, last name and date of birth.</p>
+<p>Nurses work in wards. Each nurse works in one ward, and a ward has many nurses. A nurse has a nurse ID, first name, last name and shift (day or night).</p>
+<p>Doctors treat patients. A doctor treats many patients, and a patient can be treated by many doctors. A doctor has a doctor ID, first name, last name and specialty. Each time a doctor treats a patient, the hospital records the treatment date and the diagnosis.</p>
+<ol><li>1 List the entities. There are four.</li><li>2 List the attributes of each entity and identify the key attributes.</li><li>3 Identify the three relationships and the cardinality of each.</li><li>4 Which relationship has its own attributes?</li><li>5 Draw the ER diagram using Chen’s notation.</li></ol>
+<h2 id="branches-employees-and-joint-accounts"><span class="lp-kicker">Task 4 of 6 · Moderate · Bank</span>Branches, employees and joint accounts</h2>
+<p>The bank from Task 1 with new rules. Two entities are connected by two different relationships.</p>
+<p>Moderate Bank About 25 minutes</p>
+<p>This task uses Mere’s bank from Task 1. The bank now has three branches and needs a larger database.</p>
+<p>The bank has branches. Each branch has a branch code, branch name and city.</p>
+<p>Customers have a customer ID, first name, last name and phone number, as before. Accounts have an account number, account type and balance.</p>
+<p>One rule has changed. The bank now offers joint accounts, so a customer can own many accounts and an account can be owned by more than one customer. For example, two partners can share one account. The bank records the date each customer was added to an account.</p>
+<p>Each account is opened at one branch. A branch holds many accounts.</p>
+<p>The bank also has employees. Each employee has an employee ID, first name, last name and job title. Each employee works at one branch, and a branch has many employees. Each branch is managed by one employee, and an employee can manage only one branch.</p>
+<ol><li>1 List the entities. There are four.</li><li>2 List the attributes of each entity and identify the key attributes.</li><li>3 Identify the four relationships and the cardinality of each.</li><li>4 In Task 1, OWNS was 1:N. What is it now, and why?</li><li>5 EMPLOYEE and BRANCH are connected in two ways. Show both relationships.</li><li>6 Draw the ER diagram using Chen’s notation.</li></ol>
+<h2 id="courses-lecturers-and-assignments"><span class="lp-kicker">Task 5 of 6 · Moderate · University</span>Courses, lecturers and assignments</h2>
+<p>Four entities and four relationships. Three attributes belong to relationships.</p>
+<p>Moderate University About 25 minutes</p>
+<p>Dr Aroha Ngata teaches database design at Southfield University. She wants a database for her courses and their assignments.</p>
+<p>Each lecturer has a staff ID, first name, last name and email. A lecturer teaches many courses, and each course is taught by one lecturer.</p>
+<p>Each course has a course code, title and number of credits.</p>
+<p>Each student has a student ID, first name, last name and email. A student takes many courses, and a course has many students. Each student receives a grade for each course they take.</p>
+<p>Each course sets several assignments, and each assignment belongs to one course. An assignment has an assignment ID, title, due date and weight (the percentage it counts towards the course).</p>
+<p>Students submit assignments. A student submits many assignments, and each assignment is submitted by many students. For each submission, the university records the date submitted and the mark.</p>
+<ol><li>1 List the entities. There are four.</li><li>2 List the attributes of each entity and identify the key attributes.</li><li>3 Identify the four relationships and the cardinality of each.</li><li>4 Which relationships have their own attributes?</li><li>5 Draw the ER diagram using Chen’s notation.</li></ol>
+<h2 id="customers-and-purchases"><span class="lp-kicker">Task 6 of 6 · Simple · Online shop</span>Customers and purchases</h2>
+<p>A very small scenario about one new idea: must every instance take part in the relationship?</p>
+<p>Simple Online shop About 5 minutes</p>
+<p>Hemi sells handmade candles online. Each customer has a customer ID and a name. Each purchase has a purchase number and a purchase date.</p>
+<p>A customer makes purchases, and can make many. A customer can register on the website before buying anything. Every purchase must be made by exactly one customer.</p>
+<ol><li>1 List the entities and the attributes of each, and identify the key attributes.</li><li>2 Identify the relationship and its cardinality.</li><li>3 Must every CUSTOMER take part in the relationship? Must every PURCHASE? Decide whether each side is total or partial.</li><li>4 Draw the ER diagram using Chen’s notation. Show total participation with a double line.</li></ol>
+<p class="lp-label">Participation: total and partial</p>
+<p>Cardinality counts how many. Participation asks whether an entity must take part at all. Total participation means every instance must be in the relationship, so it is drawn with a double line. Partial participation means some instances may not be in it, so it is drawn with a single line. Ask the question for each entity separately.</p>
+<h2 id="common-mistakes"><span class="lp-kicker">Part 3</span>Common mistakes</h2>
+<p>These come up often in first ER diagrams. Select a card to see how to fix it.</p>
+<h2 id="check-your-understanding"><span class="lp-kicker">Part 4</span>Check your understanding</h2>
+<p>Seven questions. Nothing is saved or marked. Read the explanation after each answer.</p>
+<p>Which name follows the naming rules for an entity?</p>
+<h2 id="key-points"><span class="lp-kicker">What this lesson said</span>Key points</h2>
+<ul><li>01 <strong>Entities are rectangles.</strong> Use a singular noun in capitals. Do not draw the organisation itself.</li><li>02 <strong>Attributes are ellipses.</strong> Each one is a single fact connected to its entity. The key is underlined.</li><li>03 <strong>Relationships are diamonds.</strong> Use a verb in capitals and connect it to the two entities.</li><li>04 <strong>Ask two questions for each relationship.</strong> One from each side. Write each number next to the entity it counts.</li><li>05 <strong>Some attributes belong to a relationship.</strong> If a fact needs both entities to make sense, connect it to the diamond.</li><li>06 <strong>Use the rules in the scenario.</strong> The same two entities can be 1:N in one scenario and M:N in another.</li></ul>
+<h2 id="more-practice"><span class="lp-kicker">Next steps</span>More practice.</h2>
+<p>Your diagrams may be laid out differently from the answers. That is fine if they have the same entities, keys, relationships and cardinalities. Bring any questions to class.</p>
+<p>ER diagrams in practice Review the ER diagrams lesson</p>
+<p>Yasas Sri Wickramasinghe, MBI802 lecturer</p>
+      </div>
+      <nav class="lp-pager" aria-label="More in this course"><a class="is-prev" href="../app/lessons/er-diagrams.html"><small>Previous lesson</small><b>ER diagrams</b></a><a class="is-next" href="../app/lessons/er-activities.html"><small>Next lesson</small><b>ER diagrams in practice</b></a></nav>
+    </article>
+  </div>
+</div>
+
+<section class="lp-cta">
+  <div class="container lp-section lp-cta-inner" style="border:0">
+    <div>
+      <h2>Now try the real thing.</h2>
+      <p>Everything above is on one page so you can read it anywhere. The lesson itself runs in your browser: no login, no install.</p>
+    </div>
+    <div class="lp-actions" style="margin-top:0">
+      <a class="btn btn-solid lp-go" href="https://ureshan2011.github.io/thisisnotalms/#/er-first-steps" target="_blank" rel="noopener" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">Open the interactive lesson <span class="arrow">↗</span></a>
+      <a class="btn" href="../lessons.html">All lessons <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section soft" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+  <div class="container">
+    <div class="lp-section-head"><h2>More from MBI802, Database Management Systems</h2></div>
+    <div class="lp-cards">
+        <a class="lp-card" href="../lessons/intro-to-dbms.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/intro-to-dbms-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Lesson</span>
+            <span class="lp-card-title">Introduction to DBMS</span>
+            <span class="lp-card-blurb">Break a hospital's spreadsheet and watch it contradict itself, turn a bare number into information, then read the full eight-lesson outline with a preview of the material. Nothing to install.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/mysql-setup.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/mysql-setup-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Video</span>
+            <span class="lp-card-title">Setting up MySQL</span>
+            <span class="lp-card-blurb">Two short guide videos — one for MacOS, one for Windows — so your MySQL client and Workbench are installed and ready before the first hands-on class.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../app/lessons/sql-programming.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/sql-programming-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Lesson</span>
+            <span class="lp-card-title">Introduction to SQL with MySQL</span>
+            <span class="lp-card-blurb">The language databases actually speak. Create a database, build a table, insert real rows, then ask it questions — one interactive slide at a time.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="https://ureshan2011.github.io/thisisnotalms/#/sql-sandbox" target="_blank" rel="noopener" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/sql-sandbox-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Practice</span>
+            <span class="lp-card-title">SQL Sandbox</span>
+            <span class="lp-card-blurb">Real SQL in your browser, on a phone or a laptop, with nothing to install. Eight short levels take you from zero to building a database on your own; eight challenges test anyone who thinks they already know it. Type your student ID once and your progress is saved.</span>
+            <span class="lp-card-cta">Open on the lessons site ↗</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../app/lessons/database-concepts.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/database-concepts-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Lesson</span>
+            <span class="lp-card-title">Advanced database concepts</span>
+            <span class="lp-card-blurb">One table, built up step by step: add a column, change a data type, set a primary key and auto-number it, back it up and restore it, then ORDER BY and count it. Finishes with a safe look at SQL injection.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+        <a class="lp-card" href="../lessons/web-architecture.html" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <span class="lp-card-media"><img src="../assets/images/lessons/web-architecture-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
+          <span class="lp-card-body">
+            <span class="lp-card-meta">MBI802 · Lesson</span>
+            <span class="lp-card-title">Client, server and databases</span>
+            <span class="lp-card-blurb">How a website actually works, for absolute beginners. Sort jobs between the two computers, then follow one search all the way to the database and back — watching the server run the SQL as it goes. Ends in a safe attack lab.</span>
+            <span class="lp-card-cta">Read the lesson →</span>
+          </span>
+        </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
+      <div class="footer-copy">&copy; <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter/X</a>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/premium.js"></script>
+<script src="../assets/js/hunt.js" defer></script>
+<script src="../assets/js/lesson-page.js" defer></script>
+</body>
+</html>
