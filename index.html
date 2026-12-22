@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/images/icons/favicon.png"/>
 <meta name="keywords" content="Yasas Sri Wickramasinghe, augmented reality researcher, AR researcher, augmented reality lecturer, AR lecturer, spatial computing, extended reality, XR researcher, human-computer interaction, HCI, location-based AR, immersive technology, virtual reality, mixed reality, HIT Lab NZ, University of Canterbury"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
-<meta name="theme-color" content="#4b6bff"/>
+<meta name="theme-color" content="#efe9df"/>
 <link rel="canonical" href="https://www.yasassri.me/"/>
 <link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
 <!-- Open Graph -->
@@ -225,9 +225,7 @@
   ]
 }
 </script>
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
-<link href="assets/css/fonts.css" rel="stylesheet"/>
-<link href="assets/css/fonts-newsreader.css" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
 <link href="assets/css/redesign.css" rel="stylesheet"/>
 <link href="assets/css/cover.css" rel="stylesheet"/>
 <link rel="preload" href="assets/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
@@ -244,8 +242,6 @@
 </script>
 </head>
 <body class="cover-home">
-
-<div class="progress-bar"></div>
 
 <!-- ISLAND — the home page's header. A floating ink pill (after the ICT Campus
      pill nav) that behaves like a Dynamic Island: it greets, shows what's
@@ -271,7 +267,7 @@
       </div>
 
       <!-- 3. the nav -->
-      <nav class="isl-panel isl-p-nav" data-panel="nav" aria-label="Main">
+      <nav class="isl-panel isl-p-nav is-on" data-panel="nav" aria-label="Main">
         <a class="isl-name" href="#top">Yasas Sri</a>
         <span class="isl-links">
           <a href="teaching.html">Teaching</a>
@@ -321,231 +317,291 @@
 </div>
 
 
-<!-- COVER STORY — editorial magazine hero. Animations live in assets/js/cover.js
-     (load-in, scroll parallax); styles in assets/css/cover.css. Everything is
-     readable and usable with JS off or prefers-reduced-motion. -->
-<header class="cv" id="top" data-cv>
-  <div class="cv-wrap">
-    <h1 class="cv-mast" data-cv-mast>
-      <span class="vh">Dr. Yasas Sri Wickramasinghe: senior lecturer, software engineer and AR researcher</span>
-      <span class="cv-mast-word" aria-hidden="true" data-cv-letters>YASAS<b>.</b>SRI</span>
-    </h1>
-
-    <div class="cv-issue" data-cv-rule>
-      <span>Senior lecturer · Software engineer · AR researcher</span>
-      <span class="cv-issue-mid"></span>
-      <span><span class="cv-issue-place">Christchurch, New Zealand · </span>2026</span>
+<!-- THE HOMEPAGE — one system from cover to back page: paper, ink and vermilion,
+     Gloock for display and Instrument Sans for everything else, square corners,
+     hairline lists and full-bleed photos. Styles: assets/css/cover.css.
+     Motion: assets/js/cover.js. Everything reads with JS off or reduced motion. -->
+<header class="m-cover" id="top" data-cv>
+  <h1 class="m-mast" data-cv-mast>
+    <span class="vh">Dr. Yasas Sri Wickramasinghe: senior lecturer, software engineer and AR researcher</span>
+    <span class="m-mast-word" aria-hidden="true" data-cv-letters>YASAS.SRI</span>
+  </h1>
+  <picture class="m-face" data-cv-face>
+    <source srcset="assets/images/home/cover-portrait-600.webp 600w, assets/images/home/cover-portrait.webp 881w" sizes="(max-width: 900px) 88vw, 560px" type="image/webp"/>
+    <img src="assets/images/home/cover-portrait.webp" alt="Portrait of Dr. Yasas Sri Wickramasinghe" width="881" height="1241" fetchpriority="high" decoding="async"/>
+  </picture>
+  <div class="m-cover-l">
+    <p class="m-cover-role">Senior lecturer, software engineer and AR researcher.</p>
+    <p>I teach at Yoobee College and I'm a postdoctoral researcher at HIT Lab NZ, University of Canterbury, in Christchurch, New Zealand.</p>
+    <div class="m-acts">
+      <a class="btn btn-solid" href="lessons.html">Try a free lesson</a>
+      <a class="btn" href="speaking.html">Invite me to speak</a>
     </div>
-
-    <div class="cv-stage">
-      <div class="cv-partner" data-cv-depth="0.10">
-        <span>Postdoctoral researcher<br/>HIT Lab NZ, University of Canterbury</span>
-      </div>
-
-      <picture class="cv-face" data-cv-face>
-        <source srcset="assets/images/home/cover-portrait-600.webp 600w, assets/images/home/cover-portrait.webp 881w" sizes="(max-width: 900px) 88vw, 560px" type="image/webp"/>
-        <img src="assets/images/home/cover-portrait.webp" alt="Portrait of Dr. Yasas Sri Wickramasinghe" width="881" height="1241" fetchpriority="high" decoding="async"/>
-      </picture>
-
-      <a class="cv-sticker" href="lessons.html" data-cv-sticker>
-        <span><b>40</b>free lessons</span>
-      </a>
-
-      <div class="cv-lines cv-lines--l" data-cv-depth="0.16">
-        <a class="cv-cl cv-cl--huge" href="teaching.html#supervision">
-          <b><span data-cv-count="50">50</span>+</b>
-          <p>master's theses I've supervised so far.</p>
-        </a>
-        <a class="cv-cl" href="about.html">
-          <small>Teaching</small>
-          <b>Databases, IT project management and information systems</b>
-        </a>
-        <div class="cv-acts">
-          <a class="cv-btn cv-btn--solid" href="lessons.html">Try a free lesson <span aria-hidden="true">→</span></a>
-          <a class="cv-btn" href="speaking.html">Invite me to speak</a>
-        </div>
-      </div>
-
-      <div class="cv-lines cv-lines--r" data-cv-depth="0.24">
-        <a class="cv-cl" href="#ventures">
-          <small>Sri Lanka</small>
-          <b>ICT Campus, Campus Ready &amp; Publish With Me</b>
-          <p>Projects I run for students back home</p>
-        </a>
-        <a class="cv-cl" href="speaking.html">
-          <small>Talks</small>
-          <b>NZGDC &amp; Falling Walls Lab</b>
-        </a>
-        <a class="cv-cl" href="research.html">
-          <small>Research</small>
-          <b>Multiplayer AR, VR presence and motion sickness</b>
-        </a>
-      </div>
-    </div>
+  </div>
+  <div class="m-cover-r">
+    <a href="lessons.html"><b>40</b><span>free lessons, no&nbsp;sign&#8209;up</span></a>
+    <a href="teaching.html#supervision"><b><span data-cv-count="50">50</span>+</b><span>master's theses supervised</span></a>
   </div>
 </header>
 
-<!-- PARTNERS — places I work or have worked with. Monochrome by default,
-     full colour on hover; the strip drifts and leans with scroll speed. -->
-<section class="cv-partners" aria-labelledby="cv-partners-title">
-  <div class="cv-wrap cv-partners-head">
-    <h2 id="cv-partners-title">Organisations I&#39;ve worked with</h2>
-    <span></span>
+<!-- PARTNERS — places I work or have worked with, in one ink colour. -->
+<section class="m-logos" aria-labelledby="cv-partners-title" data-isl-label="Where I've worked">
+  <h2 id="cv-partners-title">Organisations I&#39;ve worked with</h2>
+  <ul>
+    <li><img src="assets/images/logo-hitlabnz.png" alt="HIT Lab NZ" width="2500" height="875" loading="lazy"/></li>
+    <li><img class="is-tall" src="assets/images/partners/university-of-canterbury.svg" alt="University of Canterbury" width="130" height="118" loading="lazy"/></li>
+    <li><img class="is-wide" src="assets/images/partners/yoobee.svg" alt="Yoobee College of Creative Innovation" width="400" height="60" loading="lazy"/></li>
+    <li><img class="is-uom" src="assets/images/partners/university-of-moratuwa.png" alt="University of Moratuwa" width="333" height="76" loading="lazy"/></li>
+    <li><img src="assets/images/partners/99x.svg" alt="99X" width="100" height="40" loading="lazy"/></li>
+    <li><img src="assets/images/partners/udemy.svg" alt="Udemy" width="200" height="60" loading="lazy"/></li>
+  </ul>
+  <p>Logos belong to their owners. They show where I work, have worked or have taught, and don&#39;t imply endorsement.</p>
+</section>
+
+<!-- IN THIS ISSUE — the contents page. -->
+<section class="m-sec m-ink" id="start-here" aria-labelledby="tc-title">
+  <div class="m-headrow">
+    <h2 class="m-h0" id="tc-title">In this issue</h2>
+    <p class="m-lede">Teaching, software, research, and a few projects in Sri Lanka. Start wherever you like.</p>
   </div>
-  <div class="cv-logos" data-cv-marquee>
-    <ul class="cv-logos-track">
-      <li><img src="assets/images/logo-hitlabnz.png" alt="HIT Lab NZ" width="2500" height="875" loading="lazy"/></li>
-      <li><img class="cv-logo-tall" src="assets/images/partners/university-of-canterbury.svg" alt="University of Canterbury" width="130" height="118" loading="lazy"/></li>
-      <li><img src="assets/images/partners/yoobee.svg" alt="Yoobee College of Creative Innovation" width="400" height="60" loading="lazy"/></li>
-      <li><img class="cv-logo-uom" src="assets/images/partners/university-of-moratuwa.png" alt="University of Moratuwa" width="333" height="76" loading="lazy"/></li>
-      <li><img src="assets/images/partners/99x.svg" alt="99X" width="100" height="40" loading="lazy"/></li>
-      <li><img src="assets/images/partners/udemy.svg" alt="Udemy" width="200" height="60" loading="lazy"/></li>
+  <div class="m-issues">
+    <article class="m-issue" id="tc-classroom" data-cv-reveal>
+      <span class="m-issue-n" aria-hidden="true">04</span>
+      <div class="m-issue-t">
+        <h3>Teaching</h3>
+        <p>Yoobee, Christchurch &amp; Auckland</p>
+      </div>
+      <figure class="m-issue-img"><img src="assets/images/home/door-speaking-uc-lecture.webp" alt="Yasas giving a talk in a University of Canterbury lecture theatre" width="640" height="384" loading="lazy" decoding="async" style="object-position: 50% 50%"/></figure>
+      <div class="m-issue-b">
+        <p>I teach databases, IT project management and information systems on the Master of Business Informatics programme, and supervise master's theses. I've also put 40 of my lessons online. They're free and you don't need an account.</p>
+        <ul class="m-links">
+          <li><a href="lessons.html">40 free interactive lessons</a></li>
+          <li><a href="students.html">Studying a master's in NZ: a lecturer's guide</a></li>
+          <li><a href="#study-nz">Master's or PhD in New Zealand</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="m-issue" id="tc-engineer" data-cv-reveal>
+      <span class="m-issue-n" aria-hidden="true">12</span>
+      <div class="m-issue-t">
+        <h3>Software</h3>
+        <p>Before and alongside teaching</p>
+      </div>
+      <figure class="m-issue-img"><img src="assets/images/home/ch-engineer-800.webp" alt="Visitors trying a virtual reality exhibition Yasas engineered" width="800" height="588" loading="lazy" decoding="async" style="object-position: 50% 50%"/></figure>
+      <div class="m-issue-b">
+        <p>Before lecturing I was a technical lead at 99X in Sri Lanka. I still build things, and I use those projects as examples in class.</p>
+        <ul class="m-links">
+          <li><a href="products.html">Products I've engineered</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="work-with-me.html">XR &amp; EdTech consulting</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="m-issue" id="tc-researcher" data-cv-reveal>
+      <span class="m-issue-n" aria-hidden="true">18</span>
+      <div class="m-issue-t">
+        <h3>Research</h3>
+        <p>HIT Lab NZ, University of Canterbury</p>
+      </div>
+      <figure class="m-issue-img"><img src="assets/images/ar-workshop/hide-and-seek-video-poster.webp" alt="A tablet showing another room through an AR window, from the IEEE VR 2025 video on AR hide-and-seek" width="960" height="540" loading="lazy" decoding="async" style="object-position: 70% 50%"/></figure>
+      <div class="m-issue-b">
+        <p>I did my PhD at HIT Lab NZ and I'm now a postdoctoral researcher there. My work is on multiplayer AR games, presence in VR and motion sickness.</p>
+        <ul class="m-links">
+          <li><a href="research.html#publications">Publications &amp; PhD thesis</a></li>
+          <li><a href="playbook.html">AR Design Playbook</a></li>
+          <li><a href="app/#/book">The Collaboration Reflex</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="m-issue" id="tc-founder" data-cv-reveal>
+      <span class="m-issue-n" aria-hidden="true">24</span>
+      <div class="m-issue-t">
+        <h3>Sri Lanka</h3>
+        <p>For students back home</p>
+      </div>
+      <figure class="m-issue-img"><img src="assets/images/home/door-research-certificate.webp" alt="Yasas holding his PhD certificate on graduation day" width="640" height="384" loading="lazy" decoding="async" style="object-position: 50% 50%"/></figure>
+      <div class="m-issue-b">
+        <p>ICT Campus is A/L ICT exam prep in Sinhala and English. Campus Ready is a short course for the months before university. Publish With Me is research supervision for students who want to write a paper.</p>
+        <ul class="m-links">
+          <li><a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://ictcampus.lk/publish-with-me" target="_blank" rel="noopener">Publish With Me <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- LESSONS — generated by scripts/sync-blended-lessons.mjs (renderHomeLessons) -->
+<!-- bt:home-teaser:start -->
+<section class="m-red" id="blended-teaching" aria-labelledby="bt-teaser-title">
+  <div class="m-split">
+    <figure class="m-fill" data-cv-reveal><img src="assets/images/home/lessons-classroom-960.webp" srcset="assets/images/home/lessons-classroom-720.webp 720w, assets/images/home/lessons-classroom-960.webp 960w" sizes="(max-width: 900px) 100vw, 50vw" alt="Yasas teaching a master's class in a computer lab" width="960" height="748" loading="lazy" decoding="async"/></figure>
+    <div class="m-pane">
+      <h2 class="m-h1" id="bt-teaser-title">You can try my lessons right now.</h2>
+      <div>
+        <p class="m-lede">I've built 40 interactive lessons for the four Master of Business Informatics courses I teach. They run in your browser, they're free, and you don't have to sign up for anything.</p>
+        <ul class="m-courses">
+        <li><a href="lessons.html#mbi800"><span>Strategic Information Systems Planning<small>MBI800</small></span><b>9<span class="vh"> lessons</span></b></a></li>
+        <li><a href="lessons.html#mbi802"><span>Database Management Systems<small>MBI802</small></span><b>17<span class="vh"> lessons</span></b></a></li>
+        <li><a href="lessons.html#mbi804"><span>IT Project Management<small>MBI804</small></span><b>9<span class="vh"> lessons</span></b></a></li>
+        <li><a href="lessons.html#mbi806b"><span>Business Data Analytics with AI and ML<small>MBI806B</small></span><b>4<span class="vh"> lessons</span></b></a></li>
+        </ul>
+        <div class="m-acts">
+          <a class="btn btn-solid" href="lessons.html">See all 40 lessons</a>
+          <a class="btn" href="lessons.html#scrum-studio">Play with the 3D Scrum studio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="m-shots">
+    <li><a href="lessons/intro-to-sisp.html"><figure><img class="m-shot" src="assets/images/lessons/intro-to-sisp-640.webp" srcset="assets/images/lessons/intro-to-sisp-640.webp 640w, assets/images/lessons/intro-to-sisp-1280.webp 1280w" sizes="(max-width: 700px) 78vw, 33vw" width="640" height="400" alt="" loading="lazy" decoding="async"/></figure><b>Introduction and systems thinking</b><span>MBI800</span></a></li>
+    <li><a href="lessons/scrum-simulation.html"><figure><img class="m-shot" src="assets/images/lessons/scrum-simulation-640.webp" srcset="assets/images/lessons/scrum-simulation-640.webp 640w, assets/images/lessons/scrum-simulation-1280.webp 1280w" sizes="(max-width: 700px) 78vw, 33vw" width="640" height="400" alt="" loading="lazy" decoding="async"/></figure><b>The Scrum studio: a Sprint you can watch, pause and orbit</b><span>MBI804</span></a></li>
+    <li><a href="lessons/intro-to-dbms.html"><figure><img class="m-shot" src="assets/images/lessons/intro-to-dbms-640.webp" srcset="assets/images/lessons/intro-to-dbms-640.webp 640w, assets/images/lessons/intro-to-dbms-1280.webp 1280w" sizes="(max-width: 700px) 78vw, 33vw" width="640" height="400" alt="" loading="lazy" decoding="async"/></figure><b>Introduction to DBMS</b><span>MBI802</span></a></li>
+  </ul>
+</section>
+<!-- bt:home-teaser:end -->
+
+<!-- RESEARCH -->
+<section class="m-sec" id="work" aria-labelledby="work-title" data-isl-label="Research">
+  <div class="m-headrow">
+    <h2 class="m-h1" id="work-title">How do people in different places play together?</h2>
+    <div class="m-lede">
+      <p>Three multiplayer AR games and 128 players went into answering that. I did my PhD at HIT Lab NZ and I'm now a postdoctoral researcher there.</p>
+      <a class="m-link" href="research.html#publications">Publications &amp; PhD thesis</a>
+    </div>
+  </div>
+  <figure class="m-bleed" data-cv-reveal>
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/images/home/research-glasses-tall-900.webp" width="900" height="1230" type="image/webp"/>
+      <img src="assets/images/home/research-glasses-2200.webp" srcset="assets/images/home/research-glasses-1200.webp 1200w, assets/images/home/research-glasses-2200.webp 2200w" sizes="100vw" alt="Dr. Yasas Sri Wickramasinghe wearing AR eye-tracking glasses and reviewing a location-based AR scene on a tablet" width="2200" height="1415" loading="lazy" decoding="async" data-cv-inner/>
+    </picture>
+  </figure>
+  <div class="m-cols3">
+    <div class="m-item"><h3>Location-Based AR</h3><p>Multiplayer AR games that let people in different places play together.</p></div>
+    <div class="m-item"><h3>Spatial Computing &amp; XR</h3><p>How people feel present in VR, and what causes motion sickness.</p></div>
+    <div class="m-item"><h3>Player Experience &amp; HCI</h3><p>User studies on how people play, feel and work together in these systems.</p></div>
+  </div>
+  <div class="m-paper">
+    <h3 class="m-h2">Representing Remote Locations with Location-Based AR Game Design</h3>
+    <div>
+      <p class="m-src">Entertainment Computing, Elsevier, 2025</p>
+      <p>A multiplayer location-based AR system we designed and tested with an industry partner, looking at how players experience and represent faraway places together.</p>
+      <div class="m-acts">
+        <a class="btn btn-solid" href="research.html">Read the research</a>
+        <a class="btn" href="playbook.html">AR Design Playbook (free)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section class="m-sec m-sec--join" id="software" aria-labelledby="software-title" data-isl-label="Software">
+  <div class="m-headrow">
+    <h2 class="m-h1" id="software-title">Products I’ve engineered</h2>
+    <p class="m-lede">I spent four years as Technical Lead &amp; Senior Software Engineer at 99X Technology. I still build things, with Unity, OpenXR and the usual web stack.</p>
+  </div>
+  <div class="m-works">
+    <a class="m-work" href="products.html" data-cv-reveal>
+      <figure><img src="assets/images/home/work-housescout-900.webp" alt="HouseScout: a Christchurch buying dashboard with listings, scores and prices" width="900" height="702" loading="lazy" decoding="async"/></figure>
+      <h3>HouseScout</h3><p>Property dashboard for Christchurch home buyers.</p>
+    </a>
+    <a class="m-work" href="https://ureshan2011.github.io/Pathfinder/" target="_blank" rel="noopener" data-cv-reveal>
+      <figure><img src="assets/images/home/work-pathfinder-900.webp" alt="PathFinder home page: Your degree in New Zealand starts here" width="900" height="585" loading="lazy" decoding="async" style="object-position: 0 50%"/></figure>
+      <h3>PathFinder <span aria-hidden="true">↗</span></h3><p>Postgrad planning for Sri Lankan students. Free to use.</p>
+    </a>
+    <div class="m-work-list">
+      <div class="m-item"><h3>fuelpass.lk</h3><p>Fuel-saving tips, Sri Lanka.</p></div>
+      <div class="m-item"><h3>Faro</h3><p>A machine-learning flight-fare timing assistant.</p></div>
+      <div class="m-acts">
+        <a class="btn btn-solid" href="products.html">See the products</a>
+        <a class="btn" href="case-studies.html">Case studies</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="m-split m-split--rev" id="book" aria-labelledby="book-title">
+  <div class="m-pane m-red">
+    <h2 class="m-h1" id="book-title">The Collaboration Reflex</h2>
+    <div>
+      <p class="m-pull">Why the &ldquo;right&rdquo; answer to conflict is usually wrong</p>
+      <p>Conflict shows up in every team, every project, every workplace, and almost everyone reaches for the same answer: collaborate, find the win-win. My book argues that reflex is usually wrong, using forty-five real, anonymised workplace conflicts to show when collaboration works, when it backfires, and what to do instead.</p>
+      <div class="m-acts"><a class="btn btn-solid" href="app/#/book">Get the book</a></div>
+      <p class="m-small">Free download. You sign in first, which takes under a minute.</p>
+    </div>
+  </div>
+  <figure class="m-fill" data-cv-reveal><img src="assets/images/home/book-1400.webp" alt="Book cover: The Collaboration Reflex, why the ‘right’ answer to conflict is usually wrong, by Yasas Sri Wickramasinghe, PhD" loading="lazy" decoding="async" width="1400" height="933" style="object-position: 62% 50%"/></figure>
+</section>
+
+<!-- TALKS + NEWS -->
+<section class="m-ink" id="upcoming-events" aria-labelledby="cv-feature-title" data-isl-label="Talks and workshops">
+  <figure class="m-bleed m-bleed--top" data-cv-reveal>
+    <img src="assets/images/home/cover-nzgdc-stage-1400.webp" srcset="assets/images/home/cover-nzgdc-stage-720.webp 720w, assets/images/home/cover-nzgdc-stage-1400.webp 1400w" sizes="100vw" alt="Yasas presenting on stage at the New Zealand Game Developers Conference" width="1400" height="789" loading="lazy" decoding="async" data-cv-inner/>
+    <figcaption>NZGDC, Auckland: creating shareable spaces with LiDAR</figcaption>
+  </figure>
+  <div class="m-sec m-two m-two--stick">
+    <div>
+      <h2 class="m-h1" id="cv-feature-title">Talks and workshops</h2>
+      <p class="m-lede">I give talks and workshops on AR game design and immersive tech, mostly at game developer events, research conferences and universities in New Zealand and Sri Lanka. Slides and demos from recent ones are online.</p>
+      <p class="m-venues">NZGDC, Falling Walls Lab, IEEE, ICITR</p>
+      <div class="m-acts">
+        <a class="btn btn-solid" href="speaking.html">Talks &amp; speaker kit</a>
+        <a class="btn" href="media.html">Media &amp; press</a>
+      </div>
+    </div>
+    <ul class="m-talks">
+      <li><a class="m-talk" href="news.html#upcoming">
+        <img src="assets/images/home/talk-icitr.webp" alt="ICITR 2026 Workshop 01 card: Designing Shared Worlds Across Distance, what multiplayer AR research taught me" width="420" height="315" loading="lazy" decoding="async" style="object-position: 100% 0"/>
+        <span><b>Workshop 01: Designing Shared Worlds Across Distance</b><span>ICITR 2026, University of Moratuwa. 27 November 2026, online</span><em>Event details</em></span>
+      </a></li>
+      <li><a class="m-talk" href="nzgdc/">
+        <img src="assets/images/home/talk-nzgdc.webp" alt="NZGDC 2026 speaker flyer: Designing Shared Worlds Across Distance, lessons from multiplayer AR game research" width="420" height="630" loading="lazy" decoding="async"/>
+        <span><b>Designing Shared Worlds Across Distance</b><span>NZGDC 2026, Auckland. 1 October 2026</span><em>Slides, the six rules &amp; papers</em></span>
+      </a></li>
+      <li><a class="m-talk" href="news.html#recent">
+        <img src="assets/images/home/talk-ieee.webp" alt="IEEE Entrepreneurship Sri Lanka Section flyer: From Research to Reality, AR/VR entrepreneurship opportunities for Sri Lankans" width="420" height="594" loading="lazy" decoding="async"/>
+        <span><b>From Research to Reality: AR/VR Entrepreneurship Opportunities</b><span>IEEE Entrepreneurship, Sri Lanka. 22 September 2026</span><em>Read the recap</em></span>
+      </a></li>
+      <li><a class="m-talk" href="ar.html">
+        <img src="assets/images/home/talk-codechamp.webp" alt="Code Champ 2026 Workshop 07 flyer: Augmented Reality and Game Development" width="420" height="420" loading="lazy" decoding="async"/>
+        <span><b>Workshop 07: Augmented Reality and Game Development</b><span>Code Champ 2026. 20 August 2026</span><em>Try AR on your phone</em></span>
+      </a></li>
+      <li><a class="m-talk" href="news.html#recent">
+        <img src="assets/images/home/talk-wie.webp" alt="CODE with WIE 2026 Workshop 01 flyer: Architecting the Augmented Tomorrow, 11 July 2026, via Google Meet" width="420" height="525" loading="lazy" decoding="async"/>
+        <span><b>Workshop 01: Architecting the Augmented Tomorrow</b><span>IEEE WIE Sri Lanka. 11 July 2026</span><em>Event details</em></span>
+      </a></li>
     </ul>
   </div>
-  <p class="cv-wrap cv-logos-note">Logos belong to their owners. They show where I work, have worked or have taught, and don&#39;t imply endorsement.</p>
 </section>
 
-<!-- IN THIS ISSUE — a pinned contents spread. On wide screens the section
-     pins and vertical scroll turns four "pages" sideways (assets/js/toc.js);
-     on phones the pages are a swipeable row; with reduced motion they stack.
-     Every link from the old "What brings you here?" doors is kept here. -->
-<section class="tc" id="start-here" aria-labelledby="tc-title" data-tc>
-  <div class="tc-pin" data-tc-pin>
-    <aside class="tc-rail">
-      <span class="tc-eyebrow">On this site</span>
-      <h2 id="tc-title" class="tc-title">In this <em>issue</em></h2>
-      <p class="tc-dek">Teaching, software, research, and a few projects in Sri Lanka. Start wherever you like.</p>
-      <ol class="tc-index" data-tc-index>
-        <li><a href="#tc-classroom" data-tc-go="0" aria-current="true"><span class="tc-ix-n">04</span><span class="tc-ix-t">Teaching</span><span class="tc-ix-bar"><i></i></span></a></li>
-        <li><a href="#tc-engineer" data-tc-go="1"><span class="tc-ix-n">12</span><span class="tc-ix-t">Software</span><span class="tc-ix-bar"><i></i></span></a></li>
-        <li><a href="#tc-researcher" data-tc-go="2"><span class="tc-ix-n">18</span><span class="tc-ix-t">Research</span><span class="tc-ix-bar"><i></i></span></a></li>
-        <li><a href="#tc-founder" data-tc-go="3"><span class="tc-ix-n">24</span><span class="tc-ix-t">Sri Lanka projects</span><span class="tc-ix-bar"><i></i></span></a></li>
-      </ol>
-      <div class="tc-hint" aria-hidden="true"><span class="tc-count"><b data-tc-count>01</b> / 04</span><span class="tc-scroll">Scroll <i></i></span></div>
-    </aside>
-
-    <div class="tc-viewport">
-      <div class="tc-track" data-tc-track>
-
-        <!-- 04 · The classroom -->
-        <article class="tc-page" id="tc-classroom" data-tc-page>
-          <figure class="tc-photo">
-            <img src="assets/images/home/ch-classroom-1600.webp" srcset="assets/images/home/ch-classroom-800.webp 800w, assets/images/home/ch-classroom-1600.webp 960w" sizes="(max-width: 900px) 86vw, 34vw" alt="Yasas teaching a full classroom, with a lesson on the screen behind him" width="960" height="838" loading="lazy" data-tc-par/>
-            <div class="tc-art tc-art--lesson" aria-hidden="true">
-              <div class="tc-win-bar"><i></i><i></i><i></i><span>MBI802 · Lesson 1 of 17</span></div>
-              <img src="assets/images/lessons/intro-to-dbms-640.webp" alt="" width="640" height="400" loading="lazy"/>
-              <span class="tc-chip">Free · no sign-up</span>
-            </div>
-          </figure>
-          <div class="tc-copy">
-            <span class="tc-run">Teaching <b>p. 04</b></span>
-            <span class="tc-num">04</span>
-            <span class="tc-kick">Yoobee · Christchurch &amp; Auckland</span>
-            <h3 class="tc-h">Teaching</h3>
-            <p class="tc-p">I teach on the Master of Business Informatics programme and supervise master's theses. I've also put 40 of my lessons online. They're free and you don't need an account.</p>
-            <ul class="tc-links">
-              <li><a href="lessons.html">40 free interactive lessons</a></li>
-              <li><a href="students.html">Studying a master's in NZ: a lecturer's guide</a></li>
-              <li><a href="#study-nz">Master's or PhD in New Zealand</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 12 · The engineer -->
-        <article class="tc-page" id="tc-engineer" data-tc-page>
-          <figure class="tc-photo">
-            <img src="assets/images/home/ch-engineer-1600.webp" srcset="assets/images/home/ch-engineer-800.webp 800w, assets/images/home/ch-engineer-1600.webp 1600w" sizes="(max-width: 900px) 86vw, 34vw" alt="Visitors trying a virtual reality exhibition Yasas engineered" width="1600" height="1175" loading="lazy" data-tc-par/>
-            <div class="tc-art tc-art--code" aria-hidden="true">
-              <div class="tc-win-bar"><i></i><i></i><i></i><span>Recent builds</span></div>
-<ul class="tc-builds"><li><b>HouseScout</b><span>Property dashboard, Christchurch</span></li><li><b>PathFinder</b><span>Postgrad planning for Sri Lankan students</span></li><li><b>fuelpass.lk</b><span>Fuel-saving tips, Sri Lanka</span></li></ul>
-              <span class="tc-chip">Previously at 99X</span>
-            </div>
-          </figure>
-          <div class="tc-copy">
-            <span class="tc-run">Software <b>p. 12</b></span>
-            <span class="tc-num">12</span>
-            <span class="tc-kick">Before and alongside teaching</span>
-            <h3 class="tc-h">Software</h3>
-            <p class="tc-p">Before lecturing I was a technical lead at 99X in Sri Lanka. I still build things, and I use those projects as examples in class.</p>
-            <ul class="tc-links">
-              <li><a href="products.html">Products I've engineered</a></li>
-              <li><a href="case-studies.html">Case studies</a></li>
-              <li><a href="work-with-me.html">XR &amp; EdTech consulting</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 18 · The researcher -->
-        <article class="tc-page" id="tc-researcher" data-tc-page>
-          <figure class="tc-photo">
-            <img src="assets/images/home/ch-researcher-1600.webp" srcset="assets/images/home/ch-researcher-800.webp 800w, assets/images/home/ch-researcher-1600.webp 995w" sizes="(max-width: 900px) 86vw, 34vw" alt="Yasas wearing eye-tracking glasses and reviewing an AR scene on a tablet" width="995" height="1600" loading="lazy" data-tc-par style="object-position: 50% 35%"/>
-            <div class="tc-art tc-art--cite" aria-hidden="true">
-              <span class="tc-cite-k">Entertainment Computing · Elsevier · 2025</span>
-              <b>Representing remote locations with location-based AR game design</b>
-            </div>
-          </figure>
-          <div class="tc-copy">
-            <span class="tc-run">Research <b>p. 18</b></span>
-            <span class="tc-num">18</span>
-            <span class="tc-kick">HIT Lab NZ · University of Canterbury</span>
-            <h3 class="tc-h">Research</h3>
-            <p class="tc-p">I did my PhD at HIT Lab NZ and I'm now a postdoctoral researcher there. My work is on multiplayer AR games, presence in VR and motion sickness.</p>
-            <ul class="tc-links">
-              <li><a href="research.html#publications">Publications &amp; PhD thesis</a></li>
-              <li><a href="playbook.html">AR Design Playbook</a></li>
-              <li><a href="app/#/book">The Collaboration Reflex</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 24 · The founder -->
-        <article class="tc-page" id="tc-founder" data-tc-page>
-          <figure class="tc-photo">
-            <img src="assets/images/home/ch-founder-1600.webp" srcset="assets/images/home/ch-founder-800.webp 800w, assets/images/home/ch-founder-1600.webp 1600w" sizes="(max-width: 900px) 86vw, 34vw" alt="Yasas in doctoral robes with his PhD certificate" width="1067" height="1600" loading="lazy" data-tc-par style="object-position: 50% 30%"/>
-            <div class="tc-art tc-art--brands" aria-hidden="true">
-              <span class="tc-brand"><i class="tc-mk tc-mk--ict">&gt;_</i>ICT Campus</span>
-              <span class="tc-brand"><i class="tc-mk tc-mk--cr"><b></b><b></b><b></b></i>Campus Ready</span>
-              <span class="tc-brand"><i class="tc-mk tc-mk--pw"></i>Publish With Me</span>
-            </div>
-          </figure>
-          <div class="tc-copy">
-            <span class="tc-run">Sri Lanka <b>p. 24</b></span>
-            <span class="tc-num">24</span>
-            <span class="tc-kick">For students in Sri Lanka</span>
-            <h3 class="tc-h">Sri Lanka projects</h3>
-            <p class="tc-p">ICT Campus is A/L ICT exam prep in Sinhala and English. Campus Ready is a short course for the months before university. Publish With Me is research supervision for students who want to write a paper.</p>
-            <ul class="tc-links">
-              <li><a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://ictcampus.lk/publish-with-me" target="_blank" rel="noopener">Publish With Me <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </article>
-
+<section class="m-ink m-sec m-sec--join" id="news" aria-labelledby="news-title">
+  <a class="m-strip" href="nzgdc/" aria-label="Designing Shared Worlds Across Distance: slides, six rules and papers">
+    <figure style="--r: 3/2"><img src="assets/images/news/nzgdc-2026/stage-title-800.webp" srcset="assets/images/news/nzgdc-2026/stage-title-800.webp 800w, assets/images/news/nzgdc-2026/stage-title-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 560px" alt="Dr. Yasas Sri Wickramasinghe smiling at the NZGDC 2026 lectern beneath his title slide, ‘Designing Shared Worlds Across Distance: What Multiplayer AR Research Taught Me’" width="1600" height="1067" loading="lazy" decoding="async"/></figure>
+    <figure><img src="assets/images/news/nzgdc-2026/backdrop-600.webp" srcset="assets/images/news/nzgdc-2026/backdrop-600.webp 600w, assets/images/news/nzgdc-2026/backdrop-1000.webp 1000w" sizes="(max-width: 700px) 46vw, 300px" alt="Yasas standing in front of the NZGDC 2026 ‘Shaping Our World’ backdrop, with the Auckland skyline behind him" width="1000" height="1250" loading="lazy" decoding="async" style="object-position: 38% 60%"/></figure>
+    <figure><img src="assets/images/news/nzgdc-2026/stage-ar-camera-700.webp" alt="Presenting the slide ‘Most players turn the AR camera off’: only about 7% of surveyed location-based game players regularly used it" width="700" height="467" loading="lazy" decoding="async"/></figure>
+    <figure><img src="assets/images/news/nzgdc-2026/stage-hands-700.webp" alt="Mid-explanation at the lectern, in front of the ‘Hide-and-seek across distance’ chapter slide" width="700" height="467" loading="lazy" decoding="async"/></figure>
+  </a>
+  <div class="m-two">
+    <div>
+      <h2 class="m-h2" id="news-title">In the news</h2>
+      <p class="m-lede">On stage at the New Zealand Game Developers Conference with what three multiplayer AR games and 128 players taught me about playing together from apart, and six rules for building the next one.</p>
+      <div class="m-acts">
+        <a class="btn btn-solid" href="nzgdc/">Slides, six rules &amp; papers</a>
+        <a class="btn" href="news.html">All news &amp; highlights</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- FEATURE — public appearances, as a magazine spread -->
-<section class="cv-feature" aria-labelledby="cv-feature-title">
-  <div class="cv-wrap cv-spread">
-    <figure class="cv-spread-img" data-cv-reveal>
-      <div class="cv-spread-frame"><img src="assets/images/home/cover-nzgdc-stage-1400.webp" srcset="assets/images/home/cover-nzgdc-stage-720.webp 720w, assets/images/home/cover-nzgdc-stage-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 680px" alt="Yasas presenting on stage at the New Zealand Game Developers Conference" width="1400" height="789" loading="lazy" data-cv-inner/></div>
-      <figcaption>NZGDC, Auckland · Creating shareable spaces with LiDAR</figcaption>
-    </figure>
-    <div class="cv-spread-copy" data-cv-reveal>
-      <span class="cv-kick">Talks</span>
-      <h2 id="cv-feature-title">Talks and <em>workshops</em></h2>
-      <p class="cv-drop">I give talks and workshops on AR game design and immersive tech, mostly at game developer events, research conferences and universities in New Zealand and Sri Lanka. Slides and demos from recent ones are online.</p>
-      <ul class="cv-venues">
-        <li>NZGDC</li><li>Falling Walls Lab</li><li>IEEE</li><li>ICITR</li>
-      </ul>
-      <div class="cv-acts">
-        <a class="cv-btn cv-btn--solid" href="speaking.html">Talks &amp; speaker kit <span aria-hidden="true">→</span></a>
-        <a class="cv-btn" href="media.html">Media &amp; press</a>
-      </div>
-    </div>
+    <ul class="m-talks">
+      <li><a class="m-talk" href="news.html">
+        <img src="assets/images/home/talk-fallingwalls.webp" alt="Falling Walls Lab Aotearoa New Zealand 2024 cohort, all nineteen participants including Dr. Yasas Sri Wickramasinghe" width="420" height="239" loading="lazy" decoding="async"/>
+        <span><b>Breaking the Wall of Loneliness Through Play</b><span>Falling Walls Lab, Royal Society Te Apārangi, 2024</span><em>Watch &amp; read</em></span>
+      </a></li>
+      <li><a class="m-talk" href="news.html">
+        <img src="assets/images/home/talk-panel.webp" alt="Yasas on the AR game development panel at NZGDC 2023, alongside fellow panelists" width="420" height="302" loading="lazy" decoding="async"/>
+        <span><b>Talking AR Game Design on the National Stage</b><span>NZGDC 2023, panel on YouTube</span><em>Watch the panel</em></span>
+      </a></li>
+    </ul>
   </div>
 </section>
 
@@ -599,173 +655,58 @@
   <ul class="voices-srlist" id="voicesSrList"></ul>
 </section>
 
-<!-- INTRO BAND -->
-<section class="section" id="about">
-  <div class="container intro">
-    <div class="reveal">
-      <span class="eyebrow">About</span>
-      <h2>A bit about me</h2>
-      <p>I'm Dr. Yasas Sri Wickramasinghe — a Postdoctoral Researcher at HIT Lab NZ (University of Canterbury), Senior Lecturer at Yoobee College of Creative Innovation, and the founder of <a href="#ventures" style="color:var(--accent);font-weight:600">ICT Campus</a>, an online A/L ICT classroom for Sri Lankan students. I hold a PhD in Human Interface Technology, with a dissertation on designing multiplayer location-based AR games that connect remote players and places.</p>
-      <p>Some of my research is done with industry partners. Earlier I co-founded NavitaZ VR Labs under the MIT Global Startup Labs programme and served as Platform Lead for the Software Engineering strand of Sri Lanka's first large-scale MOOC platform, scaling it to 150,000+ registered learners. I also taught at the University of Moratuwa's Faculty of Information Technology, and spent four years as Technical Lead &amp; Senior Software Engineer at 99X Technology.</p>
-      <div class="intro-meta">
-        <span class="trust-label">Research at</span>
-        <div class="trust-logos">
-          <img src="assets/images/logo-hitlabnz.png" alt="HIT Lab NZ, University of Canterbury — augmented reality research lab logo" loading="lazy" decoding="async" width="2500" height="875" />
-        </div>
-      </div>
-      <div class="intro-actions">
-        <a class="btn btn-solid" href="contact.html">Get in Touch <span class="arrow">→</span></a>
-        <a class="btn" href="research.html">See My Work</a>
-      </div>
-    </div>
-    <div class="intro-visual reveal" style="--d:.15s">
-      <img src="assets/images/home/intro-graduation-banners.webp" alt="Dr. Yasas Sri Wickramasinghe in doctoral robes beneath University of Canterbury graduation banners" loading="lazy" decoding="async" width="900" height="1125" />
-    </div>
-  </div>
-</section>
-
-<!-- FOUNDER — ICT Campus and Campus Ready, as two brand cards. The logos are
-     redrawn inline from the ictcampus.lk repo (lib/brand-icon.tsx and
-     components/marketing/CampusReadyLogo.tsx). -->
-<section class="section soft venture" id="ventures" aria-labelledby="venture-title">
-  <div class="container">
-    <div class="venture-head reveal">
-      <span class="eyebrow">Founder · Sri Lanka</span>
-      <h2 id="venture-title">For students in <em>Sri Lanka</em></h2>
-    </div>
-
-    <div class="vb-grid">
-      <!-- ICT Campus -->
-      <article class="vb vb--ict reveal" aria-labelledby="vb-ict-name">
-        <div class="vb-top">
-          <a class="vb-logo" href="https://ictcampus.lk" target="_blank" rel="noopener" id="vb-ict-name" aria-label="ICT Campus, ictcampus.lk">
-            <span class="vb-ict-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10.6V16"/><path d="M6 12.5V17a6 3 0 0 0 12 0v-4.5"/></svg></span>
-            <span class="vb-word" aria-hidden="true">ICT<b>Campus</b></span>
-          </a>
-          <span class="vb-url">ictcampus.lk ↗</span>
-        </div>
-        <p class="vb-line">A/L ICT exam prep in Sinhala &amp; English.</p>
-
-        <div class="vb-tiles">
-          <a class="vt vt--lead" href="https://ictcampus.lk/al-ict-exam-pack" target="_blank" rel="noopener">
-            <span class="vt-chip">Flagship</span>
-            <svg class="vt-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#f4551e" stroke-width="6" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="38" transform="rotate(-90 32 32)"/><text x="32" y="39" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="20" font-style="italic" fill="#fff">A</text></svg>
-            <b>2027 Exam Pack</b>
-            <small>Ranked papers · plan · 1:1</small>
-          </a>
-          <a class="vt" href="https://ictcampus.lk/al-ict-complete-notes" target="_blank" rel="noopener">
-            <svg class="vt-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-            <b>Short Notes</b>
-            <small>13 units · 2 mediums</small>
-          </a>
-          <a class="vt" href="https://ictcampus.lk/al-ict-unit-tests" target="_blank" rel="noopener">
-            <svg class="vt-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg>
-            <b>Unit tests</b>
-            <small><span class="vt-free">Free</span> 130 MCQs</small>
-          </a>
-        </div>
+<!-- SRI LANKA -->
+<section class="m-split m-split--rev" id="ventures" aria-labelledby="venture-title" data-isl-label="For Sri Lanka">
+  <div class="m-pane">
+    <h2 class="m-h1" id="venture-title">For students in Sri Lanka</h2>
+    <div class="m-brands">
+      <article class="m-brand">
+        <h3><a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus <span aria-hidden="true">↗</span></a></h3>
+        <p>A/L ICT exam prep in Sinhala &amp; English. I founded it and I teach it.</p>
+        <ul class="m-offers">
+          <li><a href="https://ictcampus.lk/al-ict-exam-pack" target="_blank" rel="noopener"><b>2027 Exam Pack</b><span>The flagship. Ranked papers, a study plan and a 1:1</span></a></li>
+          <li><a href="https://ictcampus.lk/al-ict-complete-notes" target="_blank" rel="noopener"><b>Short Notes</b><span>13 units, 2 mediums</span></a></li>
+          <li><a href="https://ictcampus.lk/al-ict-unit-tests" target="_blank" rel="noopener"><b>Unit tests</b><span>Free, 130 MCQs</span></a></li>
+        </ul>
       </article>
-
-      <!-- Campus Ready -->
-      <a class="vb vb--cr reveal" style="--d:.1s" href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener" aria-label="Campus Ready: a 12-week course between A/Ls and university">
-        <div class="vb-top">
-          <span class="vb-logo" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" opacity=".85"><path d="M6 26h20" opacity=".4"/><path d="M10.5 26v-6"/><path d="M16 26v-10"/></g><g stroke="#f4551e"><path d="M21.5 26V14"/><path d="M17.5 10.5 21.5 6.5l4 4"/></g></svg>
-            <span class="vb-word vb-word--cr">Campus Ready</span>
-          </span>
-          <span class="vb-pill">Jan 2027</span>
-        </div>
-        <p class="vb-line">From A/L results to your first lecture.</p>
-
-        <div class="cr-weeks" aria-hidden="true">
-          <span style="--h:22%"></span><span style="--h:28%"></span><span style="--h:34%"></span><span style="--h:40%"></span>
-          <span style="--h:47%"></span><span style="--h:53%"></span><span style="--h:60%"></span><span style="--h:66%"></span><span style="--h:72%"></span>
-          <span class="hi" style="--h:80%"></span><span class="hi" style="--h:90%"></span><span class="hi" style="--h:100%"></span>
-        </div>
-        <div class="cr-legend" aria-hidden="true">
-          <span>Excel</span><span>Python</span><span>Power BI</span>
-        </div>
-        <span class="vb-more">12 weeks, in Sinhala <b aria-hidden="true">→</b></span>
-      </a>
+      <article class="m-brand">
+        <h3><a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready <span aria-hidden="true">↗</span></a></h3>
+        <p>From A/L results to your first lecture. 12 weeks, in Sinhala, covering Excel, Python and Power BI. Starts January 2027.</p>
+      </article>
+      <article class="m-brand">
+        <h3><a href="https://ictcampus.lk/publish-with-me" target="_blank" rel="noopener">Publish With Me <span aria-hidden="true">↗</span></a></h3>
+        <p>Research supervision for students who want to write a paper.</p>
+      </article>
     </div>
   </div>
+  <figure class="m-fill" data-cv-reveal><img src="assets/images/home/ch-founder-1600.webp" srcset="assets/images/home/ch-founder-800.webp 800w, assets/images/home/ch-founder-1600.webp 1067w" sizes="(max-width: 900px) 100vw, 45vw" alt="Yasas in doctoral robes with his PhD certificate" width="1067" height="1600" loading="lazy" decoding="async"/></figure>
 </section>
 
-<!-- BLENDED TEACHING CONTENT — generated by scripts/sync-blended-lessons.mjs -->
-<!-- bt:home-teaser:start -->
-<section class="section bt-teaser bt-teaser--dark" id="blended-teaching" aria-labelledby="bt-teaser-title">
-  <div class="container bt-teaser-grid">
-    <div class="bt-teaser-copy reveal">
-      <span class="bt-brand"><svg class="bt-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="bt-lens"><circle cx="19.4" cy="16" r="6.6"/></clipPath></defs><rect width="32" height="32" rx="9" fill="currentColor"/><circle cx="12.6" cy="16" r="6.6" fill="none" stroke="var(--mark-ring,#fff)" stroke-width="1.9"/><circle cx="19.4" cy="16" r="6.6" fill="none" stroke="var(--mark-ring,#fff)" stroke-width="1.9"/><circle class="bt-mark-lens" cx="12.6" cy="16" r="6.6" clip-path="url(#bt-lens)"/></svg><span>Blended <b>Teaching</b> Content</span></span>
-      <h2 id="bt-teaser-title">You can try my lessons <em>right now</em>.</h2>
-      <p class="bt-teaser-lede">I've built 40 interactive lessons for the four Master of Business Informatics courses I teach. They run in your browser, they're free, and you don't have to sign up for anything.</p>
-      <ul class="bt-rows">
-          <li><a href="lessons.html#mbi800" style="--c:#514ca8;--c-soft:#eeeefb;--c-on:#a9a6ec"><span class="bt-code">MBI800</span><span class="bt-name">Strategic Information Systems Planning</span><span class="bt-n">9 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
-          <li><a href="lessons.html#mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b"><span class="bt-code">MBI802</span><span class="bt-name">Database Management Systems</span><span class="bt-n">17 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
-          <li><a href="lessons.html#mbi804" style="--c:#ab355c;--c-soft:#fceef2;--c-on:#e889a6"><span class="bt-code">MBI804</span><span class="bt-name">IT Project Management</span><span class="bt-n">9 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
-          <li><a href="lessons.html#mbi806b" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd"><span class="bt-code">MBI806B</span><span class="bt-name">Business Data Analytics with AI and ML</span><span class="bt-n">4 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
-      </ul>
-      <div class="bt-teaser-actions">
-        <a class="btn btn-solid" href="lessons.html">See all 40 lessons <span class="arrow">→</span></a>
-        <a class="link-arrow" href="lessons.html#scrum-studio">Or play with the 3D Scrum studio →</a>
-      </div>
-    </div>
-    <a class="bt-stage reveal" style="--d:.12s" href="lessons.html" aria-label="See every lesson">
-        <figure class="bt-win bt-win--1" style="--c:#514ca8;--c-soft:#eeeefb;--c-on:#a9a6ec">
-          <div class="bt-win-bar"><i></i><i></i><i></i><span>MBI800 · Introduction and systems thinking</span></div>
-          <img class="bt-win-img" src="assets/images/lessons/intro-to-sisp-640.webp" srcset="assets/images/lessons/intro-to-sisp-640.webp 640w, assets/images/lessons/intro-to-sisp-1280.webp 1280w" sizes="(max-width: 940px) 80vw, 460px" width="640" height="400" alt="" loading="lazy" decoding="async"/>
-        </figure>
-        <figure class="bt-win bt-win--2" style="--c:#ab355c;--c-soft:#fceef2;--c-on:#e889a6">
-          <div class="bt-win-bar"><i></i><i></i><i></i><span>MBI804 · The Scrum studio: a Sprint you can watch, pause and orbit</span></div>
-          <img class="bt-win-img" src="assets/images/lessons/scrum-simulation-640.webp" srcset="assets/images/lessons/scrum-simulation-640.webp 640w, assets/images/lessons/scrum-simulation-1280.webp 1280w" sizes="(max-width: 940px) 80vw, 460px" width="640" height="400" alt="" loading="lazy" decoding="async"/>
-        </figure>
-        <figure class="bt-win bt-win--3" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
-          <div class="bt-win-bar"><i></i><i></i><i></i><span>MBI802 · Introduction to DBMS</span></div>
-          <img class="bt-win-img" src="assets/images/lessons/intro-to-dbms-640.webp" srcset="assets/images/lessons/intro-to-dbms-640.webp 640w, assets/images/lessons/intro-to-dbms-1280.webp 1280w" sizes="(max-width: 940px) 80vw, 460px" width="640" height="400" alt="" loading="lazy" decoding="async"/>
-        </figure>
-    </a>
-  </div>
-</section>
-<!-- bt:home-teaser:end -->
-
-<!-- STUDY IN NEW ZEALAND — postgraduate interest form -->
-<section class="section pgnz" id="study-nz" aria-labelledby="pgnz-title">
-  <div class="container pgnz-grid">
-
-    <div class="pgnz-pitch reveal">
-      <span class="eyebrow">Study in New Zealand</span>
-      <h2 id="pgnz-title">Thinking about a <em>master's or PhD</em> in New Zealand?</h2>
-      <p class="pgnz-lede">I did my PhD at the University of Canterbury, I teach postgraduate students in New Zealand, and I came here from Sri Lanka myself. Tell me where you are and where you want to go — the more you share, the more useful my reply will be.</p>
-      <figure class="pgnz-photo">
+<!-- STUDY IN NEW ZEALAND — postgraduate interest form (assets/js/pg-interest.js) -->
+<section class="m-sec m-ink" id="study-nz" aria-labelledby="pgnz-title">
+  <h2 class="m-h1" id="pgnz-title">Thinking about a master’s or PhD in New Zealand?</h2>
+  <div class="m-two m-two--form">
+    <div>
+      <p class="m-lede">I did my PhD at the University of Canterbury, I teach postgraduate students in New Zealand, and I came here from Sri Lanka myself. Tell me where you are and where you want to go. The more you share, the more useful my reply will be.</p>
+      <figure class="m-cap">
         <img src="assets/images/home/study-nz-uc-sign.webp" alt="Dr. Yasas Sri Wickramasinghe in doctoral robes at the University of Canterbury entrance sign" width="1100" height="550" loading="lazy" decoding="async"/>
         <figcaption>PhD graduation day at the University of Canterbury, Ōtautahi Christchurch.</figcaption>
       </figure>
-
-      <div class="pgnz-paths">
-        <div class="pgnz-path">
-          <span class="pgnz-path-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
-          <h3>Master's</h3>
-          <p>Taught or research master's — choosing a programme, entry requirements, costs and scholarships.</p>
-        </div>
-        <div class="pgnz-path">
-          <span class="pgnz-path-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M9 8h7M9 12h5"/></svg></span>
-          <h3>PhD</h3>
-          <p>Finding a supervisor, shaping a research proposal, and doctoral scholarships.</p>
-        </div>
+      <div class="m-cols2">
+        <div class="m-item"><h3>Master’s</h3><p>Taught or research master's: choosing a programme, entry requirements, costs and scholarships.</p></div>
+        <div class="m-item"><h3>PhD</h3><p>Finding a supervisor, shaping a research proposal, and doctoral scholarships.</p></div>
       </div>
-
-      <ul class="pgnz-help">
+      <p class="m-listhead">I can help with</p>
+      <ul class="m-lines">
         <li>Which universities and programmes fit your background</li>
         <li>How to approach a supervisor, and what to send them</li>
         <li>Scholarships, funding and realistic costs</li>
         <li>Feedback on your research idea or application</li>
       </ul>
-
-      <p class="pgnz-fine">Independent guidance from me personally — not on behalf of any university, and not immigration advice. For costs, courses and scholarships, <a href="https://ureshan2011.github.io/Pathfinder/" target="_blank" rel="noopener">PathFinder</a> is also free to use.</p>
-      <p class="pgnz-fine" style="margin-top:8px">Applying for 2027? Scholarship deadlines at UC, Auckland and Waikato fall between now and 30 November: <a href="writing/new-zealand-scholarships-2027-sri-lankan-students.html">see the dates and amounts</a>.</p>
+      <p class="m-small">Independent guidance from me personally, not on behalf of any university, and not immigration advice. For costs, courses and scholarships, <a href="https://ureshan2011.github.io/Pathfinder/" target="_blank" rel="noopener">PathFinder</a> is also free to use.</p>
+      <p class="m-small">Need funding? I've written up the scholarships at UC, Auckland and Waikato: <a href="writing/new-zealand-scholarships-2027-sri-lankan-students.html">see the dates and amounts</a>.</p>
     </div>
-
-    <form class="pgnz-form reveal" id="pgForm" style="--d:.1s" action="https://formspree.io/f/xleookvv" method="post" novalidate>
+    <form class="pgnz-form" id="pgForm" action="https://formspree.io/f/xleookvv" method="post" novalidate>
       <input type="hidden" name="_subject" value="Postgraduate study in NZ — new enquiry"/>
       <input type="hidden" name="form" value="Postgraduate study in New Zealand"/>
 
@@ -902,334 +843,57 @@
       </div>
       <p class="pg-msg" id="pgMsgOut" role="status" aria-live="polite"></p>
     </form>
-
   </div>
 </section>
 
-<!-- PLATFORM PROMO -->
-<section class="section soft" id="platform">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow" style="justify-content:center">Platform</span>
-      <h2>Get in touch</h2>
-      <p>Book a chat, invite me to speak, read the blog or ask a question on the forum, all at <strong>yasassri.me/app</strong>.</p>
-    </div>
-    <div class="features features-4">
-      <a class="feature reveal" href="app/#/consult" style="display:block;--d:0s">
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-        <h3>Book a Free Consultation</h3>
-        <p>30–45 min on education, research or career guidance — no charge.</p>
-      </a>
-      <a class="feature reveal" href="speaking.html" style="display:block;--d:.05s">
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
-        <h3>Invite Me to Speak</h3>
-        <p>My talks, a speaker kit, and how to invite me.</p>
-      </a>
-      <a class="feature reveal" href="app/#/blog" style="display:block;--d:.1s">
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <h3>Read the Blog</h3>
-        <p>Writing on HCI, AR/VR, software engineering and education.</p>
-      </a>
-      <a class="feature reveal" href="app/#/forum" style="display:block;--d:.15s">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Join the Forum</h3>
-        <p>Ask questions, help peers, and stay connected as a community.</p>
-      </a>
-    </div>
-    <div class="reveal" style="text-align:center;margin-top:8px">
-      <a class="btn btn-solid" href="app/#/">Explore the Platform <span class="arrow">→</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES (3 research truths) -->
-<section class="section soft">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow">What I Explore</span>
-      <h2>What I <em>research</em></h2>
-      <p>Three areas I keep coming back to.</p>
-    </div>
-    <div class="features">
-      <div class="feature reveal">
-        <span class="num">01</span>
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
-        <h3>Location-Based AR</h3>
-        <p>Multiplayer AR games that let people in different places play together.</p>
-      </div>
-      <div class="feature reveal" style="--d:.1s">
-        <span class="num">02</span>
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
-        <h3>Spatial Computing &amp; XR</h3>
-        <p>How people feel present in VR, and what causes motion sickness.</p>
-      </div>
-      <div class="feature reveal" style="--d:.2s">
-        <span class="num">03</span>
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Player Experience &amp; HCI</h3>
-        <p>User studies on how people play, feel and work together in these systems.</p>
-      </div>
-    </div>
-
-    <!-- Newsletter -->
-    <div class="newsletter reveal">
-      <h3>Research notes, occasionally</h3>
-      <p>Notes on immersive media, spatial computing, and lessons from building XR — a few times a year, no noise. One list, managed on the platform; unsubscribe anytime, no account needed.</p>
-      <form class="nl-form" onsubmit="location.href='app/#/newsletter?email='+encodeURIComponent(this.querySelector('input').value);return false;">
-        <input type="email" placeholder="Enter your email address" aria-label="Email address"/>
-        <button class="btn btn-solid" type="submit">Subscribe</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURED PROJECT / CASE -->
-<section class="section" id="work">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Selected Work</span>
-      <h2>Selected Research &amp; Deployments</h2>
-    </div>
-    <div class="casework reveal">
-      <div class="casework-img">
-        <img src="assets/images/yasas-ar-glasses.jpg" alt="Dr. Yasas Sri Wickramasinghe wearing AR eye-tracking glasses and reviewing a location-based AR scene on a tablet" loading="lazy" decoding="async" width="2464" height="3962" />
-      </div>
-      <div class="casework-body">
-        <span class="tag-line">Entertainment Computing · Elsevier · 2025</span>
-        <h3>Representing Remote Locations with Location-Based AR Game Design</h3>
-        <p>A multiplayer location-based AR system we designed and tested with an industry partner, looking at how players experience and represent faraway places together.</p>
-        <a class="btn btn-solid" href="research.html" style="align-self:flex-start">Read the Research <span class="arrow">→</span></a>
-        <div class="casework-foot">
-          <a class="dot-btn" href="research.html" aria-label="Previous">←</a>
-          <a class="dot-btn" href="research.html" aria-label="Next">→</a>
-        </div>
+<!-- ABOUT -->
+<section class="m-split" id="about" aria-labelledby="about-title">
+  <figure class="m-fill" data-cv-reveal><img src="assets/images/home/intro-graduation-banners.webp" alt="Dr. Yasas Sri Wickramasinghe in doctoral robes beneath University of Canterbury graduation banners" loading="lazy" decoding="async" width="900" height="1125" style="object-position: 50% 78%"/></figure>
+  <div class="m-pane">
+    <h2 class="m-h1" id="about-title">A bit about me</h2>
+    <div class="m-prose">
+      <p>I'm Dr. Yasas Sri Wickramasinghe, a Postdoctoral Researcher at HIT Lab NZ (University of Canterbury), Senior Lecturer at Yoobee College of Creative Innovation, and the founder of <a href="#ventures">ICT Campus</a>, an online A/L ICT classroom for Sri Lankan students. I hold a PhD in Human Interface Technology, with a dissertation on designing multiplayer location-based AR games that connect remote players and places.</p>
+      <p>Some of my research is done with industry partners. Earlier I co-founded NavitaZ VR Labs under the MIT Global Startup Labs programme and served as Platform Lead for the Software Engineering strand of Sri Lanka's first large-scale MOOC platform, scaling it to 150,000+ registered learners. I also taught at the University of Moratuwa's Faculty of Information Technology, and spent four years as Technical Lead &amp; Senior Software Engineer at 99X Technology.</p>
+      <div class="m-acts">
+        <a class="btn btn-solid" href="contact.html">Get in touch</a>
+        <a class="btn" href="about.html">More about me</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BOOK -->
-<section class="section soft" id="book">
-  <div class="container">
-    <div class="casework reveal">
-      <div class="casework-body">
-        <span class="tag-line">New Book</span>
-        <h3 style="font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,32px)">The Collaboration Reflex</h3>
-        <p style="font-style:italic;color:var(--ink-soft);margin-top:-8px">Why the &ldquo;right&rdquo; answer to conflict is usually wrong</p>
-        <p>Conflict shows up in every team, every project, every workplace — and almost everyone reaches for the same answer: collaborate, find the win-win. This book argues that reflex is usually wrong, using forty-five real, anonymised workplace conflicts to show when collaboration works, when it backfires, and what to do instead.</p>
-        <a class="btn btn-solid" href="app/#/book" style="align-self:flex-start">Get the Book <span class="arrow">→</span></a>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:-8px">Free download · sign in required · takes under a minute</p>
-      </div>
-      <div class="casework-img" style="background:var(--bg-panel);display:flex;align-items:center;justify-content:center;padding:32px">
-        <img src="assets/files/bookimg.png" alt="Book cover: The Collaboration Reflex — Why the ‘right’ answer to conflict is usually wrong, by Yasas Sri Wickramasinghe, PhD" style="width:auto;height:100%;max-height:420px;object-fit:contain;box-shadow:var(--shadow);border-radius:4px" loading="lazy" decoding="async" width="1536" height="1024" />
+<!-- WHAT I DO + GET IN TOUCH -->
+<section class="m-sec m-ink" id="services" aria-labelledby="services-title" data-isl-label="Work with me">
+  <div class="m-headrow">
+    <h2 class="m-h1" id="services-title">Work with me</h2>
+    <div class="m-lede">
+      <p>Consulting, workshops, talks &amp; research. For an immersive or learning project, a team workshop, a keynote or a research collaboration, see how I work, or just say hello.</p>
+      <div class="m-acts">
+        <a class="btn btn-solid" href="work-with-me.html">Work with me</a>
+        <a class="btn" href="case-studies.html">Case studies</a>
       </div>
     </div>
   </div>
-</section>
-
-<!-- UPCOMING EVENTS -->
-<section class="section" id="upcoming-events">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Upcoming</span>
-      <h2>Upcoming talks &amp; workshops</h2>
-      <p>What's coming up. You can also invite me to something similar.</p>
-    </div>
-    <div class="grid-2">
-
-      <a class="article-card reveal" style="--d:.05s" href="news.html#upcoming">
-        <div class="article-cover cover-flyer" data-num="—01"><img class="cover-img" src="assets/images/events/icitr-2026-workshop-01-card.jpg" alt="ICITR 2026 Workshop 01 — Designing Shared Worlds Across Distance: What Multiplayer AR Research Taught Me, with Dr. Yasas Sri Wickramasinghe, University of Canterbury; 27 November 2026, 1:00–4:00 PM (Sri Lanka time), online session" loading="lazy" decoding="async" width="2400" height="1800" style="object-position:center;"><span class="cat" style="background:rgba(19,26,38,.82);color:#fff;">Workshop</span></div>
-        <div class="article-body">
-          <span class="src">ICITR 2026, Univ. of Moratuwa · 27 Nov 2026 · 1:00–4:00 PM (Sri Lanka time)</span>
-          <h3>ICITR 2026 — Workshop 01: Designing Shared Worlds Across Distance</h3>
-          <span class="read">See event details →</span>
-        </div>
-      </a>
-
-    </div>
-
-    <div class="section-head reveal" style="margin-top:56px;">
-      <span class="eyebrow">Recently delivered</span>
-      <h2>Recent talks</h2>
-      <p>From this year. The slides and demos are still online.</p>
-    </div>
-    <div class="grid-2">
-
-      <a class="article-card reveal" href="nzgdc/">
-        <div class="article-cover cover-flyer" data-num="—01"><img class="cover-img" src="assets/images/events/nzgdc-2026-designing-shared-worlds-across-distance.png" alt="NZGDC 2026 speaker flyer — Designing Shared Worlds Across Distance: Lessons from Multiplayer AR Game Research" loading="lazy" decoding="async" width="1024" height="1536"><span class="cat" style="background:rgba(19,26,38,.82);color:#fff;">Past Event</span></div>
-        <div class="article-body">
-          <span class="src">NZGDC 2026, Auckland · 1 October 2026</span>
-          <h3>Designing Shared Worlds Across Distance</h3>
-          <span class="read">Slides, the six rules &amp; papers →</span>
-        </div>
-      </a>
-
-      <a class="article-card reveal" style="--d:.05s" href="news.html#recent">
-        <div class="article-cover cover-flyer" data-num="—02"><img class="cover-img" src="assets/images/events/ieee-entrepreneurship-arvr-sri-lanka-2026.png" alt="IEEE Entrepreneurship Sri Lanka Section flyer — From Research to Reality: AR/VR Entrepreneurship Opportunities for Sri Lankans" loading="lazy" decoding="async" width="1131" height="1600"><span class="cat" style="background:rgba(19,26,38,.82);color:#fff;">Past Event</span></div>
-        <div class="article-body">
-          <span class="src">IEEE Entrepreneurship, Sri Lanka · 22 September 2026</span>
-          <h3>From Research to Reality — AR/VR Entrepreneurship Opportunities</h3>
-          <span class="read">Read the recap →</span>
-        </div>
-      </a>
-
-      <a class="article-card reveal" style="--d:.1s" href="ar.html">
-        <div class="article-cover cover-flyer" data-num="—03"><img class="cover-img" src="assets/images/events/code-champ-2026-workshop-07-ar-game-development.png" alt="Code Champ 2026 Workshop 07 flyer — Augmented Reality and Game Development, with speaker Dr. Yasas Sri Wickramasinghe" loading="lazy" decoding="async" width="1045" height="1045"><span class="cat" style="background:rgba(19,26,38,.82);color:#fff;">Past Event</span></div>
-        <div class="article-body">
-          <span class="src">Code Champ 2026 · 20 August 2026</span>
-          <h3>Workshop 07: Augmented Reality and Game Development</h3>
-          <span class="read">Try AR on your phone →</span>
-        </div>
-      </a>
-
-      <a class="article-card reveal" style="--d:.15s" href="news.html#recent">
-        <div class="article-cover cover-flyer" data-num="—04"><img class="cover-img" src="assets/images/events/code-with-wie-2026-workshop-01-architecting-augmented-tomorrow.jpg" alt="CODE with WIE 2026 Workshop 01 flyer — Architecting the Augmented Tomorrow, with speaker Dr. Yasas Sri Wickramasinghe, 11 July 2026, via Google Meet" loading="lazy" decoding="async" width="1024" height="1280"><span class="cat" style="background:rgba(19,26,38,.82);color:#fff;">Past Event</span></div>
-        <div class="article-body">
-          <span class="src">IEEE WIE Sri Lanka · 11 July 2026</span>
-          <h3>Workshop 01: Architecting the Augmented Tomorrow</h3>
-          <span class="read">See event details →</span>
-        </div>
-      </a>
-
-    </div>
-    <div class="reveal" style="text-align:center; margin-top:36px;">
-      <a class="btn btn-solid" href="speaking.html">Invite Me to Speak <span class="arrow">→</span></a>
-    </div>
+  <div class="m-rows">
+    <div class="m-does"><h3>Research &amp; Publications</h3><p>Papers in AR, XR and HCI, from study design to journal and conference publications.</p><p><a class="m-link" href="research.html">My research</a></p></div>
+    <div class="m-does"><h3>Teaching &amp; Supervision</h3><p>Master's courses in information systems, databases and project management, plus capstone and thesis supervision.</p><p><a class="m-link" href="teaching.html">My teaching</a> <a class="m-link" href="students.html">For prospective students</a></p></div>
+    <div class="m-does"><h3>XR &amp; Software Development</h3><p>Immersive prototypes and web products, built with Unity, OpenXR and the usual web stack.</p><p><a class="m-link" href="products.html">What I've built</a></p></div>
+    <div class="m-does"><h3>Talks &amp; Consulting</h3><p>Workshops, talks and consulting on immersive tech, XR user research and teaching. We agree the scope up front.</p><p><a class="m-link" href="work-with-me.html">How I work</a> <a class="m-link" href="workshops.html">Team workshops</a></p></div>
   </div>
 </section>
 
-<!-- IN THE NEWS -->
-<section class="section soft" id="news">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">In the News</span>
-      <h2>In the <em>news</em></h2>
-      <p>Talks, research visits and outreach.</p>
-    </div>
-
-    <a class="stage-spot reveal" href="nzgdc/">
-      <div class="stage-mosaic">
-        <figure class="m-main"><img src="assets/images/news/nzgdc-2026/stage-title-800.webp" srcset="assets/images/news/nzgdc-2026/stage-title-800.webp 800w, assets/images/news/nzgdc-2026/stage-title-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 940px) 60vw, 520px" alt="Dr. Yasas Sri Wickramasinghe smiling at the NZGDC 2026 lectern beneath his title slide, ‘Designing Shared Worlds Across Distance — What Multiplayer AR Research Taught Me’" width="1600" height="1067" loading="lazy" decoding="async"/><span class="m-tag">NZGDC 2026 · Auckland</span></figure>
-        <figure class="m-side"><img src="assets/images/news/nzgdc-2026/backdrop-600.webp" srcset="assets/images/news/nzgdc-2026/backdrop-600.webp 600w, assets/images/news/nzgdc-2026/backdrop-1000.webp 1000w" sizes="(max-width: 640px) 48vw, (max-width: 940px) 40vw, 300px" alt="Yasas standing in front of the NZGDC 2026 ‘Shaping Our World’ backdrop, with the Auckland skyline behind him" width="1000" height="1250" loading="lazy" decoding="async"/></figure>
-        <figure class="m-a"><img src="assets/images/news/nzgdc-2026/stage-ar-camera-700.webp" alt="Presenting the slide ‘Most players turn the AR camera off’: only about 7% of surveyed location-based game players regularly used it" width="700" height="467" loading="lazy" decoding="async"/></figure>
-        <figure class="m-b"><img src="assets/images/news/nzgdc-2026/stage-hands-700.webp" alt="Mid-explanation at the lectern, in front of the ‘Hide-and-seek across distance’ chapter slide" width="700" height="467" loading="lazy" decoding="async"/></figure>
-      </div>
-      <div class="stage-spot-body">
-        <span class="src">NZGDC 2026 · Auckland · 1 October 2026</span>
-        <h3>Designing Shared Worlds Across Distance</h3>
-        <p>On stage at the New Zealand Game Developers Conference with what three multiplayer AR games and 128 players taught me about playing together from apart — and six rules for building the next one.</p>
-        <span class="read">Slides, six rules &amp; papers <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-
-    <div class="grid-3">
-
-      <a class="article-card reveal" style="--d:.05s" href="news.html">
-        <div class="article-cover" data-num="—02"><img class="cover-img" src="assets/images/news/falling-walls-cohort-2024.jpg" alt="Official Falling Walls Lab Aotearoa New Zealand 2024 cohort collage of all nineteen participants, including Dr. Yasas Sri Wickramasinghe" loading="lazy" decoding="async" width="1400" height="797"><span class="cat">Falling Walls Lab</span></div>
-        <div class="article-body">
-          <span class="src">Royal Society Te Apārangi · 2024</span>
-          <h3>Breaking the Wall of Loneliness Through Play</h3>
-          <span class="read">Watch &amp; read →</span>
-        </div>
-      </a>
-
-      <a class="article-card reveal" style="--d:.1s" href="news.html">
-        <div class="article-cover" data-num="—03"><img class="cover-img" src="assets/images/news/nzgdc-2023-panel.jpg" alt="Yasas Sri Wickramasinghe presenting on the AR game development panel at NZGDC 2023, alongside fellow panelists" loading="lazy" decoding="async" width="2822" height="2026"><span class="cat">NZGDC 2023</span></div>
-        <div class="article-body">
-          <span class="src">YouTube · Panel</span>
-          <h3>Talking AR Game Design on the National Stage</h3>
-          <span class="read">Watch the panel →</span>
-        </div>
-      </a>
-
-    </div>
-    <div class="reveal" style="text-align:center; margin-top:36px;">
-      <a class="btn btn-solid" href="news.html">See All News &amp; Highlights <span class="arrow">→</span></a>
+<section class="m-sec m-red" id="platform" aria-labelledby="platform-title">
+  <div class="m-headrow">
+    <h2 class="m-h1" id="platform-title">Get in touch</h2>
+    <div class="m-lede">
+      <p>Book a chat, invite me to speak, read the blog or ask a question on the forum, all at <a class="m-link" href="app/#/">yasassri.me/app</a>.</p>
     </div>
   </div>
-</section>
-
-<!-- OFF THE CLOCK / INSTAGRAM -->
-<section class="section" id="travel">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow" style="justify-content:center">Off the Clock</span>
-      <h2>Outside work: <em>travel</em></h2>
-      <p>When I'm not researching AR or teaching, I'm usually somewhere new with a camera. Follow along on Instagram <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">@yasassri.me</a>.</p>
-    </div>
-    <div class="reveal" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; justify-items:center; margin-top:8px;">
-      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DZw8LbJj8aQ/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:300px; padding:0; width:100%;">
-        <div style="padding:16px;"><a href="https://www.instagram.com/p/DZw8LbJj8aQ/" target="_blank" rel="noopener" style="text-decoration:none;">View this post on Instagram</a></div>
-      </blockquote>
-      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DYjxUWMjyox/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:300px; padding:0; width:100%;">
-        <div style="padding:16px;"><a href="https://www.instagram.com/p/DYjxUWMjyox/" target="_blank" rel="noopener" style="text-decoration:none;">View this post on Instagram</a></div>
-      </blockquote>
-      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DQWOcmcjyw_/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:300px; padding:0; width:100%;">
-        <div style="padding:16px;"><a href="https://www.instagram.com/p/DQWOcmcjyw_/" target="_blank" rel="noopener" style="text-decoration:none;">View this post on Instagram</a></div>
-      </blockquote>
-      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DSHiJKCkmF7/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:300px; padding:0; width:100%;">
-        <div style="padding:16px;"><a href="https://www.instagram.com/p/DSHiJKCkmF7/" target="_blank" rel="noopener" style="text-decoration:none;">View this post on Instagram</a></div>
-      </blockquote>
-      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DCtQ9u4pXAI/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:300px; padding:0; width:100%;">
-        <div style="padding:16px;"><a href="https://www.instagram.com/p/DCtQ9u4pXAI/" target="_blank" rel="noopener" style="text-decoration:none;">View this post on Instagram</a></div>
-      </blockquote>
-      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/C3XI45QBHRz/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:300px; padding:0; width:100%;">
-        <div style="padding:16px;"><a href="https://www.instagram.com/p/C3XI45QBHRz/" target="_blank" rel="noopener" style="text-decoration:none;">View this post on Instagram</a></div>
-      </blockquote>
-    </div>
-    <div class="reveal" style="text-align:center; margin-top:36px;">
-      <a class="btn btn-solid" href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Follow @yasassri.me on Instagram <span class="arrow">↗</span></a>
-    </div>
-  </div>
-</section>
-<script>
-  // Instagram's embed script is heavy; load it only when the travel section is about to scroll into view.
-  (function () {
-    var section = document.getElementById("travel");
-    var load = function () { var s = document.createElement("script"); s.async = true; s.src = "https://www.instagram.com/embed.js"; document.body.appendChild(s); };
-    if (!section || !("IntersectionObserver" in window)) { load(); return; }
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
-    }, { rootMargin: "600px 0px" });
-    io.observe(section);
-  })();
-</script>
-
-<!-- SERVICES -->
-<section class="section soft">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">What I Do</span>
-      <h2>What I <em>do</em></h2>
-      <p>Research, teaching, software and the occasional talk.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service reveal">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <h3>Research &amp; Publications</h3>
-        <p>Papers in AR, XR and HCI, from study design to journal and conference publications.</p>
-        <a class="more" href="research.html">Learn more <span class="arrow">→</span></a>
-      </div>
-      <div class="service reveal" style="--d:.1s">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-        <h3>Teaching &amp; Supervision</h3>
-        <p>Master's courses in information systems, databases and project management, plus capstone and thesis supervision.</p>
-        <a class="more" href="teaching.html">Learn more <span class="arrow">→</span></a>
-        <a class="more" href="students.html" style="margin-top:6px;">For prospective students <span class="arrow">→</span></a>
-      </div>
-      <div class="service reveal" style="--d:.05s">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <h3>XR &amp; Software Development</h3>
-        <p>Immersive prototypes and web products, built with Unity, OpenXR and the usual web stack.</p>
-        <a class="more" href="research.html">Learn more <span class="arrow">→</span></a>
-      </div>
-      <div class="service reveal" style="--d:.15s">
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
-        <h3>Talks &amp; Consulting</h3>
-        <p>Workshops, talks and consulting on immersive tech, XR user research and teaching. We agree the scope up front.</p>
-        <a class="more" href="work-with-me.html">Work with me <span class="arrow">→</span></a>
-      </div>
-    </div>
+  <div class="m-cols4">
+    <a class="m-item" href="app/#/consult"><h3>Book a free consultation</h3><p>30–45 min on education, research or career guidance, no charge.</p></a>
+    <a class="m-item" href="speaking.html"><h3>Invite me to speak</h3><p>My talks, a speaker kit, and how to invite me.</p></a>
+    <a class="m-item" href="app/#/blog"><h3>Read the blog</h3><p>Writing on HCI, AR/VR, software engineering and education.</p></a>
+    <a class="m-item" href="app/#/forum"><h3>Join the forum</h3><p>Ask questions, help peers, and stay connected as a community.</p></a>
   </div>
 </section>
 
@@ -1250,128 +914,118 @@
   </div>
 </section>
 
-<!-- BIG CTA -->
-<section class="section soft">
-  <div class="container">
-    <div class="bigcta reveal">
-      <div class="bigcta-text">
-        <span class="eyebrow">Collaboration</span>
-        <h2>Consulting, workshops, talks &amp; <em style="color:#6ea0ff">research</em></h2>
-        <p>For an immersive or learning project, a team workshop, a keynote or a research collaboration — see how I work, or just say hello.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn" href="work-with-me.html">Work With Me <span class="arrow">→</span></a>
-          <a class="btn" href="case-studies.html" style="background:transparent;border-color:rgba(255,255,255,.32);color:#fff">Case Studies</a>
-        </div>
-      </div>
-      <div class="bigcta-visual">
-        <svg width="100%" height="200" viewBox="0 0 400 200" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <polyline points="20,170 90,150 160,120 230,130 300,70 380,30" stroke="#6ea0ff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
-          <circle cx="380" cy="30" r="5" fill="#6ea0ff"/>
-        </svg>
-        <div class="locstat"><span class="coords">43.53° S, 172.63° E</span><small>Ōtautahi Christchurch — collaborating worldwide</small></div>
-      </div>
+<!-- TRAVEL — six posts from Instagram as plain photos, so the page doesn't load
+     Instagram's embed script. Copies of assets/cv-room/instagram/*.jpg. -->
+<section class="m-sec" id="travel" aria-labelledby="travel-title">
+  <div class="m-headrow">
+    <h2 class="m-h1" id="travel-title">Outside work: travel</h2>
+    <div class="m-lede">
+      <p>When I'm not researching AR or teaching, I'm usually somewhere new with a camera.</p>
+      <a class="m-link" href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Follow @yasassri.me on Instagram</a>
     </div>
   </div>
+  <ul class="m-trip">
+    <li style="--r: 675"><a href="https://www.instagram.com/p/DZw8LbJj8aQ/" target="_blank" rel="noopener"><img src="assets/images/home/travel-DZw8LbJj8aQ.webp" alt="Yasas beside a red SUV on a mountain road under low cloud (opens the post on Instagram)" width="675" height="900" loading="lazy" decoding="async"/></a></li>
+    <li style="--r: 900"><a href="https://www.instagram.com/p/DYjxUWMjyox/" target="_blank" rel="noopener"><img src="assets/images/home/travel-DYjxUWMjyox.webp" alt="Yasas on a footbridge with snowy mountains behind (opens the post on Instagram)" width="900" height="900" loading="lazy" decoding="async"/></a></li>
+    <li style="--r: 675"><a href="https://www.instagram.com/p/DQWOcmcjyw_/" target="_blank" rel="noopener"><img src="assets/images/home/travel-DQWOcmcjyw_.webp" alt="A red SUV on a snow-covered road (opens the post on Instagram)" width="675" height="900" loading="lazy" decoding="async"/></a></li>
+    <li style="--r: 675"><a href="https://www.instagram.com/p/DSHiJKCkmF7/" target="_blank" rel="noopener"><img src="assets/images/home/travel-DSHiJKCkmF7.webp" alt="Yasas standing beside a tall steel Sony sign (opens the post on Instagram)" width="675" height="900" loading="lazy" decoding="async"/></a></li>
+    <li style="--r: 720"><a href="https://www.instagram.com/p/DCtQ9u4pXAI/" target="_blank" rel="noopener"><img src="assets/images/home/travel-DCtQ9u4pXAI.webp" alt="Yasas wearing a mixed-reality headset (opens the post on Instagram)" width="720" height="900" loading="lazy" decoding="async"/></a></li>
+    <li style="--r: 1348"><a href="https://www.instagram.com/p/C3XI45QBHRz/" target="_blank" rel="noopener"><img src="assets/images/home/travel-C3XI45QBHRz.webp" alt="Yasas beside a green campervan on a coastal road (opens the post on Instagram)" width="1348" height="900" loading="lazy" decoding="async"/></a></li>
+  </ul>
 </section>
 
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="container">
-    <div class="section-head center reveal" style="margin-inline:auto;">
-      <span class="eyebrow" style="justify-content:center;">FAQ</span>
-      <h2>Frequently asked <em>questions</em></h2>
-    </div>
+<!-- FAQ — same questions as the FAQPage data in the head -->
+<section class="m-sec m-sec--join" id="faq" aria-labelledby="faq-title">
+  <div class="m-two">
+    <h2 class="m-h1" id="faq-title">Frequently asked questions</h2>
     <div class="faq">
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>Who is Dr. Yasas Sri Wickramasinghe?</summary>
         <p>Dr. Yasas Sri Wickramasinghe is an augmented reality researcher, university lecturer and software engineer based in Christchurch, New Zealand. He is a Postdoctoral Researcher at HIT Lab NZ (University of Canterbury) and a Senior Lecturer at Yoobee College of Creative Innovation.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>What does Yasas Sri Wickramasinghe research?</summary>
         <p>His research focuses on location-based augmented reality (AR), spatial computing and human-computer interaction (HCI) — in particular multiplayer AR games that connect remote players and places, some of it with industry research partners.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>Where does he teach?</summary>
-        <p>He is a Senior Lecturer at Yoobee College of Creative Innovation, teaching postgraduate information systems and project management, including the Master of Business Informatics (MBI) programme across the Auckland and Christchurch campuses. See his <a href="students.html" style="color:var(--accent);font-weight:600;">guide for prospective students</a> for programme details.</p>
+        <p>He is a Senior Lecturer at Yoobee College of Creative Innovation, teaching postgraduate information systems and project management, including the Master of Business Informatics (MBI) programme across the Auckland and Christchurch campuses. See his <a href="students.html">guide for prospective students</a> for programme details.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>What web products has he built?</summary>
-        <p>He has designed and built <a href="products.html" style="color:var(--accent);font-weight:600;">HouseScout</a> (a property-intelligence dashboard for Christchurch home buyers), PathFinder (a planning platform for Sri Lankan students applying to postgraduate study in New Zealand) and Faro (a machine-learning flight-fare timing assistant). See the <a href="products.html" style="color:var(--accent);font-weight:600;">Products</a> page.</p>
+        <p>He has designed and built <a href="products.html">HouseScout</a> (a property-intelligence dashboard for Christchurch home buyers), PathFinder (a planning platform for Sri Lankan students applying to postgraduate study in New Zealand) and Faro (a machine-learning flight-fare timing assistant). See the <a href="products.html">Products</a> page.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>How can I get in touch?</summary>
-        <p>Organisations can request a discovery call on the <a href="work-with-me.html" style="color:var(--accent);font-weight:600;">Work With Me</a> page, event organisers will find talks and a speaker kit on the <a href="speaking.html" style="color:var(--accent);font-weight:600;">Speaking</a> page, and anyone can use the <a href="contact.html" style="color:var(--accent);font-weight:600;">contact page</a> for research collaborations, mentorship and general questions.</p>
+        <p>Organisations can request a discovery call on the <a href="work-with-me.html">Work With Me</a> page, event organisers will find talks and a speaker kit on the <a href="speaking.html">Speaking</a> page, and anyone can use the <a href="contact.html">contact page</a> for research collaborations, mentorship and general questions.</p>
       </details>
-      <details class="faq-item reveal">
+      <details class="faq-item">
         <summary>Can I hire him for consulting, workshops or a keynote?</summary>
-        <p>Yes. For organisations he offers an XR Opportunity Sprint, immersive UX and playtest evaluation, and EdTech advisory; hands-on <a href="workshops.html" style="color:var(--accent);font-weight:600;">team workshops</a> on topics from web security and Agile to machine learning and AI-assisted building; and keynotes on multiplayer AR, spatial computing and workplace conflict. Engagements are scoped with a fixed fee agreed up front and run remotely worldwide or in person in New Zealand.</p>
+        <p>Yes. For organisations he offers an XR Opportunity Sprint, immersive UX and playtest evaluation, and EdTech advisory; hands-on <a href="workshops.html">team workshops</a> on topics from web security and Agile to machine learning and AI-assisted building; and keynotes on multiplayer AR, spatial computing and workplace conflict. Engagements are scoped with a fixed fee agreed up front and run remotely worldwide or in person in New Zealand.</p>
       </details>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-news">
-        <h3>Stay in the loop</h3>
-        <p>Join my research notes for occasional insights on AR, XR and immersive media.</p>
-        <form class="nl-form" onsubmit="location.href='app/#/newsletter?email='+encodeURIComponent(this.querySelector('input').value);return false;">
-          <input type="email" placeholder="Your email address" aria-label="Email address"/>
-          <button class="btn btn-solid" type="submit">Join</button>
-        </form>
-      </div>
-      <div class="footer-col">
-        <h4>Work With Me</h4>
-        <a href="work-with-me.html">Consulting</a>
-        <a href="speaking.html">Speaking</a>
-        <a href="workshops.html">Workshops</a>
-        <a href="case-studies.html">Case Studies</a>
-        <a href="media.html">Media</a>
-      </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="about.html">About</a>
-        <a href="research.html">Research</a>
-        <a href="teaching.html">Teaching</a>
-        <a href="students.html">Students</a>
-        <a href="products.html">Products</a>
-        <a href="news.html">News</a>
-        <a href="blogs.html">Writing</a>
-        <a href="contact.html">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
-        <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
-      </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus — founder ↗</a>
-        <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
-        <a href="playbook.html">AR Design Playbook (free)</a>
-        <a href="ar.html">Try AR on your phone</a>
-        <a href="app/#/book">The Collaboration Reflex (Book)</a>
-        <a href="cv/">Curriculum Vitae</a>
-        <a href="research.html">Publications</a>
-        <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-logo">Yasas Sri Wickramasinghe</div>
-      <small>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</small>
+<!-- BACK PAGE -->
+<footer class="m-foot m-ink">
+  <div class="m-foot-news">
+    <h2 class="m-h2">Research notes, occasionally</h2>
+    <div>
+      <p>Notes on AR, immersive media, spatial computing, and lessons from building XR, a few times a year. One list, managed on the platform. Unsubscribe anytime, no account needed.</p>
+      <form class="m-news" onsubmit="location.href='app/#/newsletter?email='+encodeURIComponent(this.querySelector('input').value);return false;">
+        <input type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required/>
+        <button class="btn btn-solid" type="submit">Subscribe</button>
+      </form>
     </div>
   </div>
+  <nav class="m-foot-cols" aria-label="Footer">
+    <div>
+      <h3>Work with me</h3>
+      <a href="work-with-me.html">Consulting</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="media.html">Media</a>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="students.html">Students</a>
+      <a href="products.html">Products</a>
+      <a href="news.html">News</a>
+      <a href="blogs.html">Writing</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus, founder ↗</a>
+      <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
+      <a href="playbook.html">AR Design Playbook (free)</a>
+      <a href="ar.html">Try AR on your phone</a>
+      <a href="app/#/book">The Collaboration Reflex (book)</a>
+      <a href="cv/">Curriculum Vitae</a>
+      <a href="research.html">Publications</a>
+      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
+    </div>
+  </nav>
+  <p class="m-foot-word" aria-hidden="true">YASAS.SRI</p>
+  <p class="m-foot-end"><span>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</span><span>Ōtautahi Christchurch, collaborating worldwide. 43.53° S, 172.63° E</span></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
 <script src="assets/js/premium.js"></script>
 <script src="assets/js/cover.js"></script>
 <script src="assets/js/island.js"></script>
-<script src="assets/js/toc.js"></script>
 <script src="assets/js/hunt.js" defer></script>
 <script src="app/js/firebase-config.js"></script>
 <script src="assets/js/pg-interest.js"></script>

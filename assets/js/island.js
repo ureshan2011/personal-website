@@ -94,9 +94,9 @@
   isl.addEventListener("focusin", function () { if (state === "read") { hoverHold = true; set("nav"); } });
 
   // ---- sections → label ----
-  var NAMES = { top: "The cover", "start-here": "In this issue", voices: "Student voices", about: "About", ventures: "Three brands",
-    "blended-teaching": "Free lessons", "study-nz": "Study in New Zealand", platform: "The platform", work: "Selected work",
-    book: "The book", "upcoming-events": "Upcoming talks", news: "In the news", travel: "Off the clock", testimonials: "Kind words", faq: "Questions" };
+  var NAMES = { top: "The cover", "start-here": "In this issue", voices: "Student voices", about: "About", ventures: "For Sri Lanka",
+    "blended-teaching": "Free lessons", "study-nz": "Study in New Zealand", platform: "Get in touch", work: "Research",
+    book: "The book", "upcoming-events": "Talks and workshops", news: "In the news", travel: "Outside work", testimonials: "Kind words", faq: "Questions" };
   var secs = Array.prototype.filter.call(document.querySelectorAll("body > header, body > section"), function (s) { return !s.hidden; }).map(function (s) {
     var h = s.querySelector("h2");
     var label = s.getAttribute("data-isl-label") || NAMES[s.id] || (h ? h.textContent.replace(/\s+/g, " ").trim() : "");
@@ -114,7 +114,7 @@
     // use the pill's live size, so the ring follows it frame by frame while it morphs
     var w = isl.offsetWidth, h = isl.offsetHeight;
     if (!w || !h) return;
-    var rw = w + RP * 2 - 2.5, rh = h + RP * 2 - 2.5, r = rh / 2, o = 1.25;
+    var rw = w + RP * 2 - 2.5, rh = h + RP * 2 - 2.5, r = 0, o = 1.25;
     var d = "M" + (o + rw / 2) + " " + o + "H" + (o + rw - r) + "A" + r + " " + r + " 0 0 1 " + (o + rw - r) + " " + (o + rh) + "H" + (o + r) + "A" + r + " " + r + " 0 0 1 " + (o + r) + " " + o + "Z";
     ring.setAttribute("width", w + RP * 2); ring.setAttribute("height", h + RP * 2);
     ring.style.left = ring.style.top = -RP + "px";

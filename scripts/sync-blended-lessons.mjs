@@ -578,7 +578,7 @@ ${JSON.stringify(data, null, 2)}
 `;
 }
 
-/* Home and Teaching carry the same teaser; `tone` picks the surface. */
+/* The Teaching page's teaser; `tone` picks the surface. */
 function renderTeaser(snap, tone) {
   const s = stats(snap);
   const bySlug = new Map(allLessons(snap).map((l) => [l.slug, l]));
@@ -613,6 +613,45 @@ function renderTeaser(snap, tone) {
     <a class="bt-stage reveal" style="--d:.12s" href="lessons.html" aria-label="See every lesson">${windows}
     </a>
   </div>
+</section>
+`;
+}
+
+/* The homepage has its own look (assets/css/cover.css), so it gets its own
+   markup: a photo, the course list on vermilion, then three lessons to open. */
+function renderHomeLessons(snap) {
+  const s = stats(snap);
+  const bySlug = new Map(allLessons(snap).map((l) => [l.slug, l]));
+  const shots = HERO_SLUGS.map((slug) => {
+    const l = bySlug.get(slug);
+    return `
+    <li><a href="${onSite(slug) || l.url}"><figure>${shot(slug, { code: l.course?.code, sizes: '(max-width: 700px) 78vw, 33vw', cls: 'm-shot', uid: '-home' })}</figure><b>${esc(l.title)}</b><span>${esc(l.course?.code || '')}</span></a></li>`;
+  }).join('');
+  const rows = snap.courses
+    .map(
+      (c) => `
+        <li><a href="lessons.html#${c.slug}"><span>${esc(c.name)}<small>${esc(c.code)}</small></span><b>${c.lessons.length}<span class="vh"> lessons</span></b></a></li>`,
+    )
+    .join('');
+  return `
+<section class="m-red" id="blended-teaching" aria-labelledby="bt-teaser-title">
+  <div class="m-split">
+    <figure class="m-fill" data-cv-reveal><img src="assets/images/home/lessons-classroom-960.webp" srcset="assets/images/home/lessons-classroom-720.webp 720w, assets/images/home/lessons-classroom-960.webp 960w" sizes="(max-width: 900px) 100vw, 50vw" alt="Yasas teaching a master's class in a computer lab" width="960" height="748" loading="lazy" decoding="async"/></figure>
+    <div class="m-pane">
+      <h2 class="m-h1" id="bt-teaser-title">You can try my lessons right now.</h2>
+      <div>
+        <p class="m-lede">I've built ${s.lessons} interactive lessons for the ${WORDS[s.courses] || s.courses} Master of Business Informatics courses I teach. They run in your browser, they're free, and you don't have to sign up for anything.</p>
+        <ul class="m-courses">${rows}
+        </ul>
+        <div class="m-acts">
+          <a class="btn btn-solid" href="lessons.html">See all ${s.lessons} lessons</a>
+          <a class="btn" href="lessons.html#scrum-studio">Play with the 3D Scrum studio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="m-shots">${shots}
+  </ul>
 </section>
 `;
 }
@@ -682,7 +721,7 @@ async function render(snap) {
       'lesson-count': String(s.lessons),
       synced: `This list was last updated from the lessons site on ${prettyDate(snap.syncedAt)}.`,
     },
-    'index.html': { 'home-teaser': renderTeaser(snap, 'dark') },
+    'index.html': { 'home-teaser': renderHomeLessons(snap) },
     'teaching.html': { 'teaching-teaser': renderTeaser(snap, 'light') },
     'llms-full.txt': { 'llms-lessons': renderLlms(snap) },
   };
