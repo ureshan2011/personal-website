@@ -28,6 +28,8 @@
    }
    ========================================================================== */
 window.STUDENT_VOICES = [];
+/* One line shown beside the heading, e.g. where the quotes come from. Optional. */
+window.STUDENT_VOICES_NOTE = "";
 
 /* ==========================================================================
    Quote grid — first three entries are featured, the rest sit behind a
@@ -43,6 +45,9 @@ window.STUDENT_VOICES = [];
   var section = document.getElementById("testimonials");
   if (globe) globe.hidden = false;
   if (section) section.hidden = false;
+
+  var note = document.getElementById("voicesNote");
+  if (note) note.textContent = window.STUDENT_VOICES_NOTE || "";
 
   var featured = document.getElementById("tgridFeatured");
   var more = document.getElementById("tgridMore");
@@ -68,8 +73,8 @@ window.STUDENT_VOICES = [];
   if (!rest.length) { toggle.parentElement.hidden = true; return; }
   rest.forEach(function (d) { more.appendChild(card(d)); });
 
-  var openLabel = "View more perspectives (+" + rest.length + ")";
-  var closeLabel = "Show fewer perspectives";
+  var openLabel = "More from students (+" + rest.length + ")";
+  var closeLabel = "Show fewer";
   toggle.textContent = openLabel;
   toggle.addEventListener("click", function () {
     var open = more.classList.toggle("open");
