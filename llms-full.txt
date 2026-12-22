@@ -55,15 +55,11 @@ forty-five real, anonymised workplace conflicts to show when collaboration
 works, when it backfires, and what to do instead. Free download at
 yasassri.me/app/#/book; sign-in required, takes under a minute.
 
-**Upcoming talks & workshops.** Two engagements on the calendar, or invite
-me for something similar: Presenting on VR Presence & Motion Sickness (VRST
-2026, Sendai, Japan, 16–18 November 2026) — ICITR 2026 Workshop 01: Designing
-Shared Worlds Across Distance (University of Moratuwa, online, 27 November 2026, 1:00–4:00 PM Sri Lanka time).
-Full details at yasassri.me/news.html.
-
 **Just wrapped.** Talks and workshops delivered this year, with the material
-and demos still online: Designing Shared Worlds Across Distance (NZGDC 2026,
-Auckland, 1 October 2026; slides, the six rules and papers at
+and demos still online: Designing Shared Worlds Across Distance, Workshop 01
+(ICITR 2026, University of Moratuwa, online, 27 November 2026); VR Presence &
+Motion Sickness paper (VRST 2026, Sendai, Japan, 16–18 November 2026); Designing
+Shared Worlds Across Distance (NZGDC 2026, Auckland, 1 October 2026; slides, the six rules and papers at
 yasassri.me/nzgdc/) — From Research to Reality — AR/VR Entrepreneurship
 Opportunities (IEEE Entrepreneurship, Sri Lanka, 22 September 2026) — Code
 Champ 2026 Workshop 07: Augmented Reality and Game Development (20 August
@@ -207,6 +203,10 @@ mobile AR apps and VR web applications in Sri Lanka; Microsoft Imagine Cup
 Runner-Up 2015.
 
 **Publication index.**
+2026 — The Role of Display Type and Camera Perspective in Shaping VR Presence
+and Motion Sickness. Wickramasinghe, Y.S., & Lindeman, R.W. — 32nd ACM Symposium
+on Virtual Reality Software and Technology (VRST 2026). ACM, 1–10. Open access.
+DOI: 10.1145/3822517.3848658.
 2025 — Evaluating Spatial Decision-Making and Player Experience in a Remote
 Multiplayer Augmented Reality Hide-and-Seek Game. Wickramasinghe, Y.S.,
 Lukosch, H.K., Everett, J., & Lukosch, S. — Multimodal Technologies and
@@ -607,30 +607,24 @@ lecturer who teaches the programme, not an official college page.
 
 ## News — https://www.yasassri.me/news.html
 
-On stage, in the field & in the news. Upcoming talks and workshops, invited
-talks, international research collaborations, media appearances, and
+On stage, in the field & in the news. Talks and workshops, international research collaborations, media appearances, and
 community outreach — moments where augmented reality research meets real
 people and places.
 
-**Upcoming events.**
-VRST 2026 — Presenting on VR Presence and Motion Sickness. 16–18 November
-2026, talk time TBC, RIEC, Tohoku University, Sendai, Japan. I'm presenting
-my paper "The Role of Display Type and Camera Perspective in Shaping VR
-Presence and Motion Sickness" at the 32nd ACM Symposium on Virtual Reality
-Software and Technology (VRST 2026). My presentation slot is still to be
-confirmed by the organisers. Conference site: https://vrst.acm.org/vrst2026/
-ICITR 2026 — Workshop 01: Designing Shared Worlds Across Distance. 27 November 2026, 1:00–4:00 PM (Sri Lanka time), online session, ICITR 2026, University of Moratuwa.
-I'm leading Workshop 01 of ICITR 2026 — the 11th International Conference on
+**Recently delivered.** ICITR 2026 — Workshop 01: Designing Shared Worlds
+Across Distance. 27 November 2026, 1:00–4:00 PM (Sri Lanka time), online,
+University of Moratuwa. Workshop 01 of the 11th International Conference on
 Information Technology Research (1–2 December 2026), organised by the
-Information Technology Research Unit at the University of Moratuwa, Sri
-Lanka. "Designing Shared Worlds Across Distance: What Multiplayer AR Research
-Taught Me" explores the design and development of location-based multiplayer
-AR games, and how augmented reality becomes a core gameplay mechanic that
-connects remote players through shared immersive experiences. The workshop
-runs on 27 November 2026, 1:00–4:00 PM Sri Lanka time. Official programme:
-https://icitr.uom.lk/workshops/
-
-**Recently delivered.** NZGDC 2026 — Designing Shared Worlds Across Distance.
+Information Technology Research Unit. "Designing Shared Worlds Across Distance:
+What Multiplayer AR Research Taught Me" covered the design and development of
+location-based multiplayer AR games, and how augmented reality becomes a core
+gameplay mechanic that connects remote players.
+VRST 2026 — VR Presence and Motion Sickness. 16–18 November 2026, RIEC, Tohoku
+University, Sendai, Japan. Paper with Robert W. Lindeman: "The Role of Display
+Type and Camera Perspective in Shaping VR Presence and Motion Sickness", 32nd ACM
+Symposium on Virtual Reality Software and Technology. Open access:
+https://doi.org/10.1145/3822517.3848658
+NZGDC 2026 — Designing Shared Worlds Across Distance.
 1 October 2026, 3:00–3:30 PM (NZDT), NZ International Convention Centre,
 Auckland. I spoke at NZGDC 2026 in Auckland on "Designing Shared Worlds Across
 Distance: Lessons from Multiplayer AR Game Research" — what three multiplayer
@@ -734,7 +728,7 @@ https://www.yasassri.me/work-with-me.html#discovery
 
 Talks that turn research into something people use — on multiplayer augmented
 reality, spatial computing and, from his book, why teams reach for the wrong
-answer to conflict. Where he speaks and presents (past and scheduled): NZGDC (2023 panel, 2026
+answer to conflict. Where he speaks and presents: NZGDC (2023 panel, 2026
 talk), IEEE VR (2025 paper), ACM VRST (2026 paper), OzCHI (2025 paper), ACM
 SUI (2024 paper), Falling Walls Lab Aotearoa NZ (2024 pitch), Tohoku University
 RIEC (2025 invited talk), IEEE Women in Engineering Sri Lanka (2026 workshop),
