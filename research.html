@@ -9,7 +9,7 @@
 <meta name="author" content="Yasas Sri Wickramasinghe"/>
 <meta name="keywords" content="Yasas Sri Wickramasinghe, augmented reality researcher, AR researcher, augmented reality lecturer, AR lecturer, spatial computing, extended reality, XR researcher, human-computer interaction, HCI, location-based AR, immersive technology, virtual reality, mixed reality, HIT Lab NZ, University of Canterbury"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
-<meta name="theme-color" content="#4b6bff"/>
+<meta name="theme-color" content="#121110"/>
 <link rel="canonical" href="https://www.yasassri.me/research.html"/>
 <link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
 <!-- Open Graph -->
@@ -213,9 +213,10 @@
   ]
 }
 </script>
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
-<link href="assets/css/fonts.css" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="assets/css/shell.css" rel="stylesheet"/>
 <link href="assets/css/redesign.css" rel="stylesheet"/>
+<link href="assets/css/site.css" rel="stylesheet"/>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
 <script>
@@ -227,44 +228,70 @@
 </head>
 <body>
 
-<div class="progress-bar"></div>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Yasas Sri <em>Wickramasinghe</em></a>
-    <div class="nav-links">
-      <a class="active" href="research.html">Research</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="students.html">Students</a>
-      <a href="products.html">Products</a>
-      <a href="news.html">News</a>
-      <a href="blogs.html">Writing</a>
-      <a href="about.html">About</a>
-      <a href="app/#/">Platform <span class="nav-badge">New</span></a>
-      <a href="contact.html">Contact</a>
-      <a class="btn btn-solid" href="work-with-me.html">Work With Me <span class="arrow">→</span></a>
+<!-- shell:nav active=research -->
+<div class="isl-dock">
+  <div class="isl" data-isl data-isl-round data-state="nav">
+    <svg class="isl-ring" data-isl-ring aria-hidden="true" focusable="false" width="0" height="0">
+      <path data-isl-ring-track fill="none"/>
+      <path data-isl-ring-fill fill="none" stroke-linecap="round"/>
+    </svg>
+    <a class="isl-me" href="index.html" aria-label="Dr. Yasas Sri Wickramasinghe, home page">
+      <img src="assets/images/home/island-avatar.webp" alt="" width="128" height="128"/>
+      <i class="isl-live" aria-hidden="true"></i>
+    </a>
+    <div class="isl-stage">
+      <nav class="isl-panel isl-p-nav is-on" data-panel="nav" aria-label="Main">
+        <a class="isl-name" href="index.html">Yasas Sri</a>
+        <span class="isl-links">
+          <a href="research.html" aria-current="page">Research</a>
+          <a href="teaching.html">Teaching</a>
+          <a href="lessons.html">Lessons</a>
+          <a href="speaking.html">Speaking</a>
+          <a href="about.html">About</a>
+        </span>
+        <button class="isl-more" type="button" data-isl-open aria-expanded="false" aria-controls="isl-menu">
+          <span class="isl-more-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="isl-more-t">Menu</span>
+        </button>
+        <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+      </nav>
+      <button class="isl-panel isl-p-read" data-panel="read" type="button" data-isl-expand aria-hidden="true" tabindex="-1">
+        <small>Now reading</small><b data-isl-section>Welcome</b><span class="isl-pct" data-isl-pct>0%</span>
+      </button>
+      <div class="isl-panel isl-p-menu" data-panel="menu" id="isl-menu" aria-hidden="true">
+        <div class="isl-menu-head">
+          <span><small>Menu</small><b>Dr. Yasas Sri Wickramasinghe</b></span>
+          <button class="isl-close" type="button" data-isl-close aria-label="Close menu">×</button>
+        </div>
+        <ul class="isl-menu-grid">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teaching.html">Teaching</a></li>
+          <li><a href="lessons.html">Free lessons</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li><a href="research.html" aria-current="page">Research</a></li>
+          <li><a href="speaking.html">Speaking</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="blogs.html">Writing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="app/#/">Platform <em class="isl-new">New</em></a></li>
+          <li><a href="cv/">CV</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="isl-menu-foot">
+          <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+          <a class="isl-ghost" href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus ↗</a>
+        </div>
+      </div>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
-</nav>
-<div class="mobile-menu">
-  <a href="index.html"><span class="idx">01</span>Home</a>
-  <a href="work-with-me.html"><span class="idx">02</span>Work With Me</a>
-  <a href="speaking.html"><span class="idx">03</span>Speaking</a>
-  <a class="active" href="research.html"><span class="idx">04</span>Research</a>
-  <a href="teaching.html"><span class="idx">05</span>Teaching</a>
-  <a href="students.html"><span class="idx">06</span>Students</a>
-  <a href="products.html"><span class="idx">07</span>Products</a>
-  <a href="news.html"><span class="idx">08</span>News</a>
-  <a href="blogs.html"><span class="idx">09</span>Writing</a>
-  <a href="about.html"><span class="idx">10</span>About</a>
-  <a href="app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
-  <a href="contact.html"><span class="idx">12</span>Contact</a>
-  <a href="cv/"><span class="idx">13</span>Curriculum Vitae</a>
 </div>
+<!-- /shell:nav -->
 
 <header class="page-hero">
-  <div class="container">
+  <div class="container hero-split">
+    <div>
     <span class="eyebrow reveal">Research</span>
     <h1 class="reveal" style="--d:.1s">Connecting players &amp; places across <em>distance</em>.</h1>
     <p class="lead reveal" style="--d:.2s">
@@ -276,6 +303,10 @@
       <a class="btn" href="#publications">Publications <span class="arrow">↓</span></a>
       <a class="btn" href="ar.html">Try AR on your phone <span class="arrow">→</span></a>
     </div>
+    </div>
+    <figure class="hero-photo is-tall reveal" style="--d:.2s">
+      <img src="assets/images/home/research-glasses-tall-900.webp" width="900" height="1230" alt="Yasas wearing AR glasses and holding a tablet, on red steps" fetchpriority="high" decoding="async"/>
+    </figure>
   </div>
 </header>
 
@@ -283,7 +314,6 @@
 <section class="section soft">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">01</span>
       <h2>The driving <em>question</em></h2>
     </div>
     <div class="reveal" style="max-width:920px;">
@@ -308,7 +338,6 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">02</span>
       <h2>Doctoral <em>thesis</em></h2>
     </div>
 
@@ -318,7 +347,7 @@
       </div>
       <div>
         <span class="eyebrow">PhD · University of Canterbury · HIT Lab NZ</span>
-        <h3 style="font-family:var(--serif); font-size:clamp(24px,3vw,34px); font-weight:400; line-height:1.25; margin-top:18px;">Designing Multiplayer Location-Based Augmented Reality Games that Connect Remote Players and Places</h3>
+        <h3 style="margin-top:18px;">Designing Multiplayer Location-Based Augmented Reality Games that Connect Remote Players and Places</h3>
         <p style="color:var(--text-dim); font-weight:300; margin-top:16px;">
           Supervised by Prof. Stephan Lukosch, A. Prof. Heide Lukosch, and James Everett, this thesis uses an iterative research-through-design method — cycles of design, development, and evaluation — to investigate how AR can represent remote spaces, support spatial decision-making, and drive engagement through core game mechanics. The work spans five peer-reviewed publications (Articles I–V) and contributes theoretically, empirically, methodologically, and practically to the design of remote multiplayer AR games.
         </p>
@@ -341,7 +370,6 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">03</span>
       <h2>Education &amp; <em>training</em></h2>
     </div>
     <div class="timeline">
@@ -375,7 +403,6 @@
 <section class="section soft">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">04</span>
       <h2>Three <em>studies</em></h2>
       <p>Each study sharpens the next, building from how a remote place should look, to how players behave inside it, to the mechanics that make distributed play meaningful.</p>
     </div>
@@ -386,7 +413,7 @@
       </div>
       <div>
         <span class="eyebrow">Study 01 Stimuli</span>
-        <h3 style="font-family:var(--serif); font-size:clamp(24px,3vw,34px); font-weight:400; line-height:1.25; margin-top:18px;">Window, Overlay &amp; Tabletop</h3>
+        <h3 style="margin-top:18px;">Window, Overlay &amp; Tabletop</h3>
         <p style="color:var(--text-dim); font-weight:300; margin-top:16px;">The three AR techniques compared in Study 01 — each renders the same remote room differently. <strong>Window</strong> frames it as a portal players walk toward; <strong>Overlay</strong> extends it directly into the player's own space; <strong>Tabletop</strong> shrinks it to a detached, strategic miniature.</p>
       </div>
     </div>
@@ -429,29 +456,28 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">05</span>
       <h2>Design <em>guidelines</em></h2>
       <p>Synthesised from all three studies — practical guidance for designing AR games that connect remote players and places, and a throughline I bring directly into my <a href="teaching.html" style="color:var(--accent);font-weight:600;">postgraduate teaching</a>.</p>
     </div>
 
     <div class="grid-2">
       <div class="card reveal">
-        <span class="kicker">01 — Remote Space Representation</span>
+        <span class="kicker">Remote Space Representation</span>
         <h3>Make the place feel present</h3>
         <p>Prioritise real-world-scale Overlay views for spatial presence, use Window “portals” as an intuitive interface for sharing resources between locations, and ground it all in high-fidelity 3D scans of the remote environment.</p>
       </div>
       <div class="card reveal" style="--d:.06s">
-        <span class="kicker">02 — Player Interaction &amp; Coordination</span>
+        <span class="kicker">Player Interaction &amp; Coordination</span>
         <h3>Lightweight presence beats fidelity</h3>
         <p>Visualise the remote player's viewpoint in real time and add voice. Minimal orientation cues (a frustum avatar) coordinated players as effectively as far heavier embodiment — connection without high-fidelity avatars.</p>
       </div>
       <div class="card reveal" style="--d:.12s">
-        <span class="kicker">03 — AR Mechanics &amp; Constraints</span>
+        <span class="kicker">AR Mechanics &amp; Constraints</span>
         <h3>AR as a core mechanic</h3>
         <p>Embed AR in the gameplay loop rather than as decoration: multiple remotely anchored objects, real-time manipulation, and carefully calibrated time pressure that stretches players without overwhelming them.</p>
       </div>
       <div class="card reveal" style="--d:.18s">
-        <span class="kicker">04 — Engagement &amp; Spatial Decisions</span>
+        <span class="kicker">Engagement &amp; Spatial Decisions</span>
         <h3>Guide without removing the challenge</h3>
         <p>Subtle feedback — like particle trails marking object swaps — supports orientation while preserving discovery. Support onboarding to reduce early disorientation, and design for player safety during physical movement.</p>
       </div>
@@ -463,14 +489,13 @@
 <section class="section soft">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">06</span>
       <h2>Other <em>projects</em></h2>
     </div>
 
     <div class="feature-row reveal">
       <div>
         <span class="eyebrow">ACM SUI 2024</span>
-        <h3 style="font-family:var(--serif); font-size:clamp(24px,3vw,34px); font-weight:400; line-height:1.25; margin-top:18px;">Trust in Shared Augmented Reality</h3>
+        <h3 style="margin-top:18px;">Trust in Shared Augmented Reality</h3>
         <p style="color:var(--text-dim); font-weight:300; margin-top:16px;">Investigating how design choices shape trust when users exchange virtual items in shared AR environments. A 36-participant study presented at the ACM Symposium on Spatial User Interaction 2024.</p>
         <a class="link-arrow" style="margin-top:22px;" href="https://dl.acm.org/doi/10.1145/3677386.3682086" target="_blank" rel="noopener">ACM DL Paper ↗</a>
       </div>
@@ -485,7 +510,7 @@
       </div>
       <div>
         <span class="eyebrow">2015 — 2019</span>
-        <h3 style="font-family:var(--serif); font-size:clamp(24px,3vw,34px); font-weight:400; line-height:1.25; margin-top:18px;">NavitaZ VR Labs</h3>
+        <h3 style="margin-top:18px;">NavitaZ VR Labs</h3>
         <p style="color:var(--text-dim); font-weight:300; margin-top:16px;">Co-founded an AR/VR startup under the MIT Global Startup Labs programme. Built mobile AR apps and VR web applications in Sri Lanka — Microsoft Imagine Cup Runner-Up 2015.</p>
         <div class="tags"><span class="tag">Startup</span><span class="tag">MIT GSL</span><span class="tag">Imagine Cup</span></div>
       </div>
@@ -496,7 +521,6 @@
 <section class="section" id="publications">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">07</span>
       <h2>Publication <em>index</em></h2>
       <a class="link-arrow head-link" href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
     </div>
@@ -678,7 +702,7 @@
 <section class="section soft">
   <div class="container split">
     <div class="sticky-col reveal">
-      <span class="eyebrow">08 — Network</span>
+      <span class="eyebrow">Network</span>
       <h2>Collaborators &amp; <em>links</em></h2>
       <p style="color:var(--text-dim); font-weight:300; margin-top:20px; font-size:15px;">Co-authoring with researchers at HIT Lab NZ, University of Moratuwa, and Niantic Aotearoa.</p>
     </div>
@@ -711,7 +735,6 @@
 <section class="section soft">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">09</span>
       <h2>Recognition &amp; <em>service</em></h2>
       <p>Funding, honours and academic service alongside the research itself.</p>
     </div>
@@ -864,25 +887,60 @@
   </div>
 </section>
 
-<footer>
-  <div class="container footer-inner">
+<!-- shell:foot -->
+<footer class="foot">
+  <nav class="foot-cols" aria-label="Footer">
     <div>
-      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
-      <div class="footer-copy">© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+      <h3>Work with me</h3>
+      <a href="work-with-me.html">Consulting</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="media.html">Media</a>
+      <a href="app/#/consult">Book a free consultation</a>
     </div>
-    <div class="footer-links">
-      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Scholar</a>
-      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter/X</a>
-      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+    <div>
+      <h3>Explore</h3>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="lessons.html">Free lessons</a>
+      <a href="students.html">Students</a>
+      <a href="products.html">Products</a>
+      <a href="news.html">News and events</a>
+      <a href="blogs.html">Writing</a>
       <a href="contact.html">Contact</a>
     </div>
-  </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
+      <a href="https://yasassri.medium.com" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://github.com/ureshan2011" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="app/#/newsletter">Newsletter</a>
+      <a href="app/#/forum">Community forum</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus, founder ↗</a>
+      <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
+      <a href="playbook.html">AR Design Playbook (free)</a>
+      <a href="ar.html">Try AR on your phone</a>
+      <a href="app/#/book">The Collaboration Reflex (book)</a>
+      <a href="cv/">Curriculum Vitae</a>
+      <a href="research.html#publications">Publications</a>
+      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
+    </div>
+  </nav>
+  <p class="foot-end"><span>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</span><span>Ōtautahi Christchurch, 43.53° S, 172.63° E</span></p>
 </footer>
+<!-- /shell:foot -->
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
 <script src="assets/js/premium.js"></script>
+<script src="assets/js/island.js"></script>
 <script src="assets/js/hunt.js" defer></script>
 </body>
 </html>

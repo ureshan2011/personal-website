@@ -639,7 +639,7 @@ function renderHomeLessons(snap) {
     <div data-r>
       <h2 id="bt-teaser-title">Try one of my lessons</h2>
       <p class="lede">I’ve built ${s.lessons} interactive lessons for the ${WORDS[s.courses] || s.courses} Master of Business Informatics courses I teach. They run in your browser and they’re free.</p>
-      <div class="acts"><a class="btn btn-main" href="lessons.html">See all ${s.lessons} lessons</a></div>
+      <div class="acts"><a class="btn btn-main" href="lessons.html">See all ${s.lessons} lessons</a><a class="btn" href="lessons.html#scrum-studio">Play with the 3D Scrum studio</a></div>
     </div>
     <ul class="courses" data-r style="--i:1">${rows}
     </ul>

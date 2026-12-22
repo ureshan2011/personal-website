@@ -1,0 +1,147 @@
+/* The frame every page shares: typeface, the pill menu, the footer.
+   Markup comes from scripts/lib/site-shell.mjs; to change the menu or footer,
+   edit it there and run  node scripts/sync-shell.mjs  */
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+
+@view-transition { navigation: auto; } /* pages cross-fade; the pill keeps its place */
+.isl-dock { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+
+:root {
+  --accent: #c53a08;        /* fills and text on white */
+  --accent-bright: #f4551e; /* on ink: the pill and its scroll line */
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gut: clamp(16px, 3.4vw, 52px); --grid: 1360px;
+  --side: max(var(--gut), calc((100vw - var(--grid)) / 2)); /* full-width sections, content on the same grid */
+  --foot-text: #575d68; --foot-line: #e2e4e9;
+}
+
+/* ---------- footer ---------- */
+.foot { padding: 40px var(--side) 36px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 32px 0 44px; border-top: 1px solid var(--foot-line); }
+.foot-cols h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.foot-cols a { display: block; width: fit-content; padding: 5px 0; font-size: 16px; color: var(--foot-text); transition: color .2s; }
+.foot-cols a:hover { color: var(--accent); }
+.foot-end { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding-top: 20px; border-top: 1px solid var(--foot-line); font-size: 15px; color: var(--foot-text); }
+@media (max-width: 900px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
+
+/* ==========================================================================
+   The pill. Sizes come from assets/js/island.js, which also draws the line
+   that fills around it as you scroll (data-isl-round keeps that line round).
+   ========================================================================== */
+.isl-dock { position: fixed; z-index: 100; left: 0; right: 0; top: calc(14px + env(safe-area-inset-top)); display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
+.isl {
+  --isl-ink: #121110; --isl-ink-2: #262320; --isl-fg: #f6f1ea; --isl-dim: #a39a8f; --isl-hot: var(--accent-bright);
+  --isl-spring: cubic-bezier(.32, 1.28, .52, 1);
+  position: relative; pointer-events: auto; display: flex; align-items: center; gap: 10px;
+  height: 56px; width: 792px; max-width: calc(100vw - 24px); padding: 6px; border-radius: 999px;
+  background: var(--isl-ink); color: var(--isl-fg);
+  box-shadow: 0 18px 50px -18px rgba(20, 14, 8, .55), 0 0 0 1px rgba(255,255,255,.06) inset;
+  transition: width .62s var(--isl-spring), height .62s var(--isl-spring), border-radius .62s var(--isl-spring), box-shadow .3s;
+  font-family: var(--sans);
+}
+.isl[data-state="menu"] { border-radius: 30px; align-items: flex-start; }
+.isl[data-state="boot"] { width: 132px; height: 38px; }
+.isl.isl-noanim, .isl.isl-noanim * { transition: none !important; }
+
+.isl-me { position: relative; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; overflow: visible; transition: width .5s var(--isl-spring), height .5s var(--isl-spring); }
+.isl-me img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.isl[data-state="boot"] .isl-me { width: 26px; height: 26px; }
+.isl[data-state="read"] .isl-me { width: 36px; height: 36px; }
+.isl-live { position: absolute; right: -1px; bottom: 1px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2.5px var(--isl-ink); }
+
+.isl-stage { position: relative; flex: 1 1 auto; align-self: stretch; min-width: 0; overflow: hidden; border-radius: 22px; }
+.isl-panel {
+  position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  opacity: 0; filter: blur(6px); transform: scale(.94); transform-origin: left center; pointer-events: none;
+  transition: opacity .28s ease, filter .35s ease, transform .5s var(--isl-spring);
+}
+.isl-panel.is-on { opacity: 1; filter: none; transform: none; pointer-events: auto; transition-delay: .14s; }
+
+.isl-p-intro b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.isl-p-intro span { font-size: 14px; color: var(--isl-dim); }
+
+.isl-name { font-size: 13px; font-weight: 500; padding: 0 6px 0 2px; color: var(--isl-fg); }
+.isl-links { display: flex; gap: 2px; }
+.isl-links a { padding: 9px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #d9d1c6; transition: background .2s, color .2s; }
+.isl-links a:hover, .isl-links [aria-current], .isl-links .active { background: var(--isl-ink-2); color: #fff; }
+.isl-more { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--isl-ink-2); color: var(--isl-fg); font: 600 13px var(--sans); cursor: pointer; }
+.isl-more:hover { background: #34302b; }
+.isl-more-dots { display: inline-flex; gap: 3px; } .isl-more-dots i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.isl-cta { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; transition: background .2s; }
+.isl-cta:hover { background: #a83006; color: #fff; }
+
+.isl-p-read { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0 8px 0 2px; }
+.isl-p-read small { font-size: 14px; color: var(--isl-dim); }
+.isl-p-read b { font-size: 14px; font-weight: 600; }
+.isl-pct { font-size: 14px; color: var(--isl-hot); min-width: 3ch; text-align: right; }
+
+.isl-p-menu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 6px 10px 10px 4px; white-space: normal; transform-origin: top left; }
+.isl-menu-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+.isl-menu-head small { display: block; font-size: 14px; color: var(--isl-hot); }
+.isl-menu-head b { font-size: 15px; }
+.isl-close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--isl-ink-2); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.isl-menu-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.isl-menu-grid a { display: flex; align-items: center; gap: 8px; padding: 12px 12px; border-radius: 14px; font-size: 18px; font-weight: 500; color: var(--isl-fg); transition: background .2s; }
+.isl-menu-grid a:hover { background: var(--isl-ink-2); }
+.isl-menu-grid [aria-current], .isl-menu-grid .active { background: var(--isl-ink-2); }
+.isl-new { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 13px/1.4 var(--sans); }
+.isl-menu-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.isl-ghost { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3a352f; color: var(--isl-fg); font-size: 14px; font-weight: 600; }
+.isl[data-state="menu"] .isl-me { opacity: 0; width: 0; margin-right: -10px; }
+
+/* the scroll-progress ring that hugs the pill (ICT Campus pattern) */
+.isl-ring { position: absolute; max-width: none; max-height: none; pointer-events: none; overflow: visible; opacity: 0; transition: opacity .3s; }
+.isl-ring path { stroke: var(--isl-hot); stroke-width: 2.5; }
+.isl-ring [data-isl-ring-track] { stroke-opacity: .22; }
+.isl[data-scrolled="true"]:not([data-state="menu"]) .isl-ring { opacity: 1; }
+
+/* the shadow wakes up a little on scroll */
+.isl[data-scrolled="true"] { box-shadow: 0 22px 60px -20px rgba(20, 14, 8, .7), 0 0 0 1px rgba(255,255,255,.08) inset; }
+
+@media (max-width: 900px) {
+  .isl-links { display: none; }
+  .isl-cta { height: 40px; padding: 0 14px; }
+  .isl-p-intro span, .isl-menu-head small { display: none; }
+  .isl-menu-grid { grid-template-columns: 1fr 1fr; }
+  .isl-menu-grid a { padding: 10px; }
+}
+@media (max-width: 1100px) { .isl-links--many { display: none; } }
+@media (max-width: 480px) { .isl-p-nav .isl-cta { display: none; } }
+
+/* ---------- cache hunt: the compass and the one-time hint. The rest is in
+   hunt.css, which loads only when someone turns the hunt on. ---------- */
+.hunt-toggle { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: none; color: #d9d1c6; font: 600 14px/1 var(--sans); cursor: pointer; transition: background .2s, color .2s; }
+.hunt-toggle:hover { background: var(--isl-ink-2); color: #fff; }
+.hunt-toggle[aria-pressed="true"] { background: #fff; color: #121110; }
+.hunt-toggle--menu { width: auto; height: 44px; padding: 0 18px 0 14px; border: 1px solid #3a352f; color: var(--isl-fg); }
+.hunt-menu-s::before { content: "off"; color: var(--isl-dim); }
+.hunt-toggle--menu[aria-pressed="true"] .hunt-menu-s::before { content: "on"; color: var(--accent); }
+.hunt-ico { width: 22px; height: 22px; overflow: visible; }
+.hunt-ico .hunt-ring { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.hunt-ico .hunt-n { fill: var(--accent-bright); }
+.hunt-ico .hunt-s { fill: currentColor; opacity: .55; }
+.hunt-ico .hunt-needle { transform-origin: 12px 12px; transform: rotate(35deg); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.hunt-toggle:hover .hunt-needle { transform: rotate(-20deg); }
+html.hunt-loading .hunt-toggle[aria-pressed="true"] .hunt-needle { animation: huntSeek 1s ease-in-out infinite alternate; }
+@keyframes huntSeek { from { transform: rotate(-25deg); } to { transform: rotate(60deg); } }
+.hunt-tip { display: none; }
+@media (max-width: 349px) { .hunt-toggle--pill { display: none; } }
+
+.hunt-hint { position: fixed; z-index: 975; display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 16px; background: #121110; color: #fff; box-shadow: 0 22px 44px -18px rgba(20, 14, 8, .6); opacity: 0; transform: translateY(-6px); transition: opacity .35s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.hunt-hint.is-in { opacity: 1; transform: none; }
+.hunt-hint::before { content: ""; position: absolute; top: -5px; right: calc(var(--ax, 24px) - 6px); width: 12px; height: 12px; border-radius: 2px; background: inherit; transform: rotate(45deg); }
+.hunt-hint button { border: 0; border-radius: 12px; background: none; color: #fff; cursor: pointer; }
+.hunt-hint button:hover { background: rgba(255, 255, 255, .1); }
+.hunt-hint :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.hunt-hint-go { padding: 9px 11px; font: 600 14px/1.3 var(--sans); text-align: left; }
+.hunt-hint-x { flex: none; width: 36px; height: 36px; font: 400 20px/1 var(--sans); }
+@media (max-width: 640px) { .hunt-hint { max-width: calc(100vw - 20px); padding: 3px; } .hunt-hint-go { padding: 7px 8px; font-size: 13px; white-space: nowrap; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .isl, .isl *, .hunt-hint { transition-duration: .01ms !important; transition-delay: 0s !important; }
+  html.hunt-loading .hunt-toggle .hunt-needle { animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media print { .isl-dock, .hunt-hint { display: none !important; } }

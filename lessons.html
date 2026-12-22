@@ -536,11 +536,11 @@
 }
 </script>
 <!-- bt:jsonld:end -->
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
-<link href="assets/css/fonts.css" rel="stylesheet"/>
-<link href="assets/css/fonts-newsreader.css" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="assets/css/shell.css" rel="stylesheet"/>
 <link href="assets/css/redesign.css" rel="stylesheet"/>
 <link href="assets/css/blended.css" rel="stylesheet"/>
+<link href="assets/css/site.css" rel="stylesheet"/>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
 <script>
@@ -552,41 +552,66 @@
 </head>
 <body class="bl-page">
 
-<div class="progress-bar"></div>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Yasas Sri <em>Wickramasinghe</em></a>
-    <div class="nav-links">
-      <a href="research.html">Research</a>
-      <a class="active" href="teaching.html">Teaching</a>
-      <a href="students.html">Students</a>
-      <a href="products.html">Products</a>
-      <a href="news.html">News</a>
-      <a href="blogs.html">Writing</a>
-      <a href="about.html">About</a>
-      <a href="app/#/">Platform <span class="nav-badge">New</span></a>
-      <a href="contact.html">Contact</a>
-      <a class="btn btn-solid" href="work-with-me.html">Work With Me <span class="arrow">→</span></a>
+<!-- shell:nav active=lessons -->
+<div class="isl-dock">
+  <div class="isl" data-isl data-isl-round data-state="nav">
+    <svg class="isl-ring" data-isl-ring aria-hidden="true" focusable="false" width="0" height="0">
+      <path data-isl-ring-track fill="none"/>
+      <path data-isl-ring-fill fill="none" stroke-linecap="round"/>
+    </svg>
+    <a class="isl-me" href="index.html" aria-label="Dr. Yasas Sri Wickramasinghe, home page">
+      <img src="assets/images/home/island-avatar.webp" alt="" width="128" height="128"/>
+      <i class="isl-live" aria-hidden="true"></i>
+    </a>
+    <div class="isl-stage">
+      <nav class="isl-panel isl-p-nav is-on" data-panel="nav" aria-label="Main">
+        <a class="isl-name" href="index.html">Yasas Sri</a>
+        <span class="isl-links">
+          <a href="research.html">Research</a>
+          <a href="teaching.html">Teaching</a>
+          <a href="lessons.html" aria-current="page">Lessons</a>
+          <a href="speaking.html">Speaking</a>
+          <a href="about.html">About</a>
+        </span>
+        <button class="isl-more" type="button" data-isl-open aria-expanded="false" aria-controls="isl-menu">
+          <span class="isl-more-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="isl-more-t">Menu</span>
+        </button>
+        <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+      </nav>
+      <button class="isl-panel isl-p-read" data-panel="read" type="button" data-isl-expand aria-hidden="true" tabindex="-1">
+        <small>Now reading</small><b data-isl-section>Welcome</b><span class="isl-pct" data-isl-pct>0%</span>
+      </button>
+      <div class="isl-panel isl-p-menu" data-panel="menu" id="isl-menu" aria-hidden="true">
+        <div class="isl-menu-head">
+          <span><small>Menu</small><b>Dr. Yasas Sri Wickramasinghe</b></span>
+          <button class="isl-close" type="button" data-isl-close aria-label="Close menu">×</button>
+        </div>
+        <ul class="isl-menu-grid">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teaching.html">Teaching</a></li>
+          <li><a href="lessons.html" aria-current="page">Free lessons</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="speaking.html">Speaking</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="blogs.html">Writing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="app/#/">Platform <em class="isl-new">New</em></a></li>
+          <li><a href="cv/">CV</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="isl-menu-foot">
+          <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+          <a class="isl-ghost" href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus ↗</a>
+        </div>
+      </div>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
-</nav>
-<div class="mobile-menu">
-  <a href="index.html"><span class="idx">01</span>Home</a>
-  <a href="work-with-me.html"><span class="idx">02</span>Work With Me</a>
-  <a href="speaking.html"><span class="idx">03</span>Speaking</a>
-  <a href="research.html"><span class="idx">04</span>Research</a>
-  <a class="active" href="teaching.html"><span class="idx">05</span>Teaching</a>
-  <a href="students.html"><span class="idx">06</span>Students</a>
-  <a href="products.html"><span class="idx">07</span>Products</a>
-  <a href="news.html"><span class="idx">08</span>News</a>
-  <a href="blogs.html"><span class="idx">09</span>Writing</a>
-  <a href="about.html"><span class="idx">10</span>About</a>
-  <a href="app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
-  <a href="contact.html"><span class="idx">12</span>Contact</a>
-  <a href="cv/"><span class="idx">13</span>Curriculum Vitae</a>
 </div>
+<!-- /shell:nav -->
 
 <main>
 
@@ -616,7 +641,7 @@
       </div>
       <ul class="bl-hero-courses reveal" style="--d:.28s" aria-label="The four courses"><!-- bt:hero-courses:start -->
           <li><a href="#mbi800" style="--c:#514ca8;--c-soft:#eeeefb;--c-on:#a9a6ec"><i></i>MBI800<span>Strategic Information Systems Planning</span></a></li>
-          <li><a href="#mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b"><i></i>MBI802<span>Database Management Systems</span></a></li>
+          <li><a href="#mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b"><i></i>MBI802<span>Database Management Systems</span></a></li>
           <li><a href="#mbi804" style="--c:#ab355c;--c-soft:#fceef2;--c-on:#e889a6"><i></i>MBI804<span>IT Project Management</span></a></li>
           <li><a href="#mbi806b" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd"><i></i>MBI806B<span>Business Data Analytics with AI and ML</span></a></li><!-- bt:hero-courses:end -->
       </ul>
@@ -632,7 +657,7 @@
           <div class="bl-window-bar"><i></i><i></i><i></i><span>MBI804 · The Scrum studio: a Sprint you can watch, pause and orbit</span></div>
           <img class="bl-shot" src="assets/images/lessons/scrum-simulation-640.webp" srcset="assets/images/lessons/scrum-simulation-640.webp 640w, assets/images/lessons/scrum-simulation-1280.webp 1280w" sizes="(max-width: 940px) 88vw, 560px" width="640" height="400" alt="" loading="lazy" decoding="async"/>
         </figure>
-        <figure class="bl-window bl-window--3" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+        <figure class="bl-window bl-window--3" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
           <div class="bl-window-bar"><i></i><i></i><i></i><span>MBI802 · Introduction to DBMS</span></div>
           <img class="bl-shot" src="assets/images/lessons/intro-to-dbms-640.webp" srcset="assets/images/lessons/intro-to-dbms-640.webp 640w, assets/images/lessons/intro-to-dbms-1280.webp 1280w" sizes="(max-width: 940px) 88vw, 560px" width="640" height="400" alt="" loading="lazy" decoding="async"/>
         </figure><!-- bt:hero-stage:end -->
@@ -674,7 +699,7 @@
         </div>
         <div class="bl-course-peek" aria-hidden="true"><img class="bl-shot" src="assets/images/lessons/mbi800-640.webp" srcset="assets/images/lessons/mbi800-640.webp 640w, assets/images/lessons/mbi800-1280.webp 1280w" sizes="(max-width: 760px) 80vw, 420px" width="640" height="400" alt="" loading="lazy" decoding="async"/></div>
       </article>
-      <article class="bl-course reveal" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b;--d:0.06s">
+      <article class="bl-course reveal" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b;--d:0.06s">
         <div class="bl-course-top">
           <span class="bl-code">MBI802</span>
           <span class="bl-course-count"><b>21</b> lessons</span>
@@ -835,7 +860,7 @@
           <span class="bl-feature-cta">Open the lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
         </span>
       </a>
-      <a class="bl-feature reveal" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b;--d:0.06s" href="lessons/security-lab.html">
+      <a class="bl-feature reveal" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b;--d:0.06s" href="lessons/security-lab.html">
         <span class="bl-feature-media"><img class="bl-shot" src="assets/images/lessons/security-lab-640.webp" srcset="assets/images/lessons/security-lab-640.webp 640w, assets/images/lessons/security-lab-1280.webp 1280w" sizes="(max-width: 940px) 92vw, 460px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
         <span class="bl-feature-body">
           <span class="bl-feature-meta"><span class="bl-code">MBI802</span><span class="bl-kind">Lab</span></span>
@@ -879,10 +904,10 @@
         <div class="bl-pills" role="group" aria-label="Filter by course">
           <button type="button" class="bl-pill is-on" data-course="all" aria-pressed="true">All<span class="bl-pill-n">49</span></button>
           <button type="button" class="bl-pill" data-course="MBI800" aria-pressed="false" style="--c:#514ca8;--c-soft:#eeeefb;--c-on:#a9a6ec"><i></i>MBI800<span class="bl-pill-n">11</span></button>
-          <button type="button" class="bl-pill" data-course="MBI802" aria-pressed="false" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b"><i></i>MBI802<span class="bl-pill-n">21</span></button>
+          <button type="button" class="bl-pill" data-course="MBI802" aria-pressed="false" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b"><i></i>MBI802<span class="bl-pill-n">21</span></button>
           <button type="button" class="bl-pill" data-course="MBI804" aria-pressed="false" style="--c:#ab355c;--c-soft:#fceef2;--c-on:#e889a6"><i></i>MBI804<span class="bl-pill-n">10</span></button>
           <button type="button" class="bl-pill" data-course="MBI806B" aria-pressed="false" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd"><i></i>MBI806B<span class="bl-pill-n">7</span></button>
-          <button type="button" class="bl-pill" data-course="shared" aria-pressed="false" style="--c:#2f6bff;--c-soft:#e9f0ff;--c-on:#8fb0ff"><i></i>Shared<span class="bl-pill-n">1</span></button>
+          <button type="button" class="bl-pill" data-course="shared" aria-pressed="false" style="--c:#2459d9;--c-soft:#e9f0ff;--c-on:#8fb0ff"><i></i>Shared<span class="bl-pill-n">1</span></button>
         </div>
         <div class="bl-toolbar-row">
           <div class="bl-chips" role="group" aria-label="Filter by format">
@@ -1014,7 +1039,7 @@
           </a>
         </div>
       </section>
-      <section class="bl-group" id="mbi802" data-group="MBI802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b" aria-labelledby="mbi802-title">
+      <section class="bl-group" id="mbi802" data-group="MBI802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b" aria-labelledby="mbi802-title">
         <header class="bl-group-head">
           <span class="bl-group-code">MBI802</span>
           <div class="bl-group-text">
@@ -1024,7 +1049,7 @@
           <a class="bl-link" href="https://ureshan2011.github.io/thisisnotalms/#/mbi802" target="_blank" rel="noopener">Course home <span class="bl-arrow" aria-hidden="true">↗</span></a>
         </header>
         <div class="bl-grid">
-          <a class="bl-card" href="lessons/intro-to-dbms.html" data-course="MBI802" data-kind="Lesson" data-search="introduction to dbms break a hospital's spreadsheet and watch it contradict itself, turn a bare number into information, then read the full eight-lesson outline with a preview of the material. nothing to install. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/intro-to-dbms.html" data-course="MBI802" data-kind="Lesson" data-search="introduction to dbms break a hospital's spreadsheet and watch it contradict itself, turn a bare number into information, then read the full eight-lesson outline with a preview of the material. nothing to install. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/intro-to-dbms-640.webp" srcset="assets/images/lessons/intro-to-dbms-640.webp 640w, assets/images/lessons/intro-to-dbms-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">01</span><span class="bl-kind">Lesson</span></span>
@@ -1033,7 +1058,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/mysql-setup.html" data-course="MBI802" data-kind="Video" data-search="setting up mysql two short guide videos — one for macos, one for windows — so your mysql client and workbench are installed and ready before the first hands-on class. video mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/mysql-setup.html" data-course="MBI802" data-kind="Video" data-search="setting up mysql two short guide videos — one for macos, one for windows — so your mysql client and workbench are installed and ready before the first hands-on class. video mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/mysql-setup-640.webp" srcset="assets/images/lessons/mysql-setup-640.webp 640w, assets/images/lessons/mysql-setup-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">02</span><span class="bl-kind">Video</span></span>
@@ -1042,7 +1067,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="app/lessons/sql-programming.html" data-course="MBI802" data-kind="Lesson" data-search="introduction to sql with mysql the language databases actually speak. create a database, build a table, insert real rows, then ask it questions — one interactive slide at a time. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="app/lessons/sql-programming.html" data-course="MBI802" data-kind="Lesson" data-search="introduction to sql with mysql the language databases actually speak. create a database, build a table, insert real rows, then ask it questions — one interactive slide at a time. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/sql-programming-640.webp" srcset="assets/images/lessons/sql-programming-640.webp 640w, assets/images/lessons/sql-programming-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">03</span><span class="bl-kind">Lesson</span></span>
@@ -1051,7 +1076,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="https://ureshan2011.github.io/thisisnotalms/#/sql-sandbox" target="_blank" rel="noopener" data-course="MBI802" data-kind="Practice" data-search="sql sandbox real sql in your browser, on a phone or a laptop, with nothing to install. eight short levels take you from zero to building a database on your own; eight challenges test anyone who thinks they already know it. type your student id once and your progress is saved. practice mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="https://ureshan2011.github.io/thisisnotalms/#/sql-sandbox" target="_blank" rel="noopener" data-course="MBI802" data-kind="Practice" data-search="sql sandbox real sql in your browser, on a phone or a laptop, with nothing to install. eight short levels take you from zero to building a database on your own; eight challenges test anyone who thinks they already know it. type your student id once and your progress is saved. practice mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/sql-sandbox-640.webp" srcset="assets/images/lessons/sql-sandbox-640.webp 640w, assets/images/lessons/sql-sandbox-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">04</span><span class="bl-kind">Practice</span></span>
@@ -1060,7 +1085,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">↗</span></span>
             </span>
           </a>
-          <a class="bl-card" href="app/lessons/database-concepts.html" data-course="MBI802" data-kind="Lesson" data-search="advanced database concepts one table, built up step by step: add a column, change a data type, set a primary key and auto-number it, back it up and restore it, then order by and count it. finishes with a safe look at sql injection. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="app/lessons/database-concepts.html" data-course="MBI802" data-kind="Lesson" data-search="advanced database concepts one table, built up step by step: add a column, change a data type, set a primary key and auto-number it, back it up and restore it, then order by and count it. finishes with a safe look at sql injection. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/database-concepts-640.webp" srcset="assets/images/lessons/database-concepts-640.webp 640w, assets/images/lessons/database-concepts-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">05</span><span class="bl-kind">Lesson</span></span>
@@ -1069,7 +1094,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/web-architecture.html" data-course="MBI802" data-kind="Lesson" data-search="client, server and databases how a website actually works, for absolute beginners. sort jobs between the two computers, then follow one search all the way to the database and back — watching the server run the sql as it goes. ends in a safe attack lab. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/web-architecture.html" data-course="MBI802" data-kind="Lesson" data-search="client, server and databases how a website actually works, for absolute beginners. sort jobs between the two computers, then follow one search all the way to the database and back — watching the server run the sql as it goes. ends in a safe attack lab. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/web-architecture-640.webp" srcset="assets/images/lessons/web-architecture-640.webp 640w, assets/images/lessons/web-architecture-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">06</span><span class="bl-kind">Lesson</span></span>
@@ -1078,7 +1103,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="app/lessons/er-diagrams.html" data-course="MBI802" data-kind="Lesson" data-search="er diagrams sketch the world before you build the tables. entities, attributes and relationships in chen's notation, and how to read cardinality at a glance. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="app/lessons/er-diagrams.html" data-course="MBI802" data-kind="Lesson" data-search="er diagrams sketch the world before you build the tables. entities, attributes and relationships in chen's notation, and how to read cardinality at a glance. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/er-diagrams-640.webp" srcset="assets/images/lessons/er-diagrams-640.webp 640w, assets/images/lessons/er-diagrams-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">07</span><span class="bl-kind">Lesson</span></span>
@@ -1087,7 +1112,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/er-first-steps.html" data-course="MBI802" data-kind="Practice" data-search="er diagram tutorial six practice tasks for students new to er diagrams: three simple and three moderate, based on a bank, a university, a hospital and an online shop (including total and partial participation). identify the entities, attributes and relationships, draw the diagram in chen's notation, then check the answers. includes a printable tutorial and a separate answers pdf. practice mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/er-first-steps.html" data-course="MBI802" data-kind="Practice" data-search="er diagram tutorial six practice tasks for students new to er diagrams: three simple and three moderate, based on a bank, a university, a hospital and an online shop (including total and partial participation). identify the entities, attributes and relationships, draw the diagram in chen's notation, then check the answers. includes a printable tutorial and a separate answers pdf. practice mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/er-first-steps-640.webp" srcset="assets/images/lessons/er-first-steps-640.webp 640w, assets/images/lessons/er-first-steps-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">08</span><span class="bl-kind">Practice</span></span>
@@ -1096,7 +1121,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="app/lessons/er-activities.html" data-course="MBI802" data-kind="Practice" data-search="er diagrams in practice model five real systems — a library, a university, a hospital, an online store and a hotel — then check your diagram against a worked answer. practice mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="app/lessons/er-activities.html" data-course="MBI802" data-kind="Practice" data-search="er diagrams in practice model five real systems — a library, a university, a hospital, an online store and a hotel — then check your diagram against a worked answer. practice mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/er-activities-640.webp" srcset="assets/images/lessons/er-activities-640.webp 640w, assets/images/lessons/er-activities-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">09</span><span class="bl-kind">Practice</span></span>
@@ -1105,7 +1130,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="app/lessons/er-advanced.html" data-course="MBI802" data-kind="Lesson" data-search="advanced er concepts real data is messier than the textbook. weak entities, identifying relationships, and multivalued or derived attributes, with two exercises to test yourself. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="app/lessons/er-advanced.html" data-course="MBI802" data-kind="Lesson" data-search="advanced er concepts real data is messier than the textbook. weak entities, identifying relationships, and multivalued or derived attributes, with two exercises to test yourself. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/er-advanced-640.webp" srcset="assets/images/lessons/er-advanced-640.webp 640w, assets/images/lessons/er-advanced-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">10</span><span class="bl-kind">Lesson</span></span>
@@ -1114,7 +1139,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="app/lessons/er-attributes.html" data-course="MBI802" data-kind="Lesson" data-search="attributes and participation the details that decide whether a model is right or wrong. break attributes into their parts, then read total against partial participation through guided activities. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="app/lessons/er-attributes.html" data-course="MBI802" data-kind="Lesson" data-search="attributes and participation the details that decide whether a model is right or wrong. break attributes into their parts, then read total against partial participation through guided activities. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/er-attributes-640.webp" srcset="assets/images/lessons/er-attributes-640.webp 640w, assets/images/lessons/er-attributes-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">11</span><span class="bl-kind">Lesson</span></span>
@@ -1123,7 +1148,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/er-mapping.html" data-course="MBI802" data-kind="Lesson" data-search="er to relational mapping turn entity-relationship diagrams into real relational tables — entities, relationships, keys, and every tricky case in between. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/er-mapping.html" data-course="MBI802" data-kind="Lesson" data-search="er to relational mapping turn entity-relationship diagrams into real relational tables — entities, relationships, keys, and every tricky case in between. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/er-mapping-640.webp" srcset="assets/images/lessons/er-mapping-640.webp 640w, assets/images/lessons/er-mapping-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">12</span><span class="bl-kind">Lesson</span></span>
@@ -1132,7 +1157,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/normalisation-basics.html" data-course="MBI802" data-kind="Lesson" data-search="normalisation, the simple way why a messy table causes trouble, then 1nf, 2nf and 3nf one step at a time, using a pizza shop’s order sheet. every step is coloured and animated, and the page saves as a pdf. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/normalisation-basics.html" data-course="MBI802" data-kind="Lesson" data-search="normalisation, the simple way why a messy table causes trouble, then 1nf, 2nf and 3nf one step at a time, using a pizza shop’s order sheet. every step is coloured and animated, and the page saves as a pdf. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/normalisation-basics-640.webp" srcset="assets/images/lessons/normalisation-basics-640.webp 640w, assets/images/lessons/normalisation-basics-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">13</span><span class="bl-kind">Lesson</span></span>
@@ -1141,7 +1166,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/normalisation.html" data-course="MBI802" data-kind="Lesson" data-search="database normalisation what 1nf, 2nf and 3nf require, shown on one table with dependency arrows: partial and transitive dependencies, and how to split them out. lesson mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/normalisation.html" data-course="MBI802" data-kind="Lesson" data-search="database normalisation what 1nf, 2nf and 3nf require, shown on one table with dependency arrows: partial and transitive dependencies, and how to split them out. lesson mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/normalisation-640.webp" srcset="assets/images/lessons/normalisation-640.webp 640w, assets/images/lessons/normalisation-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">14</span><span class="bl-kind">Lesson</span></span>
@@ -1150,7 +1175,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/normalisation-activities.html" data-course="MBI802" data-kind="Practice" data-search="normalisation activities seven short tables to practise on, mixed up and with no hints. work out what normal form each is in and normalise it. the answers sit behind a password so you try it first. practice mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/normalisation-activities.html" data-course="MBI802" data-kind="Practice" data-search="normalisation activities seven short tables to practise on, mixed up and with no hints. work out what normal form each is in and normalise it. the answers sit behind a password so you try it first. practice mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/normalisation-activities-640.webp" srcset="assets/images/lessons/normalisation-activities-640.webp 640w, assets/images/lessons/normalisation-activities-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">15</span><span class="bl-kind">Practice</span></span>
@@ -1159,7 +1184,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/diwali.html" data-course="MBI802" data-kind="Practice" data-search="happy diwali: light three diyas a diwali wish from me to you, with music, fireworks and greetings in fourteen languages. tidy a sweet shop’s messy order sheet in three small steps (1nf, 2nf, 3nf); each one lights a diya. ends with a diwali card you can save and share. practice mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/diwali.html" data-course="MBI802" data-kind="Practice" data-search="happy diwali: light three diyas a diwali wish from me to you, with music, fireworks and greetings in fourteen languages. tidy a sweet shop’s messy order sheet in three small steps (1nf, 2nf, 3nf); each one lights a diya. ends with a diwali card you can save and share. practice mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/diwali-640.webp" srcset="assets/images/lessons/diwali-640.webp 640w, assets/images/lessons/diwali-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">16</span><span class="bl-kind">Practice</span></span>
@@ -1168,7 +1193,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="https://ureshan2011.github.io/thisisnotalms/#/normalisation-videos" target="_blank" rel="noopener" data-course="MBI802" data-kind="Video" data-search="normalisation on video prefer to watch? a short walkthrough series — why we normalise, functional dependencies, and first normal form — each as a clip you can play any time. video mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="https://ureshan2011.github.io/thisisnotalms/#/normalisation-videos" target="_blank" rel="noopener" data-course="MBI802" data-kind="Video" data-search="normalisation on video prefer to watch? a short walkthrough series — why we normalise, functional dependencies, and first normal form — each as a clip you can play any time. video mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/normalisation-videos-640.webp" srcset="assets/images/lessons/normalisation-videos-640.webp 640w, assets/images/lessons/normalisation-videos-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">17</span><span class="bl-kind">Video</span></span>
@@ -1177,7 +1202,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">↗</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/sql-reels.html" data-course="MBI802" data-kind="Video" data-search="update and delete change and remove rows with confidence. short scrollable reels that show how to edit data without breaking everything around it. video mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/sql-reels.html" data-course="MBI802" data-kind="Video" data-search="update and delete change and remove rows with confidence. short scrollable reels that show how to edit data without breaking everything around it. video mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/sql-reels-640.webp" srcset="assets/images/lessons/sql-reels-640.webp 640w, assets/images/lessons/sql-reels-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">18</span><span class="bl-kind">Video</span></span>
@@ -1186,7 +1211,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/security-lab.html" data-course="MBI802" data-kind="Lab" data-search="swiftshop security lab a deliberately insecure shop with twenty hidden vulnerabilities, from editable price tags and secrets in the page source to xss, privilege escalation and business-logic flaws. find them, exploit them, then explain the fix. lab mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/security-lab.html" data-course="MBI802" data-kind="Lab" data-search="swiftshop security lab a deliberately insecure shop with twenty hidden vulnerabilities, from editable price tags and secrets in the page source to xss, privilege escalation and business-logic flaws. find them, exploit them, then explain the fix. lab mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/security-lab-640.webp" srcset="assets/images/lessons/security-lab-640.webp 640w, assets/images/lessons/security-lab-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">19</span><span class="bl-kind">Lab</span></span>
@@ -1195,7 +1220,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="app/lessons/sql-certifications.html" data-course="MBI802" data-kind="Reference" data-search="free sql certifications nine genuinely free credentials — oracle badges, ibm digital badges, hackerrank exams, cisco certs and more. no credit card for any of them. reference mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="app/lessons/sql-certifications.html" data-course="MBI802" data-kind="Reference" data-search="free sql certifications nine genuinely free credentials — oracle badges, ibm digital badges, hackerrank exams, cisco certs and more. no credit card for any of them. reference mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/sql-certifications-640.webp" srcset="assets/images/lessons/sql-certifications-640.webp 640w, assets/images/lessons/sql-certifications-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">20</span><span class="bl-kind">Reference</span></span>
@@ -1204,7 +1229,7 @@
               <span class="bl-card-cta">Open lesson <span class="bl-arrow" aria-hidden="true">→</span></span>
             </span>
           </a>
-          <a class="bl-card" href="lessons/study-packs.html" data-course="MBI802" data-kind="Pack" data-search="the written study pack the whole course rewritten as a properly typeset book: eight chapters, worked examples, practice questions and answer keys. yours to download and keep. pack mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+          <a class="bl-card" href="lessons/study-packs.html" data-course="MBI802" data-kind="Pack" data-search="the written study pack the whole course rewritten as a properly typeset book: eight chapters, worked examples, practice questions and answer keys. yours to download and keep. pack mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
             <span class="bl-card-media"><img class="bl-shot" src="assets/images/lessons/study-packs-640.webp" srcset="assets/images/lessons/study-packs-640.webp 640w, assets/images/lessons/study-packs-1280.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1040px) 46vw, 372px" width="640" height="400" alt="" loading="lazy" decoding="async"/></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">21</span><span class="bl-kind">Pack</span></span>
@@ -1392,7 +1417,7 @@
           </a>
         </div>
       </section>
-      <section class="bl-group" id="shared" data-group="shared" style="--c:#2f6bff;--c-soft:#e9f0ff;--c-on:#8fb0ff" aria-labelledby="shared-title">
+      <section class="bl-group" id="shared" data-group="shared" style="--c:#2459d9;--c-soft:#e9f0ff;--c-on:#8fb0ff" aria-labelledby="shared-title">
         <header class="bl-group-head">
           <span class="bl-group-code">All four</span>
           <div class="bl-group-text">
@@ -1401,7 +1426,7 @@
           </div>
         </header>
         <div class="bl-grid">
-          <a class="bl-card" href="https://ureshan2011.github.io/thisisnotalms/#/pre-class" target="_blank" rel="noopener" data-course="shared" data-kind="Reference" data-search="the pre-class idea swarm a full-screen countdown for the minutes before class. key concepts drift like a galaxy, then swarm together to reveal the course code right as we begin. reference shared" style="--c:#2f6bff;--c-soft:#e9f0ff;--c-on:#8fb0ff">
+          <a class="bl-card" href="https://ureshan2011.github.io/thisisnotalms/#/pre-class" target="_blank" rel="noopener" data-course="shared" data-kind="Reference" data-search="the pre-class idea swarm a full-screen countdown for the minutes before class. key concepts drift like a galaxy, then swarm together to reveal the course code right as we begin. reference shared" style="--c:#2459d9;--c-soft:#e9f0ff;--c-on:#8fb0ff">
             <span class="bl-card-media"><span class="bl-shot bl-poster" aria-hidden="true"><svg viewBox="0 0 200 120"><defs><clipPath id="lens-pre-class-Shared"><circle cx="114" cy="60" r="40"/></clipPath></defs><circle cx="86" cy="60" r="40"/><circle cx="114" cy="60" r="40"/><circle class="bl-poster-lens" cx="86" cy="60" r="40" clip-path="url(#lens-pre-class-Shared)"/></svg><span>Opens with a class password</span></span></span>
             <span class="bl-card-body">
               <span class="bl-card-meta"><span class="bl-num">01</span><span class="bl-kind">Reference</span><span class="bl-badge bl-badge--gated" title="Opens on a class password">Class password</span></span>
@@ -1458,24 +1483,60 @@
 
 </main>
 
-<footer>
-  <div class="container footer-inner">
+<!-- shell:foot -->
+<footer class="foot">
+  <nav class="foot-cols" aria-label="Footer">
     <div>
-      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
-      <div class="footer-copy">© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+      <h3>Work with me</h3>
+      <a href="work-with-me.html">Consulting</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="media.html">Media</a>
+      <a href="app/#/consult">Book a free consultation</a>
     </div>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter/X</a>
-      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+    <div>
+      <h3>Explore</h3>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="lessons.html">Free lessons</a>
+      <a href="students.html">Students</a>
+      <a href="products.html">Products</a>
+      <a href="news.html">News and events</a>
+      <a href="blogs.html">Writing</a>
       <a href="contact.html">Contact</a>
     </div>
-  </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
+      <a href="https://yasassri.medium.com" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://github.com/ureshan2011" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="app/#/newsletter">Newsletter</a>
+      <a href="app/#/forum">Community forum</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus, founder ↗</a>
+      <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
+      <a href="playbook.html">AR Design Playbook (free)</a>
+      <a href="ar.html">Try AR on your phone</a>
+      <a href="app/#/book">The Collaboration Reflex (book)</a>
+      <a href="cv/">Curriculum Vitae</a>
+      <a href="research.html#publications">Publications</a>
+      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
+    </div>
+  </nav>
+  <p class="foot-end"><span>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</span><span>Ōtautahi Christchurch, 43.53° S, 172.63° E</span></p>
 </footer>
+<!-- /shell:foot -->
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
 <script src="assets/js/premium.js"></script>
+<script src="assets/js/island.js"></script>
 <script src="assets/js/hunt.js" defer></script>
 <script src="assets/js/blended.js"></script>
 </body>

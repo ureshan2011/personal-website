@@ -9,7 +9,7 @@
 <meta name="author" content="Yasas Sri Wickramasinghe"/>
 <meta name="keywords" content="Yasas Sri Wickramasinghe, augmented reality researcher, AR researcher, augmented reality lecturer, AR lecturer, spatial computing, extended reality, XR researcher, human-computer interaction, HCI, location-based AR, immersive technology, virtual reality, mixed reality, HIT Lab NZ, University of Canterbury, Master of Business Informatics, MBI programme, postgraduate teaching, international students, master's degree New Zealand, MBI800, MBI802, MBI804, MBI806B, interactive lessons, Blended Teaching Content"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
-<meta name="theme-color" content="#4b6bff"/>
+<meta name="theme-color" content="#121110"/>
 <link rel="canonical" href="https://www.yasassri.me/teaching.html"/>
 <link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
 <!-- Open Graph -->
@@ -114,9 +114,10 @@
   ]
 }
 </script>
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
-<link href="assets/css/fonts.css" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="assets/css/shell.css" rel="stylesheet"/>
 <link href="assets/css/redesign.css" rel="stylesheet"/>
+<link href="assets/css/site.css" rel="stylesheet"/>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
 <script>
@@ -128,44 +129,70 @@
 </head>
 <body>
 
-<div class="progress-bar"></div>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Yasas Sri <em>Wickramasinghe</em></a>
-    <div class="nav-links">
-      <a href="research.html">Research</a>
-      <a class="active" href="teaching.html">Teaching</a>
-      <a href="students.html">Students</a>
-      <a href="products.html">Products</a>
-      <a href="news.html">News</a>
-      <a href="blogs.html">Writing</a>
-      <a href="about.html">About</a>
-      <a href="app/#/">Platform <span class="nav-badge">New</span></a>
-      <a href="contact.html">Contact</a>
-      <a class="btn btn-solid" href="work-with-me.html">Work With Me <span class="arrow">→</span></a>
+<!-- shell:nav active=teaching -->
+<div class="isl-dock">
+  <div class="isl" data-isl data-isl-round data-state="nav">
+    <svg class="isl-ring" data-isl-ring aria-hidden="true" focusable="false" width="0" height="0">
+      <path data-isl-ring-track fill="none"/>
+      <path data-isl-ring-fill fill="none" stroke-linecap="round"/>
+    </svg>
+    <a class="isl-me" href="index.html" aria-label="Dr. Yasas Sri Wickramasinghe, home page">
+      <img src="assets/images/home/island-avatar.webp" alt="" width="128" height="128"/>
+      <i class="isl-live" aria-hidden="true"></i>
+    </a>
+    <div class="isl-stage">
+      <nav class="isl-panel isl-p-nav is-on" data-panel="nav" aria-label="Main">
+        <a class="isl-name" href="index.html">Yasas Sri</a>
+        <span class="isl-links">
+          <a href="research.html">Research</a>
+          <a href="teaching.html" aria-current="page">Teaching</a>
+          <a href="lessons.html">Lessons</a>
+          <a href="speaking.html">Speaking</a>
+          <a href="about.html">About</a>
+        </span>
+        <button class="isl-more" type="button" data-isl-open aria-expanded="false" aria-controls="isl-menu">
+          <span class="isl-more-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="isl-more-t">Menu</span>
+        </button>
+        <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+      </nav>
+      <button class="isl-panel isl-p-read" data-panel="read" type="button" data-isl-expand aria-hidden="true" tabindex="-1">
+        <small>Now reading</small><b data-isl-section>Welcome</b><span class="isl-pct" data-isl-pct>0%</span>
+      </button>
+      <div class="isl-panel isl-p-menu" data-panel="menu" id="isl-menu" aria-hidden="true">
+        <div class="isl-menu-head">
+          <span><small>Menu</small><b>Dr. Yasas Sri Wickramasinghe</b></span>
+          <button class="isl-close" type="button" data-isl-close aria-label="Close menu">×</button>
+        </div>
+        <ul class="isl-menu-grid">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teaching.html" aria-current="page">Teaching</a></li>
+          <li><a href="lessons.html">Free lessons</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="speaking.html">Speaking</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="blogs.html">Writing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="app/#/">Platform <em class="isl-new">New</em></a></li>
+          <li><a href="cv/">CV</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="isl-menu-foot">
+          <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+          <a class="isl-ghost" href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus ↗</a>
+        </div>
+      </div>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
-</nav>
-<div class="mobile-menu">
-  <a href="index.html"><span class="idx">01</span>Home</a>
-  <a href="work-with-me.html"><span class="idx">02</span>Work With Me</a>
-  <a href="speaking.html"><span class="idx">03</span>Speaking</a>
-  <a href="research.html"><span class="idx">04</span>Research</a>
-  <a class="active" href="teaching.html"><span class="idx">05</span>Teaching</a>
-  <a href="students.html"><span class="idx">06</span>Students</a>
-  <a href="products.html"><span class="idx">07</span>Products</a>
-  <a href="news.html"><span class="idx">08</span>News</a>
-  <a href="blogs.html"><span class="idx">09</span>Writing</a>
-  <a href="about.html"><span class="idx">10</span>About</a>
-  <a href="app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
-  <a href="contact.html"><span class="idx">12</span>Contact</a>
-  <a href="cv/"><span class="idx">13</span>Curriculum Vitae</a>
 </div>
+<!-- /shell:nav -->
 
 <header class="page-hero">
-  <div class="container">
+  <div class="container hero-split">
+    <div>
     <span class="eyebrow reveal">Teaching &amp; EdTech</span>
     <h1 class="reveal" style="--d:.1s">Building the future of <em>learning</em>.</h1>
     <p class="lead reveal" style="--d:.2s">
@@ -176,6 +203,10 @@
       <a class="btn" href="#lms">The LMS I built <span class="arrow">↓</span></a>
       <a class="btn" href="#sri-lanka">Teaching in Sri Lanka <span class="arrow">↓</span></a>
     </div>
+    </div>
+    <figure class="hero-photo is-wide reveal" style="--d:.2s">
+      <img src="assets/images/home/teaching-room-1400.webp" width="1400" height="1050" alt="Yasas at the front of a full room of students, giving a talk" fetchpriority="high" decoding="async"/>
+    </figure>
   </div>
 </header>
 
@@ -189,7 +220,7 @@
       <p class="bt-teaser-lede">I've built 49 interactive lessons for the four Master of Business Informatics courses I teach. They run in your browser, they're free, and you don't have to sign up for anything.</p>
       <ul class="bt-rows">
           <li><a href="lessons.html#mbi800" style="--c:#514ca8;--c-soft:#eeeefb;--c-on:#a9a6ec"><span class="bt-code">MBI800</span><span class="bt-name">Strategic Information Systems Planning</span><span class="bt-n">11 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
-          <li><a href="lessons.html#mbi802" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b"><span class="bt-code">MBI802</span><span class="bt-name">Database Management Systems</span><span class="bt-n">21 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
+          <li><a href="lessons.html#mbi802" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b"><span class="bt-code">MBI802</span><span class="bt-name">Database Management Systems</span><span class="bt-n">21 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
           <li><a href="lessons.html#mbi804" style="--c:#ab355c;--c-soft:#fceef2;--c-on:#e889a6"><span class="bt-code">MBI804</span><span class="bt-name">IT Project Management</span><span class="bt-n">10 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
           <li><a href="lessons.html#mbi806b" style="--c:#0f766e;--c-soft:#eaf7f4;--c-on:#5fcfbd"><span class="bt-code">MBI806B</span><span class="bt-name">Business Data Analytics with AI and ML</span><span class="bt-n">7 lessons</span><span class="bt-go" aria-hidden="true">→</span></a></li>
       </ul>
@@ -207,7 +238,7 @@
           <div class="bt-win-bar"><i></i><i></i><i></i><span>MBI804 · The Scrum studio: a Sprint you can watch, pause and orbit</span></div>
           <img class="bt-win-img" src="assets/images/lessons/scrum-simulation-640.webp" srcset="assets/images/lessons/scrum-simulation-640.webp 640w, assets/images/lessons/scrum-simulation-1280.webp 1280w" sizes="(max-width: 940px) 80vw, 460px" width="640" height="400" alt="" loading="lazy" decoding="async"/>
         </figure>
-        <figure class="bt-win bt-win--3" style="--c:#f4551e;--c-soft:#fff1ea;--c-on:#ff9a6b">
+        <figure class="bt-win bt-win--3" style="--c:#c53a08;--c-soft:#fff1ea;--c-on:#ff9a6b">
           <div class="bt-win-bar"><i></i><i></i><i></i><span>MBI802 · Introduction to DBMS</span></div>
           <img class="bt-win-img" src="assets/images/lessons/intro-to-dbms-640.webp" srcset="assets/images/lessons/intro-to-dbms-640.webp 640w, assets/images/lessons/intro-to-dbms-1280.webp 1280w" sizes="(max-width: 940px) 80vw, 460px" width="640" height="400" alt="" loading="lazy" decoding="async"/>
         </figure>
@@ -219,7 +250,6 @@
 <section class="section" id="lms">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">01</span>
       <h2>A state-of-the-art LMS, <em>built from scratch</em></h2>
     </div>
 
@@ -228,13 +258,13 @@
         <img alt="The learning management system I built: lecturer analytics dashboard" src="assets/images/teaching-lms-dashboard.svg" loading="lazy" decoding="async" width="640" height="400" />
       </div>
       <div>
-        <h3 style="font-family:var(--serif); font-size:clamp(24px,3vw,34px); font-weight:400; line-height:1.25;">A Real-Time Learning Platform</h3>
+        <h3>A Real-Time Learning Platform</h3>
         <p style="color:var(--text-dim); font-weight:300; margin-top:16px;">It's a state-of-the-art learning management system: a full-stack web application I designed and built from scratch for the Master of Business Informatics (MBI) courses I teach. It replaces static slide decks and paper registers with a live, interactive, data-driven classroom experience.</p>
         <p style="color:var(--text-dim); font-weight:300; margin-top:14px;">Every feature was shaped by a real classroom problem — from fraudulent attendance submissions caught by three detection algorithms, to students competing on SQL queries in real time.</p>
         <div class="tags">
           <span class="tag">React 18</span><span class="tag">TypeScript 5</span><span class="tag">Vite 5</span><span class="tag">Tailwind CSS 3</span><span class="tag gold">Firebase Auth</span><span class="tag gold">Firestore</span><span class="tag gold">Firebase Storage</span>
         </div>
-        <p style="font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--muted); margin-top:18px;">OPEN-SOURCE · GITHUB.COM/URESHAN2011</p>
+        <p class="smallnote">Open source · github.com/ureshan2011</p>
       </div>
     </div>
 
@@ -269,7 +299,7 @@
         <span class="kicker">In-class Coding</span>
         <h3>Live Playground</h3>
         <p>An in-browser code execution environment embedded directly in lectures. Students write and run SQL, Python snippets, and pseudocode without leaving the platform — and I can see their output live.</p>
-        <div style="margin-top:18px; padding:16px; border:1px solid var(--line); border-radius:4px; font-family:var(--mono); font-size:12px; line-height:1.8; color:var(--text-dim); background:rgba(0,0,0,.3);">
+        <div class="codebit">
           <span style="color:var(--accent)">SELECT</span> dept, AVG(salary)<br/>
           <span style="color:var(--accent)">FROM</span> employees<br/>
           <span style="color:var(--accent)">GROUP BY</span> dept<br/>
@@ -312,7 +342,6 @@
 <section class="section" id="sql-race">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">02</span>
       <h2>SQL Race — Feature <em>Spotlight</em></h2>
     </div>
     <div class="feature-row reveal" style="border:none; padding:0;">
@@ -320,7 +349,7 @@
         <img alt="SQL Race — a gamified database-learning activity track visualization" src="assets/images/teaching-sql-race.svg" loading="lazy" decoding="async" width="560" height="340" />
       </div>
       <div>
-        <h3 style="font-family:var(--serif); font-size:clamp(24px,3vw,34px); font-weight:400; line-height:1.25;">Why a Race?</h3>
+        <h3>Why a Race?</h3>
         <p style="color:var(--text-dim); font-weight:300; margin-top:16px;">SQL Race transforms database exercises into a live, multiplayer competition. Each checkpoint on the track corresponds to a core SQL clause. Students only advance by writing a correct query — keeping the learning rigorous while the format keeps energy high.</p>
         <p style="color:var(--text-dim); font-weight:300; margin-top:14px;">It was born out of a simple observation: students who were bored by textbook drills became intensely focused the moment there was a leaderboard.</p>
         <div class="info-list" style="margin-top:24px;">
@@ -364,9 +393,8 @@
 <section class="section" id="courses">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">03</span>
       <h2>MBI Course <em>Catalog</em></h2>
-      <span class="head-link" style="font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);">Master of Business Informatics · New Zealand</span>
+      <span class="head-link smallnote">Master of Business Informatics · New Zealand</span>
     </div>
     <div class="grid-2">
 
@@ -377,7 +405,7 @@
         <div class="tags">
           <span class="tag">IS Strategy</span><span class="tag">SISP</span><span class="tag">Porter's Models</span><span class="tag">Digital Transformation</span><span class="tag">Value Chain</span>
         </div>
-        <p style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line);"><span style="color:var(--accent); font-family:var(--mono); font-size:10px; letter-spacing:.16em;">✦ PLATFORM FEATURE</span><br/><strong style="color:var(--text)">SISP Prompt Lab</strong> — an AI-assisted tool embedded in the LMS that walks students through strategic IS planning exercises using guided prompts and real case data.</p>
+        <p style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line);"><span class="kicker">✦ PLATFORM FEATURE</span><br/><strong style="color:var(--text)">SISP Prompt Lab</strong> — an AI-assisted tool embedded in the LMS that walks students through strategic IS planning exercises using guided prompts and real case data.</p>
         <a class="link-arrow" style="margin-top:18px;" href="lessons.html#mbi800">Open the MBI800 lessons →</a>
       </div>
 
@@ -388,7 +416,7 @@
         <div class="tags">
           <span class="tag">ER Diagrams</span><span class="tag">SQL Joins</span><span class="tag">Normalisation</span><span class="tag">Stored Procedures</span><span class="tag">NoSQL</span><span class="tag">Transactions</span>
         </div>
-        <p style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line);"><span style="color:var(--accent); font-family:var(--mono); font-size:10px; letter-spacing:.16em;">✦ PLATFORM FEATURES</span><br/><strong style="color:var(--text)">SQL Race</strong> — competitive live query challenges. <strong style="color:var(--text)">Live Playground</strong> — in-browser SQL execution environment for practice and demonstrations.</p>
+        <p style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line);"><span class="kicker">✦ PLATFORM FEATURES</span><br/><strong style="color:var(--text)">SQL Race</strong> — competitive live query challenges. <strong style="color:var(--text)">Live Playground</strong> — in-browser SQL execution environment for practice and demonstrations.</p>
         <a class="link-arrow" style="margin-top:18px;" href="lessons.html#mbi802">Open the MBI802 lessons →</a>
       </div>
 
@@ -399,7 +427,7 @@
         <div class="tags">
           <span class="tag">Agile &amp; Scrum</span><span class="tag">Project Charter</span><span class="tag">Risk Management</span><span class="tag">Stakeholder Comms</span><span class="tag">Gantt &amp; WBS</span>
         </div>
-        <p style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line);"><span style="color:var(--accent); font-family:var(--mono); font-size:10px; letter-spacing:.16em;">✦ PLATFORM FEATURE</span><br/><strong style="color:var(--text)">Case Study Labs</strong> — students manage a simulated IT project via the LMS, tracking sprints, updating risk registers, and submitting deliverables with structured peer review.</p>
+        <p style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line);"><span class="kicker">✦ PLATFORM FEATURE</span><br/><strong style="color:var(--text)">Case Study Labs</strong> — students manage a simulated IT project via the LMS, tracking sprints, updating risk registers, and submitting deliverables with structured peer review.</p>
         <a class="link-arrow" style="margin-top:18px;" href="lessons.html#mbi804">Open the MBI804 lessons →</a>
       </div>
 
@@ -410,7 +438,7 @@
         <div class="tags">
           <span class="tag">AI &amp; ML</span><span class="tag">Predictive Modelling</span><span class="tag">Power BI</span><span class="tag">Python</span><span class="tag">Data Ethics</span>
         </div>
-        <p style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line);"><span style="color:var(--accent); font-family:var(--mono); font-size:10px; letter-spacing:.16em;">✦ NO INSTALL</span><br/><strong style="color:var(--text)">Colab &amp; Power BI in the browser</strong>. Python runs in Google Colab and Power BI starts on the web, so it works the same on a Mac or a PC.</p>
+        <p style="margin-top:20px; padding-top:16px; border-top:1px solid var(--line);"><span class="kicker">✦ NO INSTALL</span><br/><strong style="color:var(--text)">Colab &amp; Power BI in the browser</strong>. Python runs in Google Colab and Power BI starts on the web, so it works the same on a Mac or a PC.</p>
         <a class="link-arrow" style="margin-top:18px;" href="lessons.html#mbi806b">Open the MBI806B lessons →</a>
       </div>
 
@@ -422,7 +450,7 @@
 <section class="section" id="philosophy">
   <div class="container split">
     <div class="sticky-col reveal">
-      <span class="eyebrow">04 — Approach</span>
+      <span class="eyebrow">Approach</span>
       <h2>Teaching <em>Philosophy</em></h2>
     </div>
     <div>
@@ -447,7 +475,6 @@
 <section class="section soft lk" id="sri-lanka">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">05</span>
       <h2>Teaching in <em>Sri Lanka</em></h2>
       <p>Before New Zealand, I spent years in Sri Lankan lecture halls — as a Lecturer at the University of Moratuwa and a visiting lecturer at NSBM, SLIIT and ITUM. I still teach there today, online.</p>
     </div>
@@ -538,7 +565,6 @@
 <section class="section" id="previous">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">06</span>
       <h2>Previous <em>Teaching</em></h2>
     </div>
     <div class="timeline">
@@ -599,7 +625,6 @@
 <section class="section soft" id="supervision">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">07</span>
       <h2>Postgraduate <em>Supervision</em></h2>
     </div>
     <div class="timeline">
@@ -666,24 +691,60 @@
   </div>
 </section>
 
-<footer>
-  <div class="container footer-inner">
+<!-- shell:foot -->
+<footer class="foot">
+  <nav class="foot-cols" aria-label="Footer">
     <div>
-      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
-      <div class="footer-copy">© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+      <h3>Work with me</h3>
+      <a href="work-with-me.html">Consulting</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="media.html">Media</a>
+      <a href="app/#/consult">Book a free consultation</a>
     </div>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter/X</a>
-      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+    <div>
+      <h3>Explore</h3>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="lessons.html">Free lessons</a>
+      <a href="students.html">Students</a>
+      <a href="products.html">Products</a>
+      <a href="news.html">News and events</a>
+      <a href="blogs.html">Writing</a>
       <a href="contact.html">Contact</a>
     </div>
-  </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
+      <a href="https://yasassri.medium.com" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://github.com/ureshan2011" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="app/#/newsletter">Newsletter</a>
+      <a href="app/#/forum">Community forum</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus, founder ↗</a>
+      <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
+      <a href="playbook.html">AR Design Playbook (free)</a>
+      <a href="ar.html">Try AR on your phone</a>
+      <a href="app/#/book">The Collaboration Reflex (book)</a>
+      <a href="cv/">Curriculum Vitae</a>
+      <a href="research.html#publications">Publications</a>
+      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
+    </div>
+  </nav>
+  <p class="foot-end"><span>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</span><span>Ōtautahi Christchurch, 43.53° S, 172.63° E</span></p>
 </footer>
+<!-- /shell:foot -->
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
 <script src="assets/js/premium.js"></script>
+<script src="assets/js/island.js"></script>
 <script src="assets/js/hunt.js" defer></script>
 <script src="assets/js/teaching-lk.js"></script>
 </body>

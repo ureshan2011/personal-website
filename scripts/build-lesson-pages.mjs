@@ -328,7 +328,7 @@ ${
       canonical,
       ogImage: image,
       jsonLd,
-      active: 'teaching',
+      active: 'lessons',
       body,
       foot: `<script src="${up}assets/js/lesson-page.js" defer></script>\n`,
     }),

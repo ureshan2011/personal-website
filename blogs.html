@@ -9,7 +9,7 @@
 <meta name="author" content="Yasas Sri Wickramasinghe"/>
 <meta name="keywords" content="Yasas Sri Wickramasinghe, augmented reality researcher, AR researcher, augmented reality lecturer, AR lecturer, spatial computing, extended reality, XR researcher, human-computer interaction, HCI, location-based AR, immersive technology, virtual reality, mixed reality, HIT Lab NZ, University of Canterbury"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
-<meta name="theme-color" content="#4b6bff"/>
+<meta name="theme-color" content="#121110"/>
 <link rel="canonical" href="https://www.yasassri.me/blogs.html"/>
 <link rel="alternate" type="application/rss+xml" href="https://www.yasassri.me/feed.xml"/>
 <!-- Open Graph -->
@@ -291,9 +291,10 @@
   ]
 }
 </script>
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
-<link href="assets/css/fonts.css" rel="stylesheet"/>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link href="assets/css/shell.css" rel="stylesheet"/>
 <link href="assets/css/redesign.css" rel="stylesheet"/>
+<link href="assets/css/site.css" rel="stylesheet"/>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2BH0F6SNE"></script>
 <script>
@@ -305,41 +306,66 @@
 </head>
 <body>
 
-<div class="progress-bar"></div>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Yasas Sri <em>Wickramasinghe</em></a>
-    <div class="nav-links">
-      <a href="research.html">Research</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="students.html">Students</a>
-      <a href="products.html">Products</a>
-      <a href="news.html">News</a>
-      <a class="active" href="blogs.html">Writing</a>
-      <a href="about.html">About</a>
-      <a href="app/#/">Platform <span class="nav-badge">New</span></a>
-      <a href="contact.html">Contact</a>
-      <a class="btn btn-solid" href="work-with-me.html">Work With Me <span class="arrow">→</span></a>
+<!-- shell:nav active=writing -->
+<div class="isl-dock">
+  <div class="isl" data-isl data-isl-round data-state="nav">
+    <svg class="isl-ring" data-isl-ring aria-hidden="true" focusable="false" width="0" height="0">
+      <path data-isl-ring-track fill="none"/>
+      <path data-isl-ring-fill fill="none" stroke-linecap="round"/>
+    </svg>
+    <a class="isl-me" href="index.html" aria-label="Dr. Yasas Sri Wickramasinghe, home page">
+      <img src="assets/images/home/island-avatar.webp" alt="" width="128" height="128"/>
+      <i class="isl-live" aria-hidden="true"></i>
+    </a>
+    <div class="isl-stage">
+      <nav class="isl-panel isl-p-nav is-on" data-panel="nav" aria-label="Main">
+        <a class="isl-name" href="index.html">Yasas Sri</a>
+        <span class="isl-links">
+          <a href="research.html">Research</a>
+          <a href="teaching.html">Teaching</a>
+          <a href="lessons.html">Lessons</a>
+          <a href="speaking.html">Speaking</a>
+          <a href="about.html">About</a>
+        </span>
+        <button class="isl-more" type="button" data-isl-open aria-expanded="false" aria-controls="isl-menu">
+          <span class="isl-more-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="isl-more-t">Menu</span>
+        </button>
+        <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+      </nav>
+      <button class="isl-panel isl-p-read" data-panel="read" type="button" data-isl-expand aria-hidden="true" tabindex="-1">
+        <small>Now reading</small><b data-isl-section>Welcome</b><span class="isl-pct" data-isl-pct>0%</span>
+      </button>
+      <div class="isl-panel isl-p-menu" data-panel="menu" id="isl-menu" aria-hidden="true">
+        <div class="isl-menu-head">
+          <span><small>Menu</small><b>Dr. Yasas Sri Wickramasinghe</b></span>
+          <button class="isl-close" type="button" data-isl-close aria-label="Close menu">×</button>
+        </div>
+        <ul class="isl-menu-grid">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teaching.html">Teaching</a></li>
+          <li><a href="lessons.html">Free lessons</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="speaking.html">Speaking</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="blogs.html" aria-current="page">Writing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="app/#/">Platform <em class="isl-new">New</em></a></li>
+          <li><a href="cv/">CV</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="isl-menu-foot">
+          <a class="isl-cta" href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a>
+          <a class="isl-ghost" href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus ↗</a>
+        </div>
+      </div>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
-</nav>
-<div class="mobile-menu">
-  <a href="index.html"><span class="idx">01</span>Home</a>
-  <a href="work-with-me.html"><span class="idx">02</span>Work With Me</a>
-  <a href="speaking.html"><span class="idx">03</span>Speaking</a>
-  <a href="research.html"><span class="idx">04</span>Research</a>
-  <a href="teaching.html"><span class="idx">05</span>Teaching</a>
-  <a href="students.html"><span class="idx">06</span>Students</a>
-  <a href="products.html"><span class="idx">07</span>Products</a>
-  <a href="news.html"><span class="idx">08</span>News</a>
-  <a class="active" href="blogs.html"><span class="idx">09</span>Writing</a>
-  <a href="about.html"><span class="idx">10</span>About</a>
-  <a href="app/#/"><span class="idx">11</span>Platform <span class="nav-badge">New</span></a>
-  <a href="contact.html"><span class="idx">12</span>Contact</a>
-  <a href="cv/"><span class="idx">13</span>Curriculum Vitae</a>
 </div>
+<!-- /shell:nav -->
 
 <header class="page-hero">
   <div class="container">
@@ -374,7 +400,7 @@
       </div>
       <div>
         <span class="eyebrow">Interactive story · AI</span>
-        <p style="font-family:var(--serif);font-size:clamp(28px,3.4vw,38px);font-weight:400;line-height:1.15;margin-top:18px;color:var(--ink);letter-spacing:-0.01em;">The New Hire</p>
+        <p style="font-size:clamp(28px,3.4vw,38px);font-weight:600;line-height:1.15;margin-top:18px;color:var(--ink);letter-spacing:-0.01em;">The New Hire</p>
         <p style="font-style:italic;color:var(--muted);margin-top:2px">How companies build their own AI, in eight working weeks</p>
         <p style="color:var(--text-dim);font-weight:300;margin-top:16px">Your company just hired someone brilliant who has never heard of you. Follow one AI assistant through its first eight weeks as it invents a leave policy, leaks a salary and gets talked into things. Every disaster unlocks a fix you can try yourself, from RAG and agents to guardrails and evals, next to the real company it happened to.</p>
         <div class="hero-actions" style="margin-top:22px">
@@ -394,7 +420,7 @@
       </div>
       <div>
         <span class="eyebrow">New Book</span>
-        <p style="font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:400;line-height:1.25;margin-top:18px;color:var(--ink);letter-spacing:-0.01em;">The Collaboration Reflex</p>
+        <p style="font-size:clamp(24px,3vw,32px);font-weight:600;line-height:1.25;margin-top:18px;color:var(--ink);letter-spacing:-0.01em;">The Collaboration Reflex</p>
         <p style="font-style:italic;color:var(--muted);margin-top:2px">Why the &ldquo;right&rdquo; answer to conflict is usually wrong</p>
         <p style="color:var(--text-dim);font-weight:300;margin-top:16px">A book-length piece of writing, in the same vein as the essays below: forty-five real, anonymised workplace conflicts, and why the instinct to collaborate is usually the wrong response to reach for first.</p>
         <a class="btn btn-solid" style="margin-top:20px" href="app/#/book">Get the Book <span class="arrow">→</span></a>
@@ -406,7 +432,6 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">00</span>
       <h2>Study in <em>New Zealand</em></h2>
       <p>Time-sensitive guides for Sri Lankan students planning a degree in New Zealand. <a href="index.html#study-nz" style="color:var(--accent);font-weight:600;">Tell me about your plans</a> and I'll reply myself.</p>
     </div>
@@ -428,7 +453,6 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">01</span>
       <h2>Immersive <em>Technology</em></h2>
     </div>
     <div class="grid-3">
@@ -540,7 +564,6 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">02</span>
       <h2>Software <em>Engineering</em></h2>
     </div>
     <div class="grid-3">
@@ -672,7 +695,6 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="idx">03</span>
       <h2>Beyond the <em>Lab</em></h2>
       <p>Side projects and lighter writing — the same problem-solving instinct that shows up in the <a href="products.html" style="color:var(--accent);font-weight:600;">web products</a> I've built, like HouseScout and Faro.</p>
     </div>
@@ -763,25 +785,60 @@
   </div>
 </section>
 
-<footer>
-  <div class="container footer-inner">
+<!-- shell:foot -->
+<footer class="foot">
+  <nav class="foot-cols" aria-label="Footer">
     <div>
-      <div class="footer-name">Yasas Sri <em>Wickramasinghe</em></div>
-      <div class="footer-copy">© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</div>
+      <h3>Work with me</h3>
+      <a href="work-with-me.html">Consulting</a>
+      <a href="speaking.html">Speaking</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="media.html">Media</a>
+      <a href="app/#/consult">Book a free consultation</a>
     </div>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://yasassri.medium.com" target="_blank" rel="noopener">Medium</a>
-      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub</a>
-      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus</a>
+    <div>
+      <h3>Explore</h3>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="lessons.html">Free lessons</a>
+      <a href="students.html">Students</a>
+      <a href="products.html">Products</a>
+      <a href="news.html">News and events</a>
+      <a href="blogs.html">Writing</a>
       <a href="contact.html">Contact</a>
     </div>
-  </div>
+    <div>
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/yasassri" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=sIFk7asAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://www.instagram.com/yasassri.me" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://twitter.com/sri_yasas" target="_blank" rel="noopener">Twitter / X ↗</a>
+      <a href="https://yasassri.medium.com" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://github.com/ureshan2011" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="app/#/newsletter">Newsletter</a>
+      <a href="app/#/forum">Community forum</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://ictcampus.lk" target="_blank" rel="noopener">ICT Campus, founder ↗</a>
+      <a href="https://ictcampus.lk/campus-ready" target="_blank" rel="noopener">Campus Ready ↗</a>
+      <a href="playbook.html">AR Design Playbook (free)</a>
+      <a href="ar.html">Try AR on your phone</a>
+      <a href="app/#/book">The Collaboration Reflex (book)</a>
+      <a href="cv/">Curriculum Vitae</a>
+      <a href="research.html#publications">Publications</a>
+      <a href="https://readclub.me" target="_blank" rel="noopener">ReadClub.me ↗</a>
+    </div>
+  </nav>
+  <p class="foot-end"><span>© <span class="year">2026</span> Yasas Sri Wickramasinghe. All rights reserved.</span><span>Ōtautahi Christchurch, 43.53° S, 172.63° E</span></p>
 </footer>
+<!-- /shell:foot -->
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
 <script src="assets/js/premium.js"></script>
+<script src="assets/js/island.js"></script>
 <script src="assets/js/video-teaser.js" defer></script>
 <script src="assets/js/hunt.js" defer></script>
 </body>
