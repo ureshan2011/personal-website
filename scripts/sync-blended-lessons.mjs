@@ -617,40 +617,34 @@ function renderTeaser(snap, tone) {
 `;
 }
 
-/* The homepage has its own look (assets/css/cover.css), so it gets its own
-   markup: a photo, the course list on vermilion, then three lessons to open. */
+/* The homepage has its own look (assets/css/home.css), so it gets its own
+   markup: the course list beside three lessons to open. */
 function renderHomeLessons(snap) {
   const s = stats(snap);
   const bySlug = new Map(allLessons(snap).map((l) => [l.slug, l]));
-  const shots = HERO_SLUGS.map((slug) => {
+  const shots = HERO_SLUGS.map((slug, i) => {
     const l = bySlug.get(slug);
     return `
-    <li><a href="${onSite(slug) || l.url}"><figure>${shot(slug, { code: l.course?.code, sizes: '(max-width: 700px) 78vw, 33vw', cls: 'm-shot', uid: '-home' })}</figure><b>${esc(l.title)}</b><span>${esc(l.course?.code || '')}</span></a></li>`;
+    <li data-r style="--i:${i}"><a href="${onSite(slug) || l.url}"><figure>${shot(slug, { code: l.course?.code, sizes: '(max-width: 700px) 78vw, 33vw', cls: 'lesson-shot', uid: '-home' })}</figure><small>${esc(l.course?.code || '')}</small><b>${esc(l.title)}</b></a></li>`;
   }).join('');
   const rows = snap.courses
     .map(
       (c) => `
-        <li><a href="lessons.html#${c.slug}"><span>${esc(c.name)}<small>${esc(c.code)}</small></span><b>${c.lessons.length}<span class="vh"> lessons</span></b></a></li>`,
+      <li><a href="lessons.html#${c.slug}"><span>${esc(c.name)}</span><b>${c.lessons.length}<span class="vh"> lessons</span></b></a></li>`,
     )
     .join('');
   return `
-<section class="m-red" id="blended-teaching" aria-labelledby="bt-teaser-title">
-  <div class="m-split">
-    <figure class="m-fill" data-cv-reveal><img src="assets/images/home/lessons-classroom-960.webp" srcset="assets/images/home/lessons-classroom-720.webp 720w, assets/images/home/lessons-classroom-960.webp 960w" sizes="(max-width: 900px) 100vw, 50vw" alt="Yasas teaching a master's class in a computer lab" width="960" height="748" loading="lazy" decoding="async"/></figure>
-    <div class="m-pane">
-      <h2 class="m-h1" id="bt-teaser-title">You can try my lessons right now.</h2>
-      <div>
-        <p class="m-lede">I've built ${s.lessons} interactive lessons for the ${WORDS[s.courses] || s.courses} Master of Business Informatics courses I teach. They run in your browser, they're free, and you don't have to sign up for anything.</p>
-        <ul class="m-courses">${rows}
-        </ul>
-        <div class="m-acts">
-          <a class="btn btn-solid" href="lessons.html">See all ${s.lessons} lessons</a>
-          <a class="btn" href="lessons.html#scrum-studio">Play with the 3D Scrum studio</a>
-        </div>
-      </div>
+<section class="lessons" id="blended-teaching" aria-labelledby="bt-teaser-title" data-isl-label="Free lessons">
+  <div class="lessons-top">
+    <div data-r>
+      <h2 id="bt-teaser-title">Try one of my lessons</h2>
+      <p class="lede">I’ve built ${s.lessons} interactive lessons for the ${WORDS[s.courses] || s.courses} Master of Business Informatics courses I teach. They run in your browser and they’re free.</p>
+      <div class="acts"><a class="btn btn-main" href="lessons.html">See all ${s.lessons} lessons</a></div>
     </div>
+    <ul class="courses" data-r style="--i:1">${rows}
+    </ul>
   </div>
-  <ul class="m-shots">${shots}
+  <ul class="shots">${shots}
   </ul>
 </section>
 `;

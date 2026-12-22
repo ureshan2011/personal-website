@@ -1,11 +1,14 @@
 /* ==========================================================================
-   Student & organiser voices — data for the homepage globe and quote grid.
+   Student & organiser voices — data for the homepage quote grid.
 
-   ONLY ADD REAL QUOTES. Every entry must come from a named person who
-   actually said it and agreed to be quoted on this site (keep the email or
-   message where they said yes). While this list is empty, both homepage
-   sections (#voices and #testimonials) stay hidden; the first real entry
-   makes them appear, and the first three entries become the featured cards.
+   ONLY ADD REAL QUOTES, word for word. Two kinds are allowed:
+   1. A named person who agreed to be quoted on this site (keep the email or
+      message where they said yes).
+   2. An anonymous comment from a course evaluation, credited only as
+      "Student, <course>", with STUDENT_VOICES_NOTE saying where it came from.
+      Never add anything that could identify the student.
+   While this list is empty the homepage section (#testimonials) stays hidden.
+   The first three entries are the featured cards.
 
    Each entry:
      name    – the person's name as they agreed to be credited
@@ -27,7 +30,20 @@
      quote: "What they actually wrote to you."
    }
    ========================================================================== */
-window.STUDENT_VOICES = [];
+window.STUDENT_VOICES = [
+  { name: "Student, database design", program: "University of Moratuwa", country: "Sri Lanka", code: "LK",
+    quote: "Very easy to understand, never felt bored in this lecture." },
+  { name: "Student, database design", program: "University of Moratuwa", country: "Sri Lanka", code: "LK",
+    quote: "You made us enthusiastic and specially motivated to engage in more IT related stuff." },
+  { name: "Student, database design", program: "University of Moratuwa", country: "Sri Lanka", code: "LK",
+    quote: "Lecture time is more interesting than the others because of using new and different methods of teaching." },
+  { name: "Student, database design", program: "University of Moratuwa", country: "Sri Lanka", code: "LK",
+    quote: "Dedication to teach and explaining hard parts of the lesson is admirable." },
+  { name: "Student, database design", program: "University of Moratuwa", country: "Sri Lanka", code: "LK",
+    quote: "It is very easy to understand the concepts when you explain with example." }
+];
+/* One line shown beside the heading, e.g. where the quotes come from. Optional. */
+window.STUDENT_VOICES_NOTE = "From 194 anonymous feedback forms on my database design module at the University of Moratuwa. Overall rating: 4.62 out of 5.";
 
 /* ==========================================================================
    Quote grid — first three entries are featured, the rest sit behind a
@@ -43,6 +59,9 @@ window.STUDENT_VOICES = [];
   var section = document.getElementById("testimonials");
   if (globe) globe.hidden = false;
   if (section) section.hidden = false;
+
+  var note = document.getElementById("voicesNote");
+  if (note) note.textContent = window.STUDENT_VOICES_NOTE || "";
 
   var featured = document.getElementById("tgridFeatured");
   var more = document.getElementById("tgridMore");
@@ -68,8 +87,8 @@ window.STUDENT_VOICES = [];
   if (!rest.length) { toggle.parentElement.hidden = true; return; }
   rest.forEach(function (d) { more.appendChild(card(d)); });
 
-  var openLabel = "View more perspectives (+" + rest.length + ")";
-  var closeLabel = "Show fewer perspectives";
+  var openLabel = "More from students (+" + rest.length + ")";
+  var closeLabel = "Show fewer";
   toggle.textContent = openLabel;
   toggle.addEventListener("click", function () {
     var open = more.classList.toggle("open");
